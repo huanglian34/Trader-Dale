@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper" data-font="noto-sans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trader Dale 交易三部曲 · 精读室</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="readProgressBar" class="read-progress-bar"></div>
+  <!-- Zen mode top hover trigger -->
+  <div id="zenHoverZone" class="zen-hover-zone"></div>
+
+  <div id="app" class="app-shell">
+    <!-- Clean Single Translucent Topbar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button id="btnSidebarToggle" class="icon-btn hidden" title="展开 / 收起目录 (B)" aria-label="切换目录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <button class="brand" id="brandHome" title="返回书架总览">
+          <span class="brand-mark">TD</span>
+          <span class="brand-name">交易三部曲</span>
+        </button>
+        <span id="readerCrumb" class="crumb hidden"></span>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-tab active" data-view="dashboard">书架</button>
+        <button class="nav-tab" data-view="reader">精读</button>
+        <button class="nav-tab" data-view="setups">策略清单</button>
+        <button class="nav-tab" data-view="glossary">术语词典</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div id="topbarLangSwitch" class="quick-lang hidden" role="group" aria-label="中英对照切换">
+          <button data-mode="cn" title="纯中文沉浸阅读 (L)">纯中</button>
+          <button data-mode="bilingual" title="中英上下对照">上下</button>
+          <button data-mode="split" title="左中右英双栏并排">双栏</button>
+          <button data-mode="en" title="纯英文原版">EN</button>
+        </div>
+
+        <button id="btnOpenSearch" class="ghost-btn" title="跨三册全文检索 (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+          <kbd class="hide-md">⌘K</kbd>
+        </button>
+
+        <div class="popover-anchor" id="readerControlsAnchor">
+          <button id="btnAppearance" class="ghost-btn" title="字体、纸色与版式设置">
+            <span class="aa-glyph">Aa</span>
+          </button>
+
+          <!-- Comprehensive Typography & Reading Settings Popover -->
+          <div id="appearancePopover" class="popover hidden">
+            <div class="pop-section">
+              <div class="pop-label">阅读纸色</div>
+              <div class="theme-pills">
+                <button class="theme-dot" data-set-theme="paper"><span class="swatch swatch-paper"></span>纸白</button>
+                <button class="theme-dot" data-set-theme="sepia"><span class="swatch swatch-sepia"></span>羊皮</button>
+                <button class="theme-dot" data-set-theme="sage"><span class="swatch swatch-sage"></span>青黛</button>
+                <button class="theme-dot" data-set-theme="night"><span class="swatch swatch-night"></span>暗夜</button>
+              </div>
+            </div>
+
+            <div class="pop-section">
+              <div class="pop-label">中英对照模式</div>
+              <div class="seg-grid" id="langModeGroup">
+                <button data-mode="cn">纯中文</button>
+                <button data-mode="bilingual">上下对照</button>
+                <button data-mode="split">左右双栏</button>
+                <button data-mode="en">纯英文</button>
+              </div>
+            </div>
+
+            <div class="pop-section">
+              <div class="pop-label">阅读字体（8 款本地高清字体）</div>
+              <div class="font-grid" id="fontFamilyGroup">
+                <button data-font="noto-sans" style="font-family:'Noto Sans SC','Microsoft YaHei',sans-serif">思源黑体</button>
+                <button data-font="noto-serif" style="font-family:'Noto Serif SC','STZhongsong',serif">思源宋体</button>
+                <button data-font="kaiti" style="font-family:'STKaiti','KaiTi',serif">华文楷体</button>
+                <button data-font="fangsong" style="font-family:'STFangsong','FangSong',serif">华文仿宋</button>
+                <button data-font="zhongsong" style="font-family:'STZhongsong','STSong',serif">华文中宋</button>
+                <button data-font="dengxian" style="font-family:'DengXian','Microsoft YaHei',sans-serif">现代等线</button>
+                <button data-font="yahei" style="font-family:'Microsoft YaHei','Segoe UI',sans-serif">微软雅黑</button>
+                <button data-font="editorial" style="font-family:'Georgia','Noto Serif SC',serif">双语出版混排</button>
+              </div>
+            </div>
+
+            <div class="pop-section">
+              <div class="pop-label">
+                <span>正文字号</span>
+                <span id="fontSizeVal" class="pop-val">17px</span>
+              </div>
+              <div class="stepper">
+                <button id="btnFontDec">A−</button>
+                <input id="fontRange" type="range" min="14" max="24" step="1" value="17" />
+                <button id="btnFontInc">A+</button>
+              </div>
+            </div>
+
+            <div class="pop-section">
+              <div class="pop-label">行距与版心宽度</div>
+              <div class="seg-tri" id="lineHeightGroup">
+                <button data-lh="1.7">紧凑行距</button>
+                <button data-lh="1.9">舒适行距</button>
+                <button data-lh="2.15">宽松行距</button>
+              </div>
+              <div class="seg-tri" id="widthGroup" style="margin-top:6px">
+                <button data-w="narrow">窄栏</button>
+                <button data-w="normal">标准</button>
+                <button data-w="wide">宽屏</button>
+              </div>
+            </div>
+
+            <div class="pop-section pop-switches">
+              <label class="switch-row">
+                <span>中文段落首行缩进</span>
+                <input type="checkbox" id="chkIndent" />
+              </label>
+              <label class="switch-row">
+                <span>术语悬停释义</span>
+                <input type="checkbox" id="chkTerms" checked />
+              </label>
+              <label class="switch-row">
+                <span>章节导读卡片</span>
+                <input type="checkbox" id="chkSummary" checked />
+              </label>
+            </div>
+
+            <div class="pop-footer">
+              <button id="btnExportNotes" class="link-btn">导出全部笔记与高亮 (.md)</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btnZenMode" class="icon-btn hidden" title="专注沉浸模式 (F)" aria-label="专注模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <div class="workspace">
+      <!-- Clean Collapsible Left Sidebar -->
+      <aside id="sidebar" class="sidebar hidden">
+        <div class="sidebar-books" id="bookSwitcher"></div>
+        <div class="sidebar-meta">
+          <span id="sidebarBookTitle"></span>
+          <span id="sidebarBookProgress"></span>
+        </div>
+        <div class="sidebar-progress-track"><div id="sidebarBookProgressFill"></div></div>
+        <div class="chapter-list" id="chapterList"></div>
+      </aside>
+
+      <!-- Reading Stage (Supports Draggable 50/50 Split Chart Mode) -->
+      <div class="stage-wrap" id="stageWrap">
+        <aside id="splitChartPane" class="split-chart-pane hidden">
+          <div class="split-chart-head">
+            <span id="splitChartTitle">对照图表</span>
+            <div class="split-chart-tools">
+              <button id="splitZoomOut" class="tiny-btn" title="缩小">−</button>
+              <span id="splitZoomPct" class="zoom-readout">100%</span>
+              <button id="splitZoomIn" class="tiny-btn" title="放大">＋</button>
+              <button id="splitZoomReset" class="tiny-btn" title="复位">复位</button>
+              <button id="splitOpenLb" class="tiny-btn" title="全屏精看">全屏</button>
+              <button id="splitClose" class="tiny-btn" title="关闭分屏">✕</button>
+            </div>
+          </div>
+          <div id="splitChartCanvas" class="split-chart-canvas">
+            <img id="splitChartImg" src="" alt="固定对照图表" draggable="false" />
+          </div>
+          <div class="split-chart-foot">
+            <button id="splitPrev" class="tiny-btn">← 上一张</button>
+            <span id="splitChartCounter">1 / 1</span>
+            <button id="splitNext" class="tiny-btn">下一张 →</button>
+          </div>
+        </aside>
+
+        <!-- Draggable Split Resizer Handle -->
+        <div id="splitResizer" class="split-resizer hidden" title="拖动调整图表与正文比例"></div>
+
+        <main id="mainContent" class="main-content">
+          <section id="view-dashboard" class="view-section active"></section>
+          <section id="view-reader" class="view-section">
+            <article id="readerArticle" class="reader-article"></article>
+          </section>
+          <section id="view-setups" class="view-section"></section>
+          <section id="view-glossary" class="view-section"></section>
+        </main>
+      </div>
+
+      <!-- WeRead-style Floating Right Quick Rail (Reader Only) -->
+      <div id="floatingRail" class="floating-rail hidden" aria-label="快捷阅读工具栏">
+        <button class="rail-btn" id="railOutline" title="本章小节提纲 (O)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+          <span>提纲</span>
+        </button>
+        <button class="rail-btn" id="railGallery" title="本章全部实盘图表速览 (G)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span id="railChartCount">图表</span>
+        </button>
+        <button class="rail-btn" id="railHighlights" title="我的高亮划重点与书签">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="railHlCount">划重点</span>
+        </button>
+        <button class="rail-btn" id="railNotes" title="跳转至本章复盘笔记">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>笔记</span>
+        </button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" id="railTop" title="回到顶部">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+          <span>顶部</span>
+        </button>
+      </div>
+
+      <!-- Unified Slide-over Right Drawer (Outline / Chart Gallery / Highlights) -->
+      <aside id="sideDrawer" class="side-drawer hidden">
+        <div class="drawer-head">
+          <div class="drawer-tabs">
+            <button class="drawer-tab active" data-dtab="outline">本章提纲</button>
+            <button class="drawer-tab" data-dtab="gallery">图表墙</button>
+            <button class="drawer-tab" data-dtab="highlights">划重点</button>
+          </div>
+          <button id="btnCloseDrawer" class="icon-btn sm" aria-label="关闭抽屉">✕</button>
+        </div>
+        <div id="drawerBody" class="drawer-body"></div>
+      </aside>
+    </div>
+
+    <!-- Subtle Bottom Reading Status Strip (Reader Only) -->
+    <footer id="readerStatusBar" class="reader-status-bar hidden">
+      <span id="statusSection">准备就绪</span>
+      <span id="statusProgress">0%</span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Lightbox for Trading Charts (400% Zoom & Pan) -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-bar">
+      <div class="lb-info">
+        <span id="lbTitle">实盘图表</span>
+        <span id="lbCounter" class="lb-counter">1 / 1</span>
+      </div>
+      <div class="lb-controls">
+        <button id="lbPrev" class="lb-btn">← 上一张</button>
+        <button id="lbNext" class="lb-btn">下一张 →</button>
+        <span class="lb-sep"></span>
+        <button id="lbZoomOut" class="lb-btn">−</button>
+        <span id="lbZoomPct" class="zoom-readout">100%</span>
+        <button id="lbZoomIn" class="lb-btn">＋</button>
+        <button id="lbZoomReset" class="lb-btn">1:1</button>
+        <span class="lb-sep"></span>
+        <button id="lbPin" class="lb-btn accent">分屏对照</button>
+        <button id="lbClose" class="lb-btn">关闭</button>
+      </div>
+    </div>
+    <div id="lbStage" class="lightbox-stage">
+      <img id="lbImg" src="" alt="图表大图" draggable="false" />
+    </div>
+    <div class="lightbox-hint">滚轮无损缩放（最高 400%） · 按住拖拽平移看足迹图细节 · 方向键 ← / → 切图 · Esc 关闭</div>
+  </div>
+
+  <!-- Global Search Modal (Ctrl+K) -->
+  <div id="searchModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" type="text" placeholder="搜索全书内容、交易形态或中英文术语（如 POC、吸收、Anchored VWAP）..." autocomplete="off" />
+        <button id="btnCloseSearch" class="tiny-btn">ESC</button>
+      </div>
+      <div class="search-filters" id="searchFilters">
+        <button class="filter-pill active" data-book="all">全部三册</button>
+        <button class="filter-pill" data-book="01-volume-profile">01 成交量分布</button>
+        <button class="filter-pill" data-book="02-vwap">02 VWAP</button>
+        <button class="filter-pill" data-book="03-order-flow">03 订单流</button>
+      </div>
+      <div id="searchResults" class="search-results">
+        <div class="empty-hint">输入 2 个以上字符，实时检索 3 本书 478 页双语内容</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Glossary Popover Tooltip -->
+  <div id="termTooltip" class="term-tooltip hidden">
+    <div class="tt-top">
+      <strong id="ttCn"></strong>
+      <span id="ttCat" class="tt-cat"></span>
+    </div>
+    <div id="ttTerm" class="tt-en"></div>
+    <div id="ttDef" class="tt-def"></div>
+  </div>
+
+  <!-- Subtle Toast Feedback -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data/tbook_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

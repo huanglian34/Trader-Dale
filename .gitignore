@@ -1,0 +1,16 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Original source PDFs & intermediate extraction/translation caches
+*.pdf
+data/
+
+# Avoid duplicating 58MB of chart images in git (site/assets/ holds the deployed copies)
+books/*/assets/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp

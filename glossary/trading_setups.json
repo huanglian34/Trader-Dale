@@ -1,0 +1,246 @@
+[
+  {
+    "id": "vp-setup-1",
+    "book_id": "01-volume-profile",
+    "chapter_id": "ch-03-volume-profile",
+    "tag": "Volume Profile",
+    "role": "Where · 找关键位",
+    "name_cn": "形态 #1：成交量累积形态",
+    "name_en": "Volume Accumulation Setup",
+    "market_state": "横盘吸筹 → 强势单边突破",
+    "logic": "大机构在窄幅横盘区间秘密建立庞大仓位（形成明显 HVN/POC），随后以激进单边行情拉升或砸盘。当价格首次回踩该横盘区成交量最密集处（POC）时，机构会坚决护盘并加仓，触发高胜率反转反应。",
+    "checklist": [
+      "识别清晰的横盘震荡区，且 Flexible Volume Profile 显示出显著突出的成交量峰值（POC）",
+      "横盘之后必须出现强势、干脆的单边脱离趋势（确认机构方向）",
+      "等待价格首次回踩至该横盘区的 POC / 密集筹码边缘",
+      "可结合 VWAP 或 Order Flow 确认（大额限价单、吸收、Delta 反转）提升胜率"
+    ],
+    "sl_tp": "止损放在横盘筹码区外侧或最近强波段高低点之外；止盈可采用固定盈亏比或瞄准下一个显著 HVN/POC。"
+  },
+  {
+    "id": "vp-setup-2",
+    "book_id": "01-volume-profile",
+    "chapter_id": "ch-03-volume-profile",
+    "tag": "Volume Profile",
+    "role": "Where · 找关键位",
+    "name_cn": "形态 #2：趋势加仓形态",
+    "name_en": "Trend Setup",
+    "market_state": "强势单边趋势中的中途停顿",
+    "logic": "在强势单边上涨或下跌趋势中，市场会出现短暂的横盘停顿并堆积出一个明显的成交量簇（Volume Cluster），表明机构在顺势加仓。价格回踩该成交量簇时，机构会继续捍卫其加仓成本区。",
+    "checklist": [
+      "确认市场处于清晰、强势的单边趋势（Thin Profile 瘦长型分布）",
+      "在趋势中途找到突出的局部成交量簇（Volume Cluster / HVN）",
+      "价格离开该区域后，耐心等待首次回调测试该成交量簇中心",
+      "若该位置同时与 VWAP 一倍标准差带或 S/R 互换位重合，则为极品共振（Combo）"
+    ],
+    "sl_tp": "止损设在成交量簇后方的波段高低点/LVN 外侧；顺势止盈可看向趋势极值或更高周期的筹码区。"
+  },
+  {
+    "id": "vp-setup-3",
+    "book_id": "01-volume-profile",
+    "chapter_id": "ch-03-volume-profile",
+    "tag": "Volume Profile",
+    "role": "Where · 找关键位",
+    "name_cn": "形态 #3：强势价格拒绝形态",
+    "name_en": "Rejection Setup",
+    "market_state": "剧烈反转 / 针尖反转",
+    "logic": "价格朝一个方向猛烈推进后遭到猛烈反击并迅速反向运动（强势拒绝）。用 Flexible Volume Profile 框选这段拒绝区域，找到其中成交量最大的位置——那里正是反手机构重兵介入的战场。",
+    "checklist": [
+      "出现明确且剧烈的强势价格拒绝（如长影线或快速 V 型反转）",
+      "用 Flexible Volume Profile 测量拒绝波段，定位最密集的成交量簇（优先靠近反转极值处）",
+      "等待价格日后回调至该拒绝筹码簇，顺应拒绝后的新方向进场",
+      "注意区分有效拒绝与普通微弱震荡，拒绝力度越强越有效"
+    ],
+    "sl_tp": "止损置于拒绝波段极值点（强高点/强低点）之外；止盈看向前方高成交量节点或反转目标。"
+  },
+  {
+    "id": "vp-setup-4",
+    "book_id": "01-volume-profile",
+    "chapter_id": "ch-03-volume-profile",
+    "tag": "Volume Profile",
+    "role": "Where · 反转修正",
+    "name_cn": "反转形态（旧支撑变阻力）",
+    "name_en": "Reversal Trade",
+    "market_state": "关键筹码区被强势击穿",
+    "logic": "当一个原本看多/看空的强成交量位（Setup #1/#2/#3）被价格强势直接击穿而非反弹时，说明反方向机构更加强大。价格后续回踩该被击穿的筹码区时，原支撑转为强阻力（反之亦然）。",
+    "checklist": [
+      "确认原有效 Volume Profile 支撑/阻力位被强势实体 K 线彻底突破",
+      "拒绝盲目追单，等待价格回抽测试被突破的同一筹码位",
+      "顺应新的突破方向进场，博弈被套盘止损与新机构护盘"
+    ],
+    "sl_tp": "止损设在原筹码区另一侧之外；止盈瞄准下一个结构性支撑阻力位。"
+  },
+  {
+    "id": "pa-setup-1",
+    "book_id": "01-volume-profile",
+    "chapter_id": "ch-02-price-action",
+    "tag": "Price Action",
+    "role": "Where · 结构共振",
+    "name_cn": "开盘单边驱动 & 失败拍卖",
+    "name_en": "Open-drive & Failed Auction",
+    "market_state": "开盘爆发 / 假突破猎杀止损",
+    "logic": "Open-drive 体现机构毫无犹豫的进场意愿；Failed Auction 则是价格假突破前日/前周高低点扫掉散户止损后迅速缩回，两者都是极佳的价格行为背景信号。",
+    "checklist": [
+      "Open-drive：寻找开盘或窄盘后单边爆发的起点，回踩起点区域常有强反应",
+      "Failed Auction：标记前日/前周高低点及弱高/弱低点，观察假突破后的快速吞没回归",
+      "结合 Volume Profile 确认假突破内部是否伴随大量套牢筹码"
+    ],
+    "sl_tp": "止损放在假突破极值点外侧；目标指向原震荡区另一端或 POC。"
+  },
+  {
+    "id": "vwap-setup-1",
+    "book_id": "02-vwap",
+    "chapter_id": "ch-03-vwap-trading-strategies",
+    "tag": "VWAP",
+    "role": "Context · 锚定动态位",
+    "name_cn": "VWAP 策略 #1：价格对锚定 VWAP 的反应",
+    "name_en": "Strategy #1: Reactions to Anchored VWAP",
+    "market_state": "趋势回踩 / 重大事件后重测",
+    "logic": "将 VWAP 锚定在关键起点（年度/月度/周度/日度开盘、重要波段高低点、趋势起点、重大宏观新闻 K 线、密集筹码区、跳空缺口或财报日）。当价格首次回踩该 Anchored VWAP 时，机构算法成本线会引发明显反应。",
+    "checklist": [
+      "选择市场共识度高的锚点：主要日期、显眼波段点、趋势起点、宏观新闻 K 线或重筹码区",
+      "确认价格已明显脱离该 AVWAP 并在其上方（看多）或下方（看空）运行",
+      "等待价格回踩触及 AVWAP；优先寻找与 Volume Profile / S/R 共振的位置",
+      "避免在 AVWAP 来回被频繁穿越的窄幅泥潭中交易"
+    ],
+    "sl_tp": "止损置于 AVWAP 另一侧的波段高低点或筹码障碍外；止盈可参考前高/前低、Volume Profile HVN 或 ATR。"
+  },
+  {
+    "id": "vwap-setup-2",
+    "book_id": "02-vwap",
+    "chapter_id": "ch-03-vwap-trading-strategies",
+    "tag": "VWAP",
+    "role": "Context · 震荡与趋势",
+    "name_cn": "VWAP 策略 #2：一倍标准差带（震荡 & 趋势）",
+    "name_en": "Strategy #2: 1st VWAP Deviations (Rotation & Trend)",
+    "market_state": "震荡区间（Rotation）/ 单边趋势（Trend）",
+    "logic": "一倍标准差带（1st Deviation）区分两种环境：震荡市中，价格在上下一倍标准差带之间来回摆动，触及上沿做空、下沿做多；趋势市中，价格沿一倍标准差带外侧运行，每次回踩该标准差带即为顺势加仓点。",
+    "checklist": [
+      "先判断市况：VWAP 走平且价格在通道内来回穿梭 → 用 Rotation 震荡策略",
+      "若 VWAP 明显倾斜且价格持续运行在一倍标准差带之外 → 用 Trend 趋势回踩策略",
+      "将 1st Deviation 与 Volume Profile 筹码峰或 S/R 位叠加（Combo），过滤孤立信号",
+      "趋势中只在首次/二次健康回踩介入，警惕末端背离"
+    ],
+    "sl_tp": "震荡策略目标看向 VWAP 中轴或对侧一倍标准差带；趋势策略可用 ATR 或关键高低点移动止盈。"
+  },
+  {
+    "id": "vwap-combo",
+    "book_id": "02-vwap",
+    "chapter_id": "ch-04-confluences-with-other-strategies",
+    "tag": "VWAP",
+    "role": "Context · 王牌共振",
+    "name_cn": "多重策略共振组合（Combos）",
+    "name_en": "Confluences & Multi-Setup Combos",
+    "market_state": "高胜率多重重叠区域",
+    "logic": "Trader Dale 体系的精髓在于“叠加”：当 Price Action（支撑变阻力）+ Volume Profile（Trend/Accumulation 筹码区）+ VWAP / 1st Deviation 指向同一价格区间时，胜率远高于单一工具。",
+    "checklist": [
+      "至少具备 2 个以上独立维度的支撑/阻力依据指向同一窄区间",
+      "例：Volume Profile 趋势成交量簇 + VWAP 一倍标准差带 + 水平 S/R 互换位",
+      "强共振区域可直接首触进场，或配合 Order Flow 二次精准确认"
+    ],
+    "sl_tp": "止损放在多重障碍（Combined Barriers）之后，让价格必须同时击穿多道机构防线才会触发止损。"
+  },
+  {
+    "id": "of-setup-1",
+    "book_id": "03-order-flow",
+    "chapter_id": "ch-07-order-flow-trading-setups",
+    "tag": "Order Flow",
+    "role": "When · 进场形态",
+    "name_cn": "订单流形态 #1：足迹图成交量簇",
+    "name_en": "OF Setup #1: Volume Clusters (Trend / Rejection)",
+    "market_state": "微观趋势推进 / 微观强势拒绝",
+    "logic": "在 Footprint 订单流图表上识别单边趋势途中或强势价格拒绝内部出现的异常高成交量簇（突出大数字），标记为微观支撑/阻力位，等待回调测试进场。",
+    "checklist": [
+      "在明确短线趋势或急促拒绝中，观察 Footprint 内部是否出现远超周围的巨量成交簇",
+      "优先选择与大周期 Volume Profile 或 VWAP 同向的微观成交量簇",
+      "价格回踩该价位时观察是否出现 Delta 翻转或买/卖盘护盘"
+    ],
+    "sl_tp": "止损设在成交量簇后方 2–3 个 tick 或拒绝极值外；止盈看向对面首个高成交量阻力或采用追踪止盈。"
+  },
+  {
+    "id": "of-setup-2",
+    "book_id": "03-order-flow",
+    "chapter_id": "ch-07-order-flow-trading-setups",
+    "tag": "Order Flow",
+    "role": "When · 进场形态",
+    "name_cn": "订单流形态 #2：多重高成交量节点",
+    "name_en": "OF Setup #2: Multiple Nodes",
+    "market_state": "连续 K 线在同一价位密集换手",
+    "logic": "相邻两根或以上 Footprint 的最高成交量节点（HVN）几乎落在同一水平线上，表明大机构正在该精确价位持续建仓或防守，构成极可靠的短线 S/R。",
+    "checklist": [
+      "确认 2 根及以上连续 Footprint 的 HVN 水平对齐（软件中通常高亮显示）",
+      "观察价格离开该多重节点后的方向（确认机构意图）",
+      "等待价格回踩该水平线进场，或用作已有大周期关键位的超强确认"
+    ],
+    "sl_tp": "止损置于多重节点另一侧之外；止盈看向前方微观筹码区或大周期目标位。"
+  },
+  {
+    "id": "of-setup-3",
+    "book_id": "03-order-flow",
+    "chapter_id": "ch-07-order-flow-trading-setups",
+    "tag": "Order Flow",
+    "role": "When · 进场形态",
+    "name_cn": "订单流形态 #3：大单过滤器",
+    "name_en": "OF Setup #3: Trades Filter",
+    "market_state": "单笔机构巨单突现",
+    "logic": "通过 Trades Filter 滤除散户噪音，专门捕捉单个价位上爆发的机构巨额单笔成交，追踪“聪明钱”真实落脚点并在回测时跟随。",
+    "checklist": [
+      "根据所交易品种的流动性合理设置 Trades Filter 阈值（不宜过小导致满屏噪音）",
+      "观察巨额成交后价格的即时方向（大单出现后向上拉升→支撑；向下砸盘→阻力）",
+      "结合大周期 S/R 位过滤孤立大单，等待价格回测该巨单价位介入"
+    ],
+    "sl_tp": "止损放在大单价位与最近微观高低点之外；若出现反向巨单警告可提前离场。"
+  },
+  {
+    "id": "of-setup-4",
+    "book_id": "03-order-flow",
+    "chapter_id": "ch-07-order-flow-trading-setups",
+    "tag": "Order Flow",
+    "role": "When · 进场形态",
+    "name_cn": "订单流形态 #4：堆叠失衡",
+    "name_en": "OF Setup #4: Stacked Imbalances",
+    "market_state": "机构暴力扫单 / 连续 3+ 档失衡",
+    "logic": "当同一根 Footprint 中连续出现 3 个及以上同向买卖失衡（单边成交 ≥ 对角线对手盘 300%）时，标志着激进机构全力发起攻击。该堆叠失衡带在回踩时极具支撑/阻力效应。",
+    "checklist": [
+      "确认出现连续 ≥ 3 档同向买入失衡（右侧）或卖出失衡（左侧）",
+      "堆叠失衡带伴随价格强势推进更有价值",
+      "标记失衡区起点/区域，等待价格首次回踩测试时顺势入场"
+    ],
+    "sl_tp": "止损设在堆叠失衡区下方/上方外侧；如价格毫无阻力地直接吞没整个失衡带则说明失效。"
+  },
+  {
+    "id": "of-setup-5",
+    "book_id": "03-order-flow",
+    "chapter_id": "ch-07-order-flow-trading-setups",
+    "tag": "Order Flow",
+    "role": "When · 磁吸目标 / 预警",
+    "name_cn": "订单流形态 #5：未完成竞价",
+    "name_en": "OF Setup #5: Unfinished Business",
+    "market_state": "极值点未归零的市场瑕疵",
+    "logic": "标准完成的高点 Bid 应为 0、低点 Ask 应为 0。若反转极值点双方仍有成交（未归零），说明拍卖未彻底完成，该价位会像“磁铁”一样吸引价格回访修复。既可作为止盈磁吸目标，也可用来警惕假反转避免逆势踩坑！",
+    "checklist": [
+      "识别波段高点（Bid ≠ 0）或波段低点（Ask ≠ 0）的 Unfinished Business 标记",
+      "切忌紧贴未完成竞价之前逆势进场（极易被扫损修复）",
+      "可将其作为顺势交易的高胜率止盈目标（Take Profit Magnet），或待其被测试修复后配合确认信号反转进场"
+    ],
+    "sl_tp": "止损需避开未完成竞价区域（放在其外侧）；止盈可精准挂在未完成竞价价位处。"
+  },
+  {
+    "id": "of-confirm-all",
+    "book_id": "03-order-flow",
+    "chapter_id": "ch-08-order-flow-confirmations",
+    "tag": "Order Flow",
+    "role": "When · 四大进场确认",
+    "name_cn": "订单流四大进场确认武器",
+    "name_en": "4 Order Flow Entry Confirmations",
+    "market_state": "价格抵达 VP / VWAP 关键位时",
+    "logic": "到达大周期关键位后不必盲目挂单硬接，可在 Footprint 上等待以下四大订单流确认信号之一再扣动扳机，极大降低接飞刀风险。",
+    "checklist": [
+      "确认 #1 大额限价单（Big Limit Orders）：关键位上突然出现异常巨量被动挂单拦路",
+      "确认 #2 筹码吸收（Absorption）：主动方疯狂砸单/扫单却无法推进价格，被对手盘限价单全盘吃下",
+      "确认 #3 激进市价单与 Delta 翻转（Aggressive Orders & Delta）：Delta 骤然翻正/翻负并伴随同向失衡启动",
+      "确认 #4 累积 Delta 背离（Cumulative Delta Divergence）：价格创新低但 CD 抬高（看涨背离），或价格创新高但 CD 走低（看跌背离）"
+    ],
+    "sl_tp": "确认后立即入场，止损紧贴刚形成的吸收区/大单墙外侧，大幅缩小止损并放大盈亏比（RRR）。"
+  }
+]
