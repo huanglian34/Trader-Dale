@@ -3,9 +3,9 @@
 __pycache__/
 *.py[cod]
 
-# Original source PDFs & intermediate extraction/translation caches
+# Original source PDFs & intermediate extraction/translation caches (root only, keep site/data/)
 *.pdf
-data/
+/data/
 
 # Avoid duplicating 58MB of chart images in git (site/assets/ holds the deployed copies)
 books/*/assets/
