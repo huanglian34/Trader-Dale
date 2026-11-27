@@ -70,7 +70,7 @@
     } catch { return { ...defaultState }; }
   }
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   }
 
   let toastTimer = null;
@@ -643,12 +643,12 @@
       };
     });
     art.querySelectorAll('.blk-tools .hl-swatch').forEach(sw => {
-        sw.onclick = (e) => {
-          e.stopPropagation();
-          const blkId = Number(sw.parentElement.dataset.hlBlk);
-          applyHighlightToBlock(book.id, ch.id, blkId, sw.dataset.color);
-        };
-      });
+      sw.onclick = (e) => {
+        e.stopPropagation();
+        const blkId = Number(sw.parentElement.dataset.hlBlk);
+        applyHighlightToBlock(book.id, ch.id, blkId, sw.dataset.color);
+      };
+    });
     art.querySelectorAll('[data-open-lb]').forEach(el => {
       el.onclick = () => openLightbox(Number(el.dataset.openLb));
     });
@@ -956,183 +956,183 @@
     splitScale = 1;
     splitPane.classList.remove('hidden');
     splitResizer.classList.remove('hidden');
-      if (!isMobile() && window.innerWidth < 1420 && !state.sidebarCollapsed) {
-        state.sidebarCollapsed = true; applyPrefs();
-      }
-      updateSplitView();
+    if (!isMobile() && window.innerWidth < 1420 && !state.sidebarCollapsed) {
+      state.sidebarCollapsed = true; applyPrefs();
     }
-    function closeSplitChart() {
-      splitPane.classList.add('hidden');
-      splitResizer.classList.add('hidden');
-    }
+    updateSplitView();
+  }
+  function closeSplitChart() {
+    splitPane.classList.add('hidden');
+    splitResizer.classList.add('hidden');
+  }
 
-    // Drag resizer for split pane (Mouse + Touch)
-    let resizing = false;
-      function handleResizeMove(clientX, clientY) {
-        if (!resizing) return;
-        const stageRect = document.getElementById('stageWrap').getBoundingClientRect();
-        if (isMobile()) {
-          const pct = Math.min(64, Math.max(22, ((clientY - stageRect.top) / stageRect.height) * 100));
-          splitPane.style.height = `${pct.toFixed(1)}%`;
-        } else {
-          const pct = Math.min(72, Math.max(26, ((clientX - stageRect.left) / stageRect.width) * 100));
-          splitPane.style.width = `${pct.toFixed(1)}%`;
-        }
-      }
-      splitResizer.addEventListener('mousedown', (e) => {
-        resizing = true; splitResizer.classList.add('dragging');
-        document.body.style.cursor = isMobile() ? 'row-resize' : 'col-resize';
-        e.preventDefault();
-      });
-        splitResizer.addEventListener('touchstart', (e) => {
-          resizing = true; splitResizer.classList.add('dragging');
-          e.preventDefault();
-        }, { passive: false });
-        window.addEventListener('mousemove', (e) => handleResizeMove(e.clientX, e.clientY));
-        window.addEventListener('touchmove', (e) => {
-          if (!resizing || !e.touches.length) return;
-          e.preventDefault();
-          handleResizeMove(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: false });
-        function endResize() {
-          if (!resizing) return;
-          resizing = false; splitResizer.classList.remove('dragging'); document.body.style.cursor = '';
+  // Drag resizer for split pane (Mouse + Touch)
+  let resizing = false;
+  function handleResizeMove(clientX, clientY) {
+    if (!resizing) return;
+    const stageRect = document.getElementById('stageWrap').getBoundingClientRect();
+    if (isMobile()) {
+      const pct = Math.min(64, Math.max(22, ((clientY - stageRect.top) / stageRect.height) * 100));
+      splitPane.style.height = `${pct.toFixed(1)}%`;
+    } else {
+      const pct = Math.min(72, Math.max(26, ((clientX - stageRect.left) / stageRect.width) * 100));
+      splitPane.style.width = `${pct.toFixed(1)}%`;
     }
+  }
+  splitResizer.addEventListener('mousedown', (e) => {
+    resizing = true; splitResizer.classList.add('dragging');
+    document.body.style.cursor = isMobile() ? 'row-resize' : 'col-resize';
+    e.preventDefault();
+  });
+  splitResizer.addEventListener('touchstart', (e) => {
+    resizing = true; splitResizer.classList.add('dragging');
+    e.preventDefault();
+  }, { passive: false });
+  window.addEventListener('mousemove', (e) => handleResizeMove(e.clientX, e.clientY));
+  window.addEventListener('touchmove', (e) => {
+    if (!resizing || !e.touches.length) return;
+    e.preventDefault();
+    handleResizeMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+  function endResize() {
+    if (!resizing) return;
+    resizing = false; splitResizer.classList.remove('dragging'); document.body.style.cursor = '';
+  }
   window.addEventListener('mouseup', endResize);
-    window.addEventListener('touchend', endResize);
-    window.addEventListener('touchcancel', endResize);
+  window.addEventListener('touchend', endResize);
+  window.addEventListener('touchcancel', endResize);
 
-    document.getElementById('splitClose').onclick = closeSplitChart;
-    document.getElementById('splitPrev').onclick = () => { splitIdx = (splitIdx - 1 + currentCharts.length) % currentCharts.length; splitScale = 1; updateSplitView(); };
-    document.getElementById('splitNext').onclick = () => { splitIdx = (splitIdx + 1) % currentCharts.length; splitScale = 1; updateSplitView(); };
-    document.getElementById('splitZoomIn').onclick = () => { splitScale = Math.min(3, splitScale + 0.25); updateSplitView(); };
-    document.getElementById('splitZoomOut').onclick = () => { splitScale = Math.max(0.6, splitScale - 0.25); updateSplitView(); };
-    document.getElementById('splitZoomReset').onclick = () => { splitScale = 1; updateSplitView(); };
-    document.getElementById('splitOpenLb').onclick = () => openLightbox(splitIdx);
-    splitImg.onclick = () => openLightbox(splitIdx);
+  document.getElementById('splitClose').onclick = closeSplitChart;
+  document.getElementById('splitPrev').onclick = () => { splitIdx = (splitIdx - 1 + currentCharts.length) % currentCharts.length; splitScale = 1; updateSplitView(); };
+  document.getElementById('splitNext').onclick = () => { splitIdx = (splitIdx + 1) % currentCharts.length; splitScale = 1; updateSplitView(); };
+  document.getElementById('splitZoomIn').onclick = () => { splitScale = Math.min(3, splitScale + 0.25); updateSplitView(); };
+  document.getElementById('splitZoomOut').onclick = () => { splitScale = Math.max(0.6, splitScale - 0.25); updateSplitView(); };
+  document.getElementById('splitZoomReset').onclick = () => { splitScale = 1; updateSplitView(); };
+  document.getElementById('splitOpenLb').onclick = () => openLightbox(splitIdx);
+  splitImg.onclick = () => openLightbox(splitIdx);
 
-    // =========================================================================
-    // Fullscreen Lightbox (400% Zoom & Pan + Mobile Pinch, Drag, Double-Tap, Swipe)
-    // =========================================================================
-    let lbIdx = 0, lbScale = 1, lbX = 0, lbY = 0, dragging = false, dragX = 0, dragY = 0;
-    const lbEl = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbStage = document.getElementById('lbStage');
+  // =========================================================================
+  // Fullscreen Lightbox (400% Zoom & Pan + Mobile Pinch, Drag, Double-Tap, Swipe)
+  // =========================================================================
+  let lbIdx = 0, lbScale = 1, lbX = 0, lbY = 0, dragging = false, dragX = 0, dragY = 0;
+  const lbEl = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbStage = document.getElementById('lbStage');
 
-    function updateLb() {
-      lbImg.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
-      document.getElementById('lbZoomPct').textContent = `${Math.round(lbScale * 100)}%`;
+  function updateLb() {
+    lbImg.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
+    document.getElementById('lbZoomPct').textContent = `${Math.round(lbScale * 100)}%`;
+  }
+  function openLightbox(idx) {
+    if (!currentCharts.length) return;
+    lbIdx = (idx + currentCharts.length) % currentCharts.length;
+    const item = currentCharts[lbIdx];
+    lbImg.src = item.src;
+    lbScale = 1; lbX = 0; lbY = 0;
+    updateLb();
+    document.getElementById('lbTitle').textContent = `图 ${lbIdx + 1} · 原书第 ${item.page} 页`;
+    document.getElementById('lbCounter').textContent = `${lbIdx + 1} / ${currentCharts.length}`;
+    const hintEl = document.getElementById('lbHint');
+    if (hintEl) {
+      hintEl.textContent = isMobile()
+        ? '双指缩放（最高 400%） · 单指拖动看细节 · 双击放大/复位 · 左右滑切图'
+        : '滚轮无损缩放（最高 400%） · 按住拖拽平移看足迹图细节 · 方向键 ← / → 切图 · Esc 关闭';
     }
-    function openLightbox(idx) {
-      if (!currentCharts.length) return;
-      lbIdx = (idx + currentCharts.length) % currentCharts.length;
-      const item = currentCharts[lbIdx];
-      lbImg.src = item.src;
-      lbScale = 1; lbX = 0; lbY = 0;
-      updateLb();
-      document.getElementById('lbTitle').textContent = `图 ${lbIdx + 1} · 原书第 ${item.page} 页`;
-      document.getElementById('lbCounter').textContent = `${lbIdx + 1} / ${currentCharts.length}`;
-      const hintEl = document.getElementById('lbHint');
-      if (hintEl) {
-        hintEl.textContent = isMobile()
-          ? '双指缩放（最高 400%） · 单指拖动看细节 · 双击放大/复位 · 左右滑切图'
-          : '滚轮无损缩放（最高 400%） · 按住拖拽平移看足迹图细节 · 方向键 ← / → 切图 · Esc 关闭';
-      }
-      lbEl.classList.remove('hidden');
-    }
-    function closeLightbox() { lbEl.classList.add('hidden'); }
+    lbEl.classList.remove('hidden');
+  }
+  function closeLightbox() { lbEl.classList.add('hidden'); }
 
-    document.getElementById('lbClose').onclick = closeLightbox;
-    document.getElementById('lbPrev').onclick = () => openLightbox(lbIdx - 1);
-    document.getElementById('lbNext').onclick = () => openLightbox(lbIdx + 1);
-    document.getElementById('lbZoomIn').onclick = () => { lbScale = Math.min(4, lbScale + 0.35); updateLb(); };
-    document.getElementById('lbZoomOut').onclick = () => { lbScale = Math.max(0.5, lbScale - 0.35); updateLb(); };
-    document.getElementById('lbZoomReset').onclick = () => { lbScale = 1; lbX = 0; lbY = 0; updateLb(); };
-    document.getElementById('lbPin').onclick = () => { closeLightbox(); openSplitChart(lbIdx); };
+  document.getElementById('lbClose').onclick = closeLightbox;
+  document.getElementById('lbPrev').onclick = () => openLightbox(lbIdx - 1);
+  document.getElementById('lbNext').onclick = () => openLightbox(lbIdx + 1);
+  document.getElementById('lbZoomIn').onclick = () => { lbScale = Math.min(4, lbScale + 0.35); updateLb(); };
+  document.getElementById('lbZoomOut').onclick = () => { lbScale = Math.max(0.5, lbScale - 0.35); updateLb(); };
+  document.getElementById('lbZoomReset').onclick = () => { lbScale = 1; lbX = 0; lbY = 0; updateLb(); };
+  document.getElementById('lbPin').onclick = () => { closeLightbox(); openSplitChart(lbIdx); };
 
-    lbStage.addEventListener('wheel', (e) => {
+  lbStage.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    lbScale = Math.min(4, Math.max(0.5, lbScale + (e.deltaY < 0 ? 0.2 : -0.2)));
+    updateLb();
+  }, { passive: false });
+  lbStage.addEventListener('mousedown', (e) => { dragging = true; dragX = e.clientX - lbX; dragY = e.clientY - lbY; });
+  window.addEventListener('mousemove', (e) => { if (!dragging) return; lbX = e.clientX - dragX; lbY = e.clientY - dragY; updateLb(); });
+  window.addEventListener('mouseup', () => { dragging = false; });
+
+  // Touch gestures for Lightbox
+  let touchMode = 'none'; // 'pan' | 'pinch' | 'swipe'
+  let pinchStartDist = 0, pinchStartScale = 1;
+  let touchStartX = 0, touchStartY = 0, lastTapTime = 0;
+
+  function touchDist(t1, t2) {
+    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+  }
+
+  lbStage.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+      touchMode = 'pinch';
+      pinchStartDist = touchDist(e.touches[0], e.touches[1]);
+      pinchStartScale = lbScale;
       e.preventDefault();
-      lbScale = Math.min(4, Math.max(0.5, lbScale + (e.deltaY < 0 ? 0.2 : -0.2)));
-      updateLb();
-    }, { passive: false });
-    lbStage.addEventListener('mousedown', (e) => { dragging = true; dragX = e.clientX - lbX; dragY = e.clientY - lbY; });
-    window.addEventListener('mousemove', (e) => { if (!dragging) return; lbX = e.clientX - dragX; lbY = e.clientY - dragY; updateLb(); });
-    window.addEventListener('mouseup', () => { dragging = false; });
-
-    // Touch gestures for Lightbox
-    let touchMode = 'none'; // 'pan' | 'pinch' | 'swipe'
-    let pinchStartDist = 0, pinchStartScale = 1;
-    let touchStartX = 0, touchStartY = 0, lastTapTime = 0;
-
-    function touchDist(t1, t2) {
-      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
-    }
-
-    lbStage.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 2) {
-        touchMode = 'pinch';
-        pinchStartDist = touchDist(e.touches[0], e.touches[1]);
-        pinchStartScale = lbScale;
+    } else if (e.touches.length === 1) {
+      const t = e.touches[0];
+      const now = Date.now();
+      if (now - lastTapTime < 280) {
+        // Double tap toggles 1x <-> 2.2x zoom
+        if (lbScale > 1.1) { lbScale = 1; lbX = 0; lbY = 0; }
+        else { lbScale = 2.2; lbX = 0; lbY = 0; }
+        updateLb();
+        lastTapTime = 0;
+        touchMode = 'none';
         e.preventDefault();
-      } else if (e.touches.length === 1) {
-        const t = e.touches[0];
-        const now = Date.now();
-        if (now - lastTapTime < 280) {
-          // Double tap toggles 1x <-> 2.2x zoom
-          if (lbScale > 1.1) { lbScale = 1; lbX = 0; lbY = 0; }
-          else { lbScale = 2.2; lbX = 0; lbY = 0; }
-          updateLb();
-          lastTapTime = 0;
-          touchMode = 'none';
-          e.preventDefault();
-          return;
-        }
-        lastTapTime = now;
-        touchStartX = t.clientX;
-        touchStartY = t.clientY;
-        dragX = t.clientX - lbX;
-        dragY = t.clientY - lbY;
-        touchMode = lbScale > 1.05 ? 'pan' : 'swipe';
+        return;
       }
-    }, { passive: false });
+      lastTapTime = now;
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      dragX = t.clientX - lbX;
+      dragY = t.clientY - lbY;
+      touchMode = lbScale > 1.05 ? 'pan' : 'swipe';
+    }
+  }, { passive: false });
 
-    lbStage.addEventListener('touchmove', (e) => {
-      if (touchMode === 'pinch' && e.touches.length === 2) {
-        e.preventDefault();
-        const d = touchDist(e.touches[0], e.touches[1]);
-        if (pinchStartDist > 0) {
-          lbScale = Math.min(4, Math.max(0.7, pinchStartScale * (d / pinchStartDist)));
-          if (lbScale <= 1.02) { lbX = 0; lbY = 0; }
-          updateLb();
-        }
-      } else if (touchMode === 'pan' && e.touches.length === 1) {
-        e.preventDefault();
-        lbX = e.touches[0].clientX - dragX;
-        lbY = e.touches[0].clientY - dragY;
+  lbStage.addEventListener('touchmove', (e) => {
+    if (touchMode === 'pinch' && e.touches.length === 2) {
+      e.preventDefault();
+      const d = touchDist(e.touches[0], e.touches[1]);
+      if (pinchStartDist > 0) {
+        lbScale = Math.min(4, Math.max(0.7, pinchStartScale * (d / pinchStartDist)));
+        if (lbScale <= 1.02) { lbX = 0; lbY = 0; }
         updateLb();
       }
-    }, { passive: false });
+    } else if (touchMode === 'pan' && e.touches.length === 1) {
+      e.preventDefault();
+      lbX = e.touches[0].clientX - dragX;
+      lbY = e.touches[0].clientY - dragY;
+      updateLb();
+    }
+  }, { passive: false });
 
-    lbStage.addEventListener('touchend', (e) => {
-      if (touchMode === 'swipe' && e.changedTouches.length === 1 && lbScale <= 1.05) {
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 55 && Math.abs(dy) < 80) {
-          if (dx < 0) openLightbox(lbIdx + 1);
-          else openLightbox(lbIdx - 1);
-        }
+  lbStage.addEventListener('touchend', (e) => {
+    if (touchMode === 'swipe' && e.changedTouches.length === 1 && lbScale <= 1.05) {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dy) < 80) {
+        if (dx < 0) openLightbox(lbIdx + 1);
+        else openLightbox(lbIdx - 1);
       }
-      if (e.touches.length === 0) touchMode = 'none';
-    });
+    }
+    if (e.touches.length === 0) touchMode = 'none';
+  });
 
-    // =========================================================================
-    // 3. Setups & 4. Glossary Views
-    // =========================================================================
-    function renderSetups() {
-      const tags = ['all', 'Volume Profile', 'Price Action', 'VWAP', 'Order Flow'];
-      const list = state.setupFilter === 'all' ? DATA.setups : DATA.setups.filter(s => s.tag === state.setupFilter);
-      const sec = document.getElementById('view-setups');
-      sec.innerHTML = `
+  // =========================================================================
+  // 3. Setups & 4. Glossary Views
+  // =========================================================================
+  function renderSetups() {
+    const tags = ['all', 'Volume Profile', 'Price Action', 'VWAP', 'Order Flow'];
+    const list = state.setupFilter === 'all' ? DATA.setups : DATA.setups.filter(s => s.tag === state.setupFilter);
+    const sec = document.getElementById('view-setups');
+    sec.innerHTML = `
       <div class="page-wrap">
         <div class="page-header">
           <h1>实战策略速查清单</h1>
@@ -1159,23 +1159,23 @@
         </div>
       </div>
     `;
-      sec.querySelectorAll('[data-stag]').forEach(b => { b.onclick = () => { state.setupFilter = b.dataset.stag; saveState(); renderSetups(); }; });
-      sec.querySelectorAll('[data-go-book]').forEach(b => {
-        b.onclick = () => { state.bookId = b.dataset.goBook; state.chapterId = b.dataset.goCh; saveState(); setView('reader'); };
-      });
-    }
+    sec.querySelectorAll('[data-stag]').forEach(b => { b.onclick = () => { state.setupFilter = b.dataset.stag; saveState(); renderSetups(); }; });
+    sec.querySelectorAll('[data-go-book]').forEach(b => {
+      b.onclick = () => { state.bookId = b.dataset.goBook; state.chapterId = b.dataset.goCh; saveState(); setView('reader'); };
+    });
+  }
 
-    let glossQ = '';
-    function renderGlossary() {
-      const cats = ['all', ...new Set(DATA.glossary.map(g => g.category))];
-      const q = glossQ.trim().toLowerCase();
-      const list = DATA.glossary.filter(g => {
-        if (state.glossFilter !== 'all' && g.category !== state.glossFilter) return false;
-        if (!q) return true;
-        return (g.term + ' ' + g.cn + ' ' + (g.aliases || []).join(' ') + ' ' + g.definition).toLowerCase().includes(q);
-      });
-      const sec = document.getElementById('view-glossary');
-      sec.innerHTML = `
+  let glossQ = '';
+  function renderGlossary() {
+    const cats = ['all', ...new Set(DATA.glossary.map(g => g.category))];
+    const q = glossQ.trim().toLowerCase();
+    const list = DATA.glossary.filter(g => {
+      if (state.glossFilter !== 'all' && g.category !== state.glossFilter) return false;
+      if (!q) return true;
+      return (g.term + ' ' + g.cn + ' ' + (g.aliases || []).join(' ') + ' ' + g.definition).toLowerCase().includes(q);
+    });
+    const sec = document.getElementById('view-glossary');
+    sec.innerHTML = `
       <div class="page-wrap">
         <div class="page-header">
           <h1>统一核心交易术语词典</h1>
@@ -1197,291 +1197,291 @@
         </div>
       </div>
     `;
-      const inp = document.getElementById('glossSearch');
-      inp.oninput = () => {
-        glossQ = inp.value;
-        const pos = inp.selectionStart;
-        renderGlossary();
-        const inp2 = document.getElementById('glossSearch');
-        inp2.focus(); inp2.setSelectionRange(pos, pos);
-      };
-      sec.querySelectorAll('[data-gcat]').forEach(b => { b.onclick = () => { state.glossFilter = b.dataset.gcat; saveState(); renderGlossary(); }; });
+    const inp = document.getElementById('glossSearch');
+    inp.oninput = () => {
+      glossQ = inp.value;
+      const pos = inp.selectionStart;
+      renderGlossary();
+      const inp2 = document.getElementById('glossSearch');
+      inp2.focus(); inp2.setSelectionRange(pos, pos);
+    };
+    sec.querySelectorAll('[data-gcat]').forEach(b => { b.onclick = () => { state.glossFilter = b.dataset.gcat; saveState(); renderGlossary(); }; });
+  }
+
+  // Hover (Desktop) & Tap (Mobile) Glossary Tooltip
+  const tt = document.getElementById('termTooltip');
+  let ttPinned = false;
+
+  function showTermTooltip(hl) {
+    if (!hl || hl.closest('.no-terms')) return false;
+    if (hl.closest('.en-txt') && (state.langMode === 'bilingual' || state.langMode === 'split')) return false;
+    const g = DATA.glossary.find(x => x.term === hl.dataset.term);
+    if (!g) return false;
+    document.getElementById('ttCn').textContent = g.cn;
+    document.getElementById('ttCat').textContent = g.category;
+    document.getElementById('ttTerm').textContent = g.term;
+    document.getElementById('ttDef').textContent = g.definition;
+    tt.classList.remove('hidden');
+    if (!isMobile()) {
+      const r = hl.getBoundingClientRect();
+      const top = r.bottom + 140 > window.innerHeight ? Math.max(12, r.top - 134) : r.bottom + 8;
+      const left = Math.min(window.innerWidth - 336, Math.max(12, r.left));
+      tt.style.top = `${top}px`;
+      tt.style.left = `${left}px`;
     }
+    return true;
+  }
 
-    // Hover (Desktop) & Tap (Mobile) Glossary Tooltip
-    const tt = document.getElementById('termTooltip');
-      let ttPinned = false;
+  function hideTermTooltip() {
+    ttPinned = false;
+    tt.classList.add('hidden');
+  }
 
-      function showTermTooltip(hl) {
-        if (!hl || hl.closest('.no-terms')) return false;
-        if (hl.closest('.en-txt') && (state.langMode === 'bilingual' || state.langMode === 'split')) return false;
-        const g = DATA.glossary.find(x => x.term === hl.dataset.term);
-        if (!g) return false;
-        document.getElementById('ttCn').textContent = g.cn;
-        document.getElementById('ttCat').textContent = g.category;
-        document.getElementById('ttTerm').textContent = g.term;
-        document.getElementById('ttDef').textContent = g.definition;
-        tt.classList.remove('hidden');
-        if (!isMobile()) {
-          const r = hl.getBoundingClientRect();
-          const top = r.bottom + 140 > window.innerHeight ? Math.max(12, r.top - 134) : r.bottom + 8;
-          const left = Math.min(window.innerWidth - 336, Math.max(12, r.left));
-          tt.style.top = `${top}px`;
-          tt.style.left = `${left}px`;
-        }
-        return true;
-      }
-
-      function hideTermTooltip() {
-        ttPinned = false;
-        tt.classList.add('hidden');
-      }
-
-      document.addEventListener('mouseover', (e) => {
-        if (isMobile() || ttPinned) return;
-        const hl = e.target.closest('.term-hl');
-        if (hl) showTermTooltip(hl);
-      });
-      document.addEventListener('mouseout', (e) => {
-        if (isMobile() || ttPinned) return;
-        if (e.target.closest('.term-hl')) tt.classList.add('hidden');
-      });
-      document.addEventListener('click', (e) => {
-        const hl = e.target.closest('.term-hl');
-        if (hl) {
-          if (showTermTooltip(hl)) {
-            e.stopPropagation();
-            hideParaActionBar();
-            ttPinned = true;
-          }
-          return;
-        }
-        if (!e.target.closest('#termTooltip')) {
-          hideTermTooltip();
-        }
-      });
-      document.getElementById('ttClose').onclick = (e) => {
+  document.addEventListener('mouseover', (e) => {
+    if (isMobile() || ttPinned) return;
+    const hl = e.target.closest('.term-hl');
+    if (hl) showTermTooltip(hl);
+  });
+  document.addEventListener('mouseout', (e) => {
+    if (isMobile() || ttPinned) return;
+    if (e.target.closest('.term-hl')) tt.classList.add('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    const hl = e.target.closest('.term-hl');
+    if (hl) {
+      if (showTermTooltip(hl)) {
         e.stopPropagation();
-        hideTermTooltip();
-      };
-
-      // Global Search Modal (Ctrl+K)
-      const searchModal = document.getElementById('searchModal');
-      const searchInput = document.getElementById('searchInput');
-      const searchResults = document.getElementById('searchResults');
-      let searchBook = 'all';
-
-      function openSearch() {
-        if (isMobile()) closeAllMobileSheets();
-        searchModal.classList.remove('hidden');
-        searchInput.focus();
-        searchInput.select();
+        hideParaActionBar();
+        ttPinned = true;
       }
-      function closeSearch() { searchModal.classList.add('hidden'); }
+      return;
+    }
+    if (!e.target.closest('#termTooltip')) {
+      hideTermTooltip();
+    }
+  });
+  document.getElementById('ttClose').onclick = (e) => {
+    e.stopPropagation();
+    hideTermTooltip();
+  };
 
-      function runSearch() {
-        const q = searchInput.value.trim();
-        if (q.length < 2) {
-          searchResults.innerHTML = '<div class="empty-hint">输入 2 个以上字符，实时检索 3 本书 478 页双语内容</div>';
-          return;
-        }
-        const ql = q.toLowerCase();
-        const hits = [];
-        for (const b of DATA.books) {
-          if (searchBook !== 'all' && b.id !== searchBook) continue;
-          for (const ch of b.chapters) {
-            for (const blk of ch.blocks) {
-              if (blk.type === 'image') continue;
-              const ic = (blk.cn || '').toLowerCase().indexOf(ql);
-              const ie = (blk.en || '').toLowerCase().indexOf(ql);
-              if (ic !== -1 || ie !== -1) {
-                const src = ic !== -1 ? blk.cn : blk.en;
-                const pos = ic !== -1 ? ic : ie;
-                const s = Math.max(0, pos - 38), e = Math.min(src.length, pos + q.length + 78);
-                const raw = (s > 0 ? '…' : '') + src.slice(s, e) + (e < src.length ? '…' : '');
-                const marked = escHtml(raw).replace(new RegExp(escRe(escHtml(q)), 'ig'), m => `<mark>${m}</mark>`);
-                hits.push({ book: b, ch, blk, snippet: marked });
-                if (hits.length >= 60) break;
-              }
-            }
+  // Global Search Modal (Ctrl+K)
+  const searchModal = document.getElementById('searchModal');
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+  let searchBook = 'all';
+
+  function openSearch() {
+    if (isMobile()) closeAllMobileSheets();
+    searchModal.classList.remove('hidden');
+    searchInput.focus();
+    searchInput.select();
+  }
+  function closeSearch() { searchModal.classList.add('hidden'); }
+
+  function runSearch() {
+    const q = searchInput.value.trim();
+    if (q.length < 2) {
+      searchResults.innerHTML = '<div class="empty-hint">输入 2 个以上字符，实时检索 3 本书 478 页双语内容</div>';
+      return;
+    }
+    const ql = q.toLowerCase();
+    const hits = [];
+    for (const b of DATA.books) {
+      if (searchBook !== 'all' && b.id !== searchBook) continue;
+      for (const ch of b.chapters) {
+        for (const blk of ch.blocks) {
+          if (blk.type === 'image') continue;
+          const ic = (blk.cn || '').toLowerCase().indexOf(ql);
+          const ie = (blk.en || '').toLowerCase().indexOf(ql);
+          if (ic !== -1 || ie !== -1) {
+            const src = ic !== -1 ? blk.cn : blk.en;
+            const pos = ic !== -1 ? ic : ie;
+            const s = Math.max(0, pos - 38), e = Math.min(src.length, pos + q.length + 78);
+            const raw = (s > 0 ? '…' : '') + src.slice(s, e) + (e < src.length ? '…' : '');
+            const marked = escHtml(raw).replace(new RegExp(escRe(escHtml(q)), 'ig'), m => `<mark>${m}</mark>`);
+            hits.push({ book: b, ch, blk, snippet: marked });
             if (hits.length >= 60) break;
           }
-          if (hits.length >= 60) break;
         }
-        if (!hits.length) { searchResults.innerHTML = '<div class="empty-hint">未找到匹配内容</div>'; return; }
-        searchResults.innerHTML = hits.map((h, i) => `
+        if (hits.length >= 60) break;
+      }
+      if (hits.length >= 60) break;
+    }
+    if (!hits.length) { searchResults.innerHTML = '<div class="empty-hint">未找到匹配内容</div>'; return; }
+    searchResults.innerHTML = hits.map((h, i) => `
       <div class="sr-item" data-hit="${i}">
         <div class="sr-meta">${escHtml(h.book.short_cn)} · 第 ${h.ch.index} 章 ${escHtml(h.ch.title_cn)} · p.${h.blk.page}</div>
         <div class="sr-snippet">${h.snippet}</div>
       </div>
     `).join('');
-        searchResults.querySelectorAll('.sr-item').forEach(el => {
-          el.onclick = () => {
-            const h = hits[Number(el.dataset.hit)];
-            state.bookId = h.book.id; state.chapterId = h.ch.id; saveState();
-            closeSearch();
-            setView('reader');
-            renderChapter(h.blk.id);
-          };
-        });
-      }
-
-      document.getElementById('btnOpenSearch').onclick = openSearch;
-      document.getElementById('btnCloseSearch').onclick = closeSearch;
-      searchModal.onclick = (e) => { if (e.target === searchModal) closeSearch(); };
-      searchInput.oninput = runSearch;
-      document.querySelectorAll('#searchFilters .filter-pill').forEach(p => {
-        p.onclick = () => {
-          searchBook = p.dataset.book;
-          document.querySelectorAll('#searchFilters .filter-pill').forEach(x => x.classList.toggle('active', x === p));
-          runSearch();
-        };
-      });
-
-      // Topbar, Aa Popover / Mobile Bottom Sheet & Zen Mode
-      btnAa.onclick = (e) => {
-        e.stopPropagation();
-        const opening = pop.classList.contains('hidden');
-        if (opening && isMobile()) {
-          mobileSidebarOpen = false;
-          closeDrawer();
-          hideParaActionBar();
-        }
-        pop.classList.toggle('hidden', !opening);
-        btnAa.classList.toggle('active', opening);
-        syncMobileBackdrop();
+    searchResults.querySelectorAll('.sr-item').forEach(el => {
+      el.onclick = () => {
+        const h = hits[Number(el.dataset.hit)];
+        state.bookId = h.book.id; state.chapterId = h.ch.id; saveState();
+        closeSearch();
+        setView('reader');
+        renderChapter(h.blk.id);
       };
-      document.getElementById('btnCloseAppearance').onclick = (e) => {
-        e.stopPropagation();
-        pop.classList.add('hidden');
-        btnAa.classList.remove('active');
-        syncMobileBackdrop();
-      };
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('#appearancePopover') && !e.target.closest('#btnAppearance')) {
-          pop.classList.add('hidden');
-          btnAa.classList.remove('active');
-          syncMobileBackdrop();
-        }
-        if (!e.target.closest('#paraActionBar') && !e.target.closest('.blk-p, .blk-li')) {
-          hideParaActionBar();
-        }
-      });
+    });
+  }
 
-      document.querySelectorAll('[data-set-theme]').forEach(b => { b.onclick = () => { state.theme = b.dataset.setTheme; saveState(); applyPrefs(); }; });
-      document.querySelectorAll('#langModeGroup button, #topbarLangSwitch button').forEach(b => { b.onclick = () => { state.langMode = b.dataset.mode; saveState(); applyPrefs(); }; });
-      document.querySelectorAll('#fontFamilyGroup button').forEach(b => { b.onclick = () => { state.font = b.dataset.font; saveState(); applyPrefs(); }; });
-      document.querySelectorAll('#lineHeightGroup button').forEach(b => { b.onclick = () => { state.lineHeight = Number(b.dataset.lh); saveState(); applyPrefs(); }; });
-      document.querySelectorAll('#widthGroup button').forEach(b => { b.onclick = () => { state.widthMode = b.dataset.w; saveState(); applyPrefs(); }; });
-      document.getElementById('fontRange').oninput = (e) => { state.fontSize = Number(e.target.value); saveState(); applyPrefs(); };
-      document.getElementById('btnFontInc').onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); saveState(); applyPrefs(); };
-      document.getElementById('btnFontDec').onclick = () => { state.fontSize = Math.max(14, state.fontSize - 1); saveState(); applyPrefs(); };
-      document.getElementById('chkIndent').onchange = (e) => { state.cnIndent = e.target.checked; saveState(); applyPrefs(); };
-      document.getElementById('chkTerms').onchange = (e) => { state.showTerms = e.target.checked; saveState(); applyPrefs(); };
-      document.getElementById('chkSummary').onchange = (e) => { state.showSummary = e.target.checked; saveState(); applyPrefs(); };
+  document.getElementById('btnOpenSearch').onclick = openSearch;
+  document.getElementById('btnCloseSearch').onclick = closeSearch;
+  searchModal.onclick = (e) => { if (e.target === searchModal) closeSearch(); };
+  searchInput.oninput = runSearch;
+  document.querySelectorAll('#searchFilters .filter-pill').forEach(p => {
+    p.onclick = () => {
+      searchBook = p.dataset.book;
+      document.querySelectorAll('#searchFilters .filter-pill').forEach(x => x.classList.toggle('active', x === p));
+      runSearch();
+    };
+  });
 
-      document.getElementById('btnSidebarToggle').onclick = () => {
-        if (isMobile()) {
-          closeDrawer();
-          pop.classList.add('hidden');
-          btnAa.classList.remove('active');
-          hideParaActionBar();
-          mobileSidebarOpen = !mobileSidebarOpen;
-          applyPrefs();
-        } else {
-          state.sidebarCollapsed = !state.sidebarCollapsed;
-          saveState();
-          applyPrefs();
-        }
-      };
-      document.getElementById('btnZenMode').onclick = () => {
-        if (isMobile()) closeAllMobileSheets();
-        state.zenMode = !state.zenMode; saveState(); applyPrefs();
-        showToast(state.zenMode
-          ? (isMobile() ? '已进入专注模式（轻点正文呼出菜单，或点右下角退出）' : '已进入专注模式（移至顶部或按 F 退出）')
-          : '已退出专注模式');
-      };
-      document.getElementById('btnExitZenMobile').onclick = () => {
-        state.zenMode = false;
-        saveState();
-        applyPrefs();
-        showToast('已退出专注模式');
-      };
-      document.getElementById('zenHoverZone').addEventListener('mouseenter', () => document.body.classList.add('zen-reveal'));
-      document.getElementById('topbar').addEventListener('mouseleave', () => {
-        if (!isMobile()) document.body.classList.remove('zen-reveal');
-      });
+  // Topbar, Aa Popover / Mobile Bottom Sheet & Zen Mode
+  btnAa.onclick = (e) => {
+    e.stopPropagation();
+    const opening = pop.classList.contains('hidden');
+    if (opening && isMobile()) {
+      mobileSidebarOpen = false;
+      closeDrawer();
+      hideParaActionBar();
+    }
+    pop.classList.toggle('hidden', !opening);
+    btnAa.classList.toggle('active', opening);
+    syncMobileBackdrop();
+  };
+  document.getElementById('btnCloseAppearance').onclick = (e) => {
+    e.stopPropagation();
+    pop.classList.add('hidden');
+    btnAa.classList.remove('active');
+    syncMobileBackdrop();
+  };
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#appearancePopover') && !e.target.closest('#btnAppearance')) {
+      pop.classList.add('hidden');
+      btnAa.classList.remove('active');
+      syncMobileBackdrop();
+    }
+    if (!e.target.closest('#paraActionBar') && !e.target.closest('.blk-p, .blk-li')) {
+      hideParaActionBar();
+    }
+  });
 
-      document.getElementById('brandHome').onclick = () => setView('dashboard');
-      document.querySelectorAll('.nav-tab, .m-nav-btn').forEach(b => { b.onclick = () => setView(b.dataset.view); });
+  document.querySelectorAll('[data-set-theme]').forEach(b => { b.onclick = () => { state.theme = b.dataset.setTheme; saveState(); applyPrefs(); }; });
+  document.querySelectorAll('#langModeGroup button, #topbarLangSwitch button').forEach(b => { b.onclick = () => { state.langMode = b.dataset.mode; saveState(); applyPrefs(); }; });
+  document.querySelectorAll('#fontFamilyGroup button').forEach(b => { b.onclick = () => { state.font = b.dataset.font; saveState(); applyPrefs(); }; });
+  document.querySelectorAll('#lineHeightGroup button').forEach(b => { b.onclick = () => { state.lineHeight = Number(b.dataset.lh); saveState(); applyPrefs(); }; });
+  document.querySelectorAll('#widthGroup button').forEach(b => { b.onclick = () => { state.widthMode = b.dataset.w; saveState(); applyPrefs(); }; });
+  document.getElementById('fontRange').oninput = (e) => { state.fontSize = Number(e.target.value); saveState(); applyPrefs(); };
+  document.getElementById('btnFontInc').onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); saveState(); applyPrefs(); };
+  document.getElementById('btnFontDec').onclick = () => { state.fontSize = Math.max(14, state.fontSize - 1); saveState(); applyPrefs(); };
+  document.getElementById('chkIndent').onchange = (e) => { state.cnIndent = e.target.checked; saveState(); applyPrefs(); };
+  document.getElementById('chkTerms').onchange = (e) => { state.showTerms = e.target.checked; saveState(); applyPrefs(); };
+  document.getElementById('chkSummary').onchange = (e) => { state.showSummary = e.target.checked; saveState(); applyPrefs(); };
 
-      // Clean inline split dimensions when switching between mobile & desktop viewports
-      let wasMobile = isMobile();
-      window.addEventListener('resize', () => {
-        const nowMobile = isMobile();
-        if (nowMobile !== wasMobile) {
-          wasMobile = nowMobile;
-          splitPane.style.width = '';
-          splitPane.style.height = '';
-          mobileSidebarOpen = false;
-          hideParaActionBar();
-          hideTermTooltip();
-          applyPrefs();
-        }
-      });
-
-      document.getElementById('btnExportNotes').onclick = () => {
-        const lines = ['# Trader Dale 交易三部曲 · 个人复盘笔记与高亮汇总', '', `导出时间：${new Date().toLocaleString()}`, ''];
-        for (const b of DATA.books) {
-          lines.push(`## ${b.title_cn} (${b.title_en})`, '');
-          for (const c of b.chapters) {
-            const k = chKey(b.id, c.id);
-            lines.push(`- [${state.completed[k] ? 'x' : ' '}] 第 ${c.index} 章：${c.title_cn} (p.${c.start_page}-${c.end_page})`);
-            const chHls = c.blocks.filter(blk => blk.type !== 'image' && state.highlights[hlKey(b.id, c.id, blk.id)]);
-            for (const blk of chHls) {
-              lines.push(`  - [高亮 p.${blk.page}] ${blk.cn}`);
-            }
-            if (state.notes[k] && state.notes[k].trim()) {
-              lines.push('', ...state.notes[k].trim().split('\n').map(l => `  > ${l}`), '');
-            }
-          }
-          lines.push('');
-        }
-        const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'trader-dale-study-notes.md'; a.click();
-        URL.revokeObjectURL(url);
-        showToast('已导出 Markdown 笔记与高亮');
-      };
-
-      // Keyboard shortcuts
-      const LANG_CYCLE = ['bilingual', 'split', 'cn', 'en'];
-      window.addEventListener('keydown', (e) => {
-        const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
-        if (e.key === 'Escape') { closeSearch(); closeLightbox(); closeAllMobileSheets(); hideTermTooltip(); hideParaActionBar(); return; }
-        if (!lbEl.classList.contains('hidden')) {
-          if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
-          if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
-          if (e.key === '+' || e.key === '=') { lbScale = Math.min(4, lbScale + 0.35); updateLb(); }
-          if (e.key === '-') { lbScale = Math.max(0.5, lbScale - 0.35); updateLb(); }
-          if (e.key === '0') { lbScale = 1; lbX = 0; lbY = 0; updateLb(); }
-          return;
-        }
-        if (!inInput && state.view === 'reader') {
-          const k = e.key.toLowerCase();
-          if (k === 'b') { state.sidebarCollapsed = !state.sidebarCollapsed; saveState(); applyPrefs(); }
-          if (k === 'o') { openDrawer('outline'); }
-          if (k === 'g') { openDrawer('gallery'); }
-          if (k === 'f') { state.zenMode = !state.zenMode; saveState(); applyPrefs(); showToast(state.zenMode ? '专注模式（按 F 退出）' : '已退出专注模式'); }
-          if (k === 'l') {
-            const nextIdx = (LANG_CYCLE.indexOf(state.langMode) + 1) % LANG_CYCLE.length;
-            state.langMode = LANG_CYCLE[nextIdx]; saveState(); applyPrefs();
-            showToast({ bilingual: '上下对照', split: '左右双栏', cn: '纯中文', en: '纯英文' }[state.langMode]);
-          }
-        }
-      });
-
+  document.getElementById('btnSidebarToggle').onclick = () => {
+    if (isMobile()) {
+      closeDrawer();
+      pop.classList.add('hidden');
+      btnAa.classList.remove('active');
+      hideParaActionBar();
+      mobileSidebarOpen = !mobileSidebarOpen;
       applyPrefs();
-      setView(state.view);
-    })();
+    } else {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      saveState();
+      applyPrefs();
+    }
+  };
+  document.getElementById('btnZenMode').onclick = () => {
+    if (isMobile()) closeAllMobileSheets();
+    state.zenMode = !state.zenMode; saveState(); applyPrefs();
+    showToast(state.zenMode
+      ? (isMobile() ? '已进入专注模式（轻点正文呼出菜单，或点右下角退出）' : '已进入专注模式（移至顶部或按 F 退出）')
+      : '已退出专注模式');
+  };
+  document.getElementById('btnExitZenMobile').onclick = () => {
+    state.zenMode = false;
+    saveState();
+    applyPrefs();
+    showToast('已退出专注模式');
+  };
+  document.getElementById('zenHoverZone').addEventListener('mouseenter', () => document.body.classList.add('zen-reveal'));
+  document.getElementById('topbar').addEventListener('mouseleave', () => {
+    if (!isMobile()) document.body.classList.remove('zen-reveal');
+  });
+
+  document.getElementById('brandHome').onclick = () => setView('dashboard');
+  document.querySelectorAll('.nav-tab, .m-nav-btn').forEach(b => { b.onclick = () => setView(b.dataset.view); });
+
+  // Clean inline split dimensions when switching between mobile & desktop viewports
+  let wasMobile = isMobile();
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobile();
+    if (nowMobile !== wasMobile) {
+      wasMobile = nowMobile;
+      splitPane.style.width = '';
+      splitPane.style.height = '';
+      mobileSidebarOpen = false;
+      hideParaActionBar();
+      hideTermTooltip();
+      applyPrefs();
+    }
+  });
+
+  document.getElementById('btnExportNotes').onclick = () => {
+    const lines = ['# Trader Dale 交易三部曲 · 个人复盘笔记与高亮汇总', '', `导出时间：${new Date().toLocaleString()}`, ''];
+    for (const b of DATA.books) {
+      lines.push(`## ${b.title_cn} (${b.title_en})`, '');
+      for (const c of b.chapters) {
+        const k = chKey(b.id, c.id);
+        lines.push(`- [${state.completed[k] ? 'x' : ' '}] 第 ${c.index} 章：${c.title_cn} (p.${c.start_page}-${c.end_page})`);
+        const chHls = c.blocks.filter(blk => blk.type !== 'image' && state.highlights[hlKey(b.id, c.id, blk.id)]);
+        for (const blk of chHls) {
+          lines.push(`  - [高亮 p.${blk.page}] ${blk.cn}`);
+        }
+        if (state.notes[k] && state.notes[k].trim()) {
+          lines.push('', ...state.notes[k].trim().split('\n').map(l => `  > ${l}`), '');
+        }
+      }
+      lines.push('');
+    }
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'trader-dale-study-notes.md'; a.click();
+    URL.revokeObjectURL(url);
+    showToast('已导出 Markdown 笔记与高亮');
+  };
+
+  // Keyboard shortcuts
+  const LANG_CYCLE = ['bilingual', 'split', 'cn', 'en'];
+  window.addEventListener('keydown', (e) => {
+    const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+    if (e.key === 'Escape') { closeSearch(); closeLightbox(); closeAllMobileSheets(); hideTermTooltip(); hideParaActionBar(); return; }
+    if (!lbEl.classList.contains('hidden')) {
+      if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
+      if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+      if (e.key === '+' || e.key === '=') { lbScale = Math.min(4, lbScale + 0.35); updateLb(); }
+      if (e.key === '-') { lbScale = Math.max(0.5, lbScale - 0.35); updateLb(); }
+      if (e.key === '0') { lbScale = 1; lbX = 0; lbY = 0; updateLb(); }
+      return;
+    }
+    if (!inInput && state.view === 'reader') {
+      const k = e.key.toLowerCase();
+      if (k === 'b') { state.sidebarCollapsed = !state.sidebarCollapsed; saveState(); applyPrefs(); }
+      if (k === 'o') { openDrawer('outline'); }
+      if (k === 'g') { openDrawer('gallery'); }
+      if (k === 'f') { state.zenMode = !state.zenMode; saveState(); applyPrefs(); showToast(state.zenMode ? '专注模式（按 F 退出）' : '已退出专注模式'); }
+      if (k === 'l') {
+        const nextIdx = (LANG_CYCLE.indexOf(state.langMode) + 1) % LANG_CYCLE.length;
+        state.langMode = LANG_CYCLE[nextIdx]; saveState(); applyPrefs();
+        showToast({ bilingual: '上下对照', split: '左右双栏', cn: '纯中文', en: '纯英文' }[state.langMode]);
+      }
+    }
+  });
+
+  applyPrefs();
+  setView(state.view);
+})();
