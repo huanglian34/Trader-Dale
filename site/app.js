@@ -6,6 +6,14 @@
   }
 
   const STORAGE_KEY = 'tbook_trader_dale_v4';
+  const isMobile = () => window.innerWidth <= 860;
+  const THEME_COLORS = {
+    paper: '#faf9f6',
+    sepia: '#f4eee1',
+    sage: '#edf3ee',
+    night: '#15171c',
+  };
+
   const defaultState = {
     theme: 'paper',        // paper | sepia | sage | night
     font: 'noto-sans',     // 8 local fonts
@@ -30,6 +38,9 @@
   };
 
   let state = loadState();
+  // Mobile catalog drawer starts closed by default without overwriting desktop preference
+  let mobileSidebarOpen = false;
+
   function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
@@ -59,7 +70,7 @@
     } catch { return { ...defaultState }; }
   }
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { }
   }
 
   let toastTimer = null;
@@ -122,6 +133,35 @@
   function hlKey(bId, cId, blkId) { return `${bId}/${cId}/${blkId}`; }
 
   const WIDTH_MAP = { narrow: '650px', normal: '760px', wide: '920px' };
+  const LANG_SHORT_LABEL = { cn: '纯中', bilingual: '上下', split: '双栏', en: 'EN' };
+
+  const mobileBackdrop = document.getElementById('mobileBackdrop');
+  const pop = document.getElementById('appearancePopover');
+  const btnAa = document.getElementById('btnAppearance');
+  const sideDrawer = document.getElementById('sideDrawer');
+  const drawerBody = document.getElementById('drawerBody');
+  const sidebarEl = document.getElementById('sidebar');
+
+  function syncMobileBackdrop() {
+    if (!isMobile()) {
+      mobileBackdrop.classList.add('hidden');
+      return;
+    }
+    const sidebarVisible = state.view === 'reader' && mobileSidebarOpen;
+    const drawerVisible = !sideDrawer.classList.contains('hidden');
+    const popVisible = !pop.classList.contains('hidden');
+    mobileBackdrop.classList.toggle('hidden', !(sidebarVisible || drawerVisible || popVisible));
+  }
+
+  function closeAllMobileSheets() {
+    mobileSidebarOpen = false;
+    closeDrawer();
+    pop.classList.add('hidden');
+    btnAa.classList.remove('active');
+    applyPrefs();
+  }
+
+  mobileBackdrop.onclick = closeAllMobileSheets;
 
   function applyPrefs() {
     document.documentElement.setAttribute('data-theme', state.theme);
@@ -130,12 +170,17 @@
     document.documentElement.style.setProperty('--reader-lh', String(state.lineHeight));
     document.documentElement.style.setProperty('--reader-maxw', WIDTH_MAP[state.widthMode] || '760px');
 
+    const metaTheme = document.getElementById('metaThemeColor');
+    if (metaTheme) metaTheme.setAttribute('content', THEME_COLORS[state.theme] || '#faf9f6');
+
     document.body.classList.toggle('zen-mode', state.zenMode && state.view === 'reader');
+    if (!state.zenMode) document.body.classList.remove('zen-reveal');
     document.getElementById('btnZenMode').classList.toggle('active', state.zenMode);
 
+    const effectiveLang = (isMobile() && state.langMode === 'split') ? 'bilingual' : state.langMode;
     const art = document.getElementById('readerArticle');
     art.classList.remove('mode-cn', 'mode-bilingual', 'mode-split', 'mode-en', 'no-terms', 'cn-indent');
-    art.classList.add(`mode-${state.langMode}`);
+    art.classList.add(`mode-${effectiveLang}`);
     if (!state.showTerms) art.classList.add('no-terms');
     if (state.cnIndent) art.classList.add('cn-indent');
 
@@ -143,7 +188,7 @@
     if (sum) sum.classList.toggle('hidden-summary', !state.showSummary);
 
     document.querySelectorAll('[data-set-theme]').forEach(b => b.classList.toggle('active', b.dataset.setTheme === state.theme));
-    document.querySelectorAll('#langModeGroup button, #topbarLangSwitch button').forEach(b => b.classList.toggle('active', b.dataset.mode === state.langMode));
+    document.querySelectorAll('#langModeGroup button, #topbarLangSwitch button').forEach(b => b.classList.toggle('active', b.dataset.mode === effectiveLang));
     document.querySelectorAll('#fontFamilyGroup button').forEach(b => b.classList.toggle('active', b.dataset.font === state.font));
     document.querySelectorAll('#lineHeightGroup button').forEach(b => b.classList.toggle('active', Number(b.dataset.lh) === Number(state.lineHeight)));
     document.querySelectorAll('#widthGroup button').forEach(b => b.classList.toggle('active', b.dataset.w === state.widthMode));
@@ -153,25 +198,38 @@
     document.getElementById('chkTerms').checked = state.showTerms;
     document.getElementById('chkSummary').checked = state.showSummary;
 
-    const sb = document.getElementById('sidebar');
-    sb.classList.toggle('collapsed', state.sidebarCollapsed);
-    document.getElementById('btnSidebarToggle').classList.toggle('active', !state.sidebarCollapsed);
+    const railLangLbl = document.getElementById('railLangLabel');
+    if (railLangLbl) railLangLbl.textContent = LANG_SHORT_LABEL[effectiveLang] || '上下';
+
+    const collapsed = isMobile() ? !mobileSidebarOpen : state.sidebarCollapsed;
+    sidebarEl.classList.toggle('collapsed', collapsed);
+    document.getElementById('btnSidebarToggle').classList.toggle('active', !collapsed);
+    const railCat = document.getElementById('railCatalog');
+    if (railCat) railCat.classList.toggle('active', isMobile() && mobileSidebarOpen);
+
+    syncMobileBackdrop();
   }
 
   function setView(viewName) {
     state.view = viewName;
-    if (viewName !== 'reader') state.zenMode = false;
+    if (viewName !== 'reader') {
+      state.zenMode = false;
+      mobileSidebarOpen = false;
+    }
     saveState();
     const isReader = viewName === 'reader';
-    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+    document.body.classList.toggle('view-reader', isReader);
+    document.querySelectorAll('.nav-tab, .m-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
     document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${viewName}`));
-    document.getElementById('sidebar').classList.toggle('hidden', !isReader);
+    sidebarEl.classList.toggle('hidden', !isReader);
     document.getElementById('btnSidebarToggle').classList.toggle('hidden', !isReader);
     document.getElementById('btnZenMode').classList.toggle('hidden', !isReader);
     document.getElementById('readerCrumb').classList.toggle('hidden', !isReader);
     document.getElementById('topbarLangSwitch').classList.toggle('hidden', !isReader);
     document.getElementById('floatingRail').classList.toggle('hidden', !isReader);
     document.getElementById('readerStatusBar').classList.toggle('hidden', !isReader);
+    hideParaActionBar();
+    hideTermTooltip();
     if (!isReader) {
       closeSplitChart();
       closeDrawer();
@@ -237,7 +295,7 @@
           <div>
             <div class="dash-kicker">TRADER DALE · INSTITUTIONAL TRADING TRILOGY</div>
             <h1>交易三部曲双语精读室</h1>
-            <p>遵循 <strong>Where（成交量分布定位）→ Context（VWAP 控盘与共振）→ When（订单流进场确认）</strong> 实战学习路径。支持 8 款高清字体、4 种护眼纸色、左右双栏同步对照、拖拽分屏看图与段落划重点。</p>
+            <p>遵循 <strong>Where（成交量分布定位）→ Context（VWAP 控盘与共振）→ When（订单流进场确认）</strong> 实战学习路径。支持 4 种护眼纸色、中英切换、分屏对照看图、双指缩放足迹图与段落划重点。</p>
             <div class="dash-actions">
               <button class="btn-primary" id="btnResume">继续精读 · ${escHtml(curBook.short_cn)} 第 ${curCh.index} 章</button>
               <button class="btn-secondary" id="btnToSetups">实战策略清单 (${DATA.setups.length})</button>
@@ -254,10 +312,10 @@
         <div class="books-grid">${cards}</div>
 
         <div class="tips-strip">
-          <div class="tip-col"><strong>中英对照一键切换</strong><span>精读顶栏常驻「纯中 / 上下 / 双栏 / EN」切换；左右双栏支持悬停联动防串行，纯中模式悬停段落可点 EN 随时看原文。</span></div>
-          <div class="tip-col"><strong>可拖拽分屏 + 图表墙</strong><span>点击图表「分屏对照」可自由拖动左右比例；点击右侧悬浮栏「图表」一键纵览本章全部实盘图并跳转正文。</span></div>
-          <div class="tip-col"><strong>段落划重点与笔记导出</strong><span>鼠标移到任意段落左侧可点选三色荧光高亮，所有重点与复盘笔记可在右侧栏汇总并一键导出为 Markdown。</span></div>
-          <div class="tip-col"><strong>高效阅读快捷键</strong><span><code>Ctrl+K</code> 全书检索 · <code>B</code> 目录 · <code>O</code> 提纲 · <code>G</code> 图表墙 · <code>F</code> 专注模式 · <code>L</code> 切中英。</span></div>
+          <div class="tip-col"><strong>中英对照一键切换</strong><span>随时切换「纯中 / 上下 / EN」模式（桌面端支持左右双栏）；纯中模式下点按段落或悬停可按需展开英文原文。</span></div>
+          <div class="tip-col"><strong>分屏对照 + 400% 看图</strong><span>桌面支持左右拖拽分屏，手机支持上下分屏对照；点击任意实盘图表可全屏双指捏合缩放查看足迹图细节。</span></div>
+          <div class="tip-col"><strong>段落划重点与笔记导出</strong><span>手机轻点段落、桌面悬停段首即可三色荧光高亮；所有重点与复盘笔记可在「划重点」汇总并导出 Markdown。</span></div>
+          <div class="tip-col"><strong>术语释义与全文检索</strong><span>点按或悬停正文金色下划线术语即时弹出中英定义；点击搜索按钮或 <code>Ctrl+K</code> 跨三册秒查内容。</span></div>
         </div>
       </div>
     `;
@@ -334,10 +392,24 @@
         closeSplitChart();
         renderSidebar();
         renderChapter();
-        if (window.innerWidth <= 860) { state.sidebarCollapsed = true; applyPrefs(); }
+        if (isMobile()) {
+          mobileSidebarOpen = false;
+          applyPrefs();
+        }
       };
     });
   }
+
+  document.getElementById('btnCloseSidebar').onclick = () => {
+    mobileSidebarOpen = false;
+    applyPrefs();
+  };
+  document.querySelectorAll('[data-sb-view]').forEach(btn => {
+    btn.onclick = () => {
+      mobileSidebarOpen = false;
+      setView(btn.dataset.sbView);
+    };
+  });
 
   let currentCharts = [];
   let currentChapterObj = null;
@@ -356,12 +428,92 @@
     document.getElementById('railHlCount').textContent = hlCnt ? `重点 ${hlCnt}` : '划重点';
   }
 
+  // Mobile tap-to-highlight & peek-EN action bar
+  const paraActionBar = document.getElementById('paraActionBar');
+  const pabPeekEn = document.getElementById('pabPeekEn');
+  const pabClear = document.getElementById('pabClear');
+  let selectedParaBlk = null;
+
+  function hideParaActionBar() {
+    if (selectedParaBlk) {
+      selectedParaBlk.classList.remove('para-selected');
+      selectedParaBlk = null;
+    }
+    paraActionBar.classList.add('hidden');
+  }
+
+  function showParaActionBar(blkEl) {
+    if (selectedParaBlk === blkEl) {
+      hideParaActionBar();
+      return;
+    }
+    if (selectedParaBlk) selectedParaBlk.classList.remove('para-selected');
+    selectedParaBlk = blkEl;
+    selectedParaBlk.classList.add('para-selected');
+
+    const blkId = Number(blkEl.id.replace('blk-', ''));
+    const hasHl = !!state.highlights[hlKey(state.bookId, state.chapterId, blkId)];
+    pabClear.classList.toggle('hidden', !hasHl);
+
+    const isCnOnly = state.langMode === 'cn';
+    pabPeekEn.classList.toggle('hidden', !isCnOnly);
+    if (isCnOnly) {
+      const opened = blkEl.classList.contains('peek-open');
+      pabPeekEn.textContent = opened ? '收起 EN' : 'EN 原文';
+      pabPeekEn.classList.toggle('active', opened);
+    }
+    paraActionBar.classList.remove('hidden');
+  }
+
+  function applyHighlightToBlock(bookId, chId, blkId, color) {
+    const key = hlKey(bookId, chId, blkId);
+    const blkEl = document.getElementById(`blk-${blkId}`);
+    if (!blkEl) return;
+    blkEl.classList.remove('hl-yellow', 'hl-green', 'hl-rose');
+    if (!color || state.highlights[key] === color) {
+      delete state.highlights[key];
+      showToast('已清除段落高亮');
+    } else {
+      state.highlights[key] = color;
+      blkEl.classList.add(`hl-${color}`);
+      showToast('已高亮收藏至「划重点」');
+    }
+    saveState();
+    updateRailCounts();
+    if (!sideDrawer.classList.contains('hidden') && activeDrawerTab === 'highlights') {
+      renderDrawerBody();
+    }
+  }
+
+  paraActionBar.querySelectorAll('[data-pab-color]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      if (!selectedParaBlk) return;
+      const blkId = Number(selectedParaBlk.id.replace('blk-', ''));
+      applyHighlightToBlock(state.bookId, state.chapterId, blkId, btn.dataset.pabColor);
+      hideParaActionBar();
+    };
+  });
+  pabPeekEn.onclick = (e) => {
+    e.stopPropagation();
+    if (!selectedParaBlk) return;
+    selectedParaBlk.classList.toggle('peek-open');
+    const opened = selectedParaBlk.classList.contains('peek-open');
+    pabPeekEn.textContent = opened ? '收起 EN' : 'EN 原文';
+    pabPeekEn.classList.toggle('active', opened);
+  };
+  document.getElementById('pabClose').onclick = (e) => {
+    e.stopPropagation();
+    hideParaActionBar();
+  };
+
   function renderChapter(jumpBlockId) {
     const book = getBook(state.bookId);
     const ch = getChapter(book, state.chapterId);
     state.chapterId = ch.id;
     currentChapterObj = ch;
     currentCharts = [];
+    hideParaActionBar();
 
     document.getElementById('readerCrumb').textContent = `${book.short_cn} · 第 ${ch.index} 章 ${ch.title_cn}`;
     document.getElementById('statusSection').textContent = `${book.title_cn} · 第 ${ch.index} 章 ${ch.title_cn}`;
@@ -393,7 +545,7 @@
             </div>
             <figcaption class="chart-caption">
               <span>图 ${idx + 1} · 原书第 ${b.page} 页</span>
-              <button class="chart-cap-btn" data-pin-chart="${idx}">分屏固定</button>
+              <button class="chart-cap-btn" data-pin-chart="${idx}">分屏对照</button>
               <button class="chart-cap-btn" data-open-lb="${idx}">全屏缩放</button>
             </figcaption>
           </figure>
@@ -485,30 +637,18 @@
       showToast(state.completed[k] ? '已标记本章学完' : '已取消完成标记');
     };
     art.querySelectorAll('.peek-en-btn').forEach(btn => {
-      btn.onclick = () => btn.closest('.blk').classList.toggle('peek-open');
-    });
-    art.querySelectorAll('.blk-tools .hl-swatch').forEach(sw => {
-      sw.onclick = () => {
-        const blkId = Number(sw.parentElement.dataset.hlBlk);
-        const color = sw.dataset.color;
-        const key = hlKey(book.id, ch.id, blkId);
-        const blkEl = document.getElementById(`blk-${blkId}`);
-        blkEl.classList.remove('hl-yellow', 'hl-green', 'hl-rose');
-        if (!color || state.highlights[key] === color) {
-          delete state.highlights[key];
-          showToast('已清除段落高亮');
-        } else {
-          state.highlights[key] = color;
-          blkEl.classList.add(`hl-${color}`);
-          showToast('已高亮收藏至「划重点」');
-        }
-        saveState();
-        updateRailCounts();
-        if (!document.getElementById('sideDrawer').classList.contains('hidden') && activeDrawerTab === 'highlights') {
-          renderDrawerBody();
-        }
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        btn.closest('.blk').classList.toggle('peek-open');
       };
     });
+    art.querySelectorAll('.blk-tools .hl-swatch').forEach(sw => {
+        sw.onclick = (e) => {
+          e.stopPropagation();
+          const blkId = Number(sw.parentElement.dataset.hlBlk);
+          applyHighlightToBlock(book.id, ch.id, blkId, sw.dataset.color);
+        };
+      });
     art.querySelectorAll('[data-open-lb]').forEach(el => {
       el.onclick = () => openLightbox(Number(el.dataset.openLb));
     });
@@ -537,7 +677,7 @@
 
     updateRailCounts();
     applyPrefs();
-    if (!document.getElementById('sideDrawer').classList.contains('hidden')) renderDrawerBody();
+    if (!sideDrawer.classList.contains('hidden')) renderDrawerBody();
 
     const mainEl = document.getElementById('mainContent');
     if (jumpBlockId !== undefined && jumpBlockId !== null) {
@@ -550,16 +690,38 @@
         }
       }, 60);
     } else {
-      // Restore exact scroll position for this chapter!
       const savedY = state.scrollPos[chKey(book.id, ch.id)] || 0;
       mainEl.scrollTop = savedY;
       updateScrollIndicators();
     }
   }
 
+  // Mobile tap on paragraph -> toggle highlight / EN peek bar (or toggle zen reveal)
+  document.getElementById('readerArticle').addEventListener('click', (e) => {
+    if (!isMobile()) return;
+    if (e.target.closest('button, a, img, textarea, input, .term-hl, .chart-figure')) return;
+    const sel = window.getSelection && window.getSelection().toString();
+    if (sel && sel.length > 0) return;
+
+    if (state.zenMode) {
+      document.body.classList.toggle('zen-reveal');
+      return;
+    }
+
+    const blk = e.target.closest('.blk-p, .blk-li');
+    if (blk) {
+      e.stopPropagation();
+      hideTermTooltip();
+      showParaActionBar(blk);
+    } else {
+      hideParaActionBar();
+    }
+  });
+
   // Scroll Progress, Exact Position Memory & Scroll-Spy Active Heading
   const mainEl = document.getElementById('mainContent');
   let scrollSaveTimer = null;
+  let lastScrollYForBar = 0;
   function updateScrollIndicators() {
     if (state.view !== 'reader' || !currentChapterObj) return;
     const maxS = mainEl.scrollHeight - mainEl.clientHeight;
@@ -592,6 +754,10 @@
   }
   mainEl.addEventListener('scroll', () => {
     updateScrollIndicators();
+    if (Math.abs(mainEl.scrollTop - lastScrollYForBar) > 48) {
+      hideParaActionBar();
+      lastScrollYForBar = mainEl.scrollTop;
+    }
     if (state.view !== 'reader') return;
     clearTimeout(scrollSaveTimer);
     scrollSaveTimer = setTimeout(() => {
@@ -601,15 +767,19 @@
   });
 
   // =========================================================================
-  // Unified Slide-over Drawer (Outline / Chart Gallery / Highlights)
+  // Unified Slide-over Drawer / Mobile Bottom Sheet (Outline / Chart Gallery / Highlights)
   // =========================================================================
   let activeDrawerTab = 'outline';
-  const sideDrawer = document.getElementById('sideDrawer');
-  const drawerBody = document.getElementById('drawerBody');
 
   function openDrawer(tabName) {
     if (!sideDrawer.classList.contains('hidden') && activeDrawerTab === tabName) {
       closeDrawer(); return;
+    }
+    if (isMobile()) {
+      mobileSidebarOpen = false;
+      pop.classList.add('hidden');
+      btnAa.classList.remove('active');
+      hideParaActionBar();
     }
     activeDrawerTab = tabName;
     sideDrawer.classList.remove('hidden');
@@ -618,12 +788,14 @@
     document.getElementById('railGallery').classList.toggle('active', tabName === 'gallery');
     document.getElementById('railHighlights').classList.toggle('active', tabName === 'highlights');
     renderDrawerBody();
+    applyPrefs();
   }
   function closeDrawer() {
     sideDrawer.classList.add('hidden');
     document.getElementById('railOutline').classList.remove('active');
     document.getElementById('railGallery').classList.remove('active');
     document.getElementById('railHighlights').classList.remove('active');
+    syncMobileBackdrop();
   }
 
   function renderDrawerBody() {
@@ -638,6 +810,7 @@
         a.onclick = () => {
           const t = document.getElementById(a.dataset.target);
           if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (isMobile()) closeDrawer();
         };
       });
       updateScrollIndicators();
@@ -658,10 +831,21 @@
           </div>
         </div>
       `).join('')}</div>`;
-      drawerBody.querySelectorAll('[data-gal-lb]').forEach(el => { el.onclick = () => openLightbox(Number(el.dataset.galLb)); });
-      drawerBody.querySelectorAll('[data-gal-pin]').forEach(el => { el.onclick = () => openSplitChart(Number(el.dataset.galPin)); });
+      drawerBody.querySelectorAll('[data-gal-lb]').forEach(el => {
+        el.onclick = () => {
+          if (isMobile()) closeDrawer();
+          openLightbox(Number(el.dataset.galLb));
+        };
+      });
+      drawerBody.querySelectorAll('[data-gal-pin]').forEach(el => {
+        el.onclick = () => {
+          if (isMobile()) closeDrawer();
+          openSplitChart(Number(el.dataset.galPin));
+        };
+      });
       drawerBody.querySelectorAll('[data-gal-jump]').forEach(el => {
         el.onclick = () => {
+          if (isMobile()) closeDrawer();
           const t = document.getElementById(`blk-${el.dataset.galJump}`);
           if (t) {
             t.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -673,7 +857,10 @@
     } else if (activeDrawerTab === 'highlights') {
       const entries = Object.entries(state.highlights);
       if (!entries.length) {
-        drawerBody.innerHTML = '<div class="empty-hint">还没有划重点。<br/>鼠标移到任意段落左侧，点击色点即可高亮收藏！</div>';
+        const hint = isMobile()
+          ? '还没有划重点。<br/>阅读时轻点任意段落，点击底部色点即可高亮收藏！'
+          : '还没有划重点。<br/>鼠标移到任意段落左侧，点击色点即可高亮收藏！';
+        drawerBody.innerHTML = `<div class="empty-hint">${hint}</div>`;
         return;
       }
       const colorHex = { yellow: '#facc15', green: '#10b981', rose: '#f43f5e' };
@@ -700,6 +887,7 @@
         el.onclick = () => {
           const it = items[Number(el.dataset.hlJump)];
           state.bookId = it.b.id; state.chapterId = it.c.id; saveState();
+          if (isMobile()) closeDrawer();
           renderSidebar();
           renderChapter(it.blk.id);
         };
@@ -707,19 +895,46 @@
     }
   }
 
-  document.querySelectorAll('.drawer-tab').forEach(t => { t.onclick = () => { activeDrawerTab = t.dataset.dtab; openDrawer(activeDrawerTab); }; });
+  document.querySelectorAll('.drawer-tab').forEach(t => {
+    t.onclick = () => {
+      activeDrawerTab = t.dataset.dtab;
+      document.querySelectorAll('.drawer-tab').forEach(x => x.classList.toggle('active', x.dataset.dtab === activeDrawerTab));
+      document.getElementById('railOutline').classList.toggle('active', activeDrawerTab === 'outline');
+      document.getElementById('railGallery').classList.toggle('active', activeDrawerTab === 'gallery');
+      document.getElementById('railHighlights').classList.toggle('active', activeDrawerTab === 'highlights');
+      renderDrawerBody();
+    };
+  });
   document.getElementById('btnCloseDrawer').onclick = closeDrawer;
+  document.getElementById('railCatalog').onclick = () => {
+    closeDrawer();
+    pop.classList.add('hidden');
+    btnAa.classList.remove('active');
+    hideParaActionBar();
+    mobileSidebarOpen = !mobileSidebarOpen;
+    applyPrefs();
+  };
+  document.getElementById('railLang').onclick = () => {
+    const mobileCycle = ['bilingual', 'cn', 'en'];
+    const cur = state.langMode === 'split' ? 'bilingual' : state.langMode;
+    const next = mobileCycle[(mobileCycle.indexOf(cur) + 1) % mobileCycle.length];
+    state.langMode = next;
+    saveState();
+    applyPrefs();
+    showToast({ bilingual: '中英上下对照', cn: '纯中文模式（点按段落看原文）', en: '纯英文原版' }[next]);
+  };
   document.getElementById('railOutline').onclick = () => openDrawer('outline');
   document.getElementById('railGallery').onclick = () => openDrawer('gallery');
   document.getElementById('railHighlights').onclick = () => openDrawer('highlights');
   document.getElementById('railNotes').onclick = () => {
+    if (isMobile()) closeDrawer();
     const n = document.getElementById('chapterNotesSection');
     if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   document.getElementById('railTop').onclick = () => mainEl.scrollTo({ top: 0, behavior: 'smooth' });
 
   // =========================================================================
-  // Draggable 50/50 Split-Screen Chart Study Pane
+  // Draggable Split-Screen Chart Study Pane (Left/Right Desktop, Top/Bottom Mobile)
   // =========================================================================
   let splitIdx = 0, splitScale = 1;
   const splitPane = document.getElementById('splitChartPane');
@@ -731,7 +946,7 @@
     if (!item) return;
     splitImg.src = item.src;
     splitImg.style.width = `${Math.round(splitScale * 100)}%`;
-    document.getElementById('splitChartTitle').textContent = `图 ${splitIdx + 1} · 原书第 ${item.page} 页`;
+    document.getElementById('splitChartTitle').textContent = `图 ${splitIdx + 1} · p.${item.page}`;
     document.getElementById('splitChartCounter').textContent = `${splitIdx + 1} / ${currentCharts.length}`;
     document.getElementById('splitZoomPct').textContent = `${Math.round(splitScale * 100)}%`;
   }
@@ -741,91 +956,183 @@
     splitScale = 1;
     splitPane.classList.remove('hidden');
     splitResizer.classList.remove('hidden');
-    if (window.innerWidth < 1420 && !state.sidebarCollapsed) {
-      state.sidebarCollapsed = true; applyPrefs();
+      if (!isMobile() && window.innerWidth < 1420 && !state.sidebarCollapsed) {
+        state.sidebarCollapsed = true; applyPrefs();
+      }
+      updateSplitView();
     }
-    updateSplitView();
-  }
-  function closeSplitChart() {
-    splitPane.classList.add('hidden');
-    splitResizer.classList.add('hidden');
-  }
+    function closeSplitChart() {
+      splitPane.classList.add('hidden');
+      splitResizer.classList.add('hidden');
+    }
 
-  // Drag resizer for split pane
-  let resizing = false;
-  splitResizer.addEventListener('mousedown', (e) => {
-    resizing = true; splitResizer.classList.add('dragging'); document.body.style.cursor = 'col-resize'; e.preventDefault();
-  });
-  window.addEventListener('mousemove', (e) => {
-    if (!resizing) return;
-    const stageRect = document.getElementById('stageWrap').getBoundingClientRect();
-    const pct = Math.min(72, Math.max(26, ((e.clientX - stageRect.left) / stageRect.width) * 100));
-    splitPane.style.width = `${pct.toFixed(1)}%`;
-  });
-  window.addEventListener('mouseup', () => {
-    if (!resizing) return;
-    resizing = false; splitResizer.classList.remove('dragging'); document.body.style.cursor = '';
-  });
+    // Drag resizer for split pane (Mouse + Touch)
+    let resizing = false;
+      function handleResizeMove(clientX, clientY) {
+        if (!resizing) return;
+        const stageRect = document.getElementById('stageWrap').getBoundingClientRect();
+        if (isMobile()) {
+          const pct = Math.min(64, Math.max(22, ((clientY - stageRect.top) / stageRect.height) * 100));
+          splitPane.style.height = `${pct.toFixed(1)}%`;
+        } else {
+          const pct = Math.min(72, Math.max(26, ((clientX - stageRect.left) / stageRect.width) * 100));
+          splitPane.style.width = `${pct.toFixed(1)}%`;
+        }
+      }
+      splitResizer.addEventListener('mousedown', (e) => {
+        resizing = true; splitResizer.classList.add('dragging');
+        document.body.style.cursor = isMobile() ? 'row-resize' : 'col-resize';
+        e.preventDefault();
+      });
+        splitResizer.addEventListener('touchstart', (e) => {
+          resizing = true; splitResizer.classList.add('dragging');
+          e.preventDefault();
+        }, { passive: false });
+        window.addEventListener('mousemove', (e) => handleResizeMove(e.clientX, e.clientY));
+        window.addEventListener('touchmove', (e) => {
+          if (!resizing || !e.touches.length) return;
+          e.preventDefault();
+          handleResizeMove(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: false });
+        function endResize() {
+          if (!resizing) return;
+          resizing = false; splitResizer.classList.remove('dragging'); document.body.style.cursor = '';
+    }
+  window.addEventListener('mouseup', endResize);
+    window.addEventListener('touchend', endResize);
+    window.addEventListener('touchcancel', endResize);
 
-  document.getElementById('splitClose').onclick = closeSplitChart;
-  document.getElementById('splitPrev').onclick = () => { splitIdx = (splitIdx - 1 + currentCharts.length) % currentCharts.length; splitScale = 1; updateSplitView(); };
-  document.getElementById('splitNext').onclick = () => { splitIdx = (splitIdx + 1) % currentCharts.length; splitScale = 1; updateSplitView(); };
-  document.getElementById('splitZoomIn').onclick = () => { splitScale = Math.min(3, splitScale + 0.25); updateSplitView(); };
-  document.getElementById('splitZoomOut').onclick = () => { splitScale = Math.max(0.6, splitScale - 0.25); updateSplitView(); };
-  document.getElementById('splitZoomReset').onclick = () => { splitScale = 1; updateSplitView(); };
-  document.getElementById('splitOpenLb').onclick = () => openLightbox(splitIdx);
-  splitImg.onclick = () => openLightbox(splitIdx);
+    document.getElementById('splitClose').onclick = closeSplitChart;
+    document.getElementById('splitPrev').onclick = () => { splitIdx = (splitIdx - 1 + currentCharts.length) % currentCharts.length; splitScale = 1; updateSplitView(); };
+    document.getElementById('splitNext').onclick = () => { splitIdx = (splitIdx + 1) % currentCharts.length; splitScale = 1; updateSplitView(); };
+    document.getElementById('splitZoomIn').onclick = () => { splitScale = Math.min(3, splitScale + 0.25); updateSplitView(); };
+    document.getElementById('splitZoomOut').onclick = () => { splitScale = Math.max(0.6, splitScale - 0.25); updateSplitView(); };
+    document.getElementById('splitZoomReset').onclick = () => { splitScale = 1; updateSplitView(); };
+    document.getElementById('splitOpenLb').onclick = () => openLightbox(splitIdx);
+    splitImg.onclick = () => openLightbox(splitIdx);
 
-  // =========================================================================
-  // Fullscreen Lightbox (400% Zoom & Pan)
-  // =========================================================================
-  let lbIdx = 0, lbScale = 1, lbX = 0, lbY = 0, dragging = false, dragX = 0, dragY = 0;
-  const lbEl = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lbImg');
-  const lbStage = document.getElementById('lbStage');
+    // =========================================================================
+    // Fullscreen Lightbox (400% Zoom & Pan + Mobile Pinch, Drag, Double-Tap, Swipe)
+    // =========================================================================
+    let lbIdx = 0, lbScale = 1, lbX = 0, lbY = 0, dragging = false, dragX = 0, dragY = 0;
+    const lbEl = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbStage = document.getElementById('lbStage');
 
-  function updateLb() {
-    lbImg.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
-    document.getElementById('lbZoomPct').textContent = `${Math.round(lbScale * 100)}%`;
-  }
-  function openLightbox(idx) {
-    if (!currentCharts.length) return;
-    lbIdx = (idx + currentCharts.length) % currentCharts.length;
-    const item = currentCharts[lbIdx];
-    lbImg.src = item.src;
-    lbScale = 1; lbX = 0; lbY = 0;
-    updateLb();
-    document.getElementById('lbTitle').textContent = `图 ${lbIdx + 1} · 原书第 ${item.page} 页`;
-    document.getElementById('lbCounter').textContent = `${lbIdx + 1} / ${currentCharts.length}`;
-    lbEl.classList.remove('hidden');
-  }
-  function closeLightbox() { lbEl.classList.add('hidden'); }
+    function updateLb() {
+      lbImg.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
+      document.getElementById('lbZoomPct').textContent = `${Math.round(lbScale * 100)}%`;
+    }
+    function openLightbox(idx) {
+      if (!currentCharts.length) return;
+      lbIdx = (idx + currentCharts.length) % currentCharts.length;
+      const item = currentCharts[lbIdx];
+      lbImg.src = item.src;
+      lbScale = 1; lbX = 0; lbY = 0;
+      updateLb();
+      document.getElementById('lbTitle').textContent = `图 ${lbIdx + 1} · 原书第 ${item.page} 页`;
+      document.getElementById('lbCounter').textContent = `${lbIdx + 1} / ${currentCharts.length}`;
+      const hintEl = document.getElementById('lbHint');
+      if (hintEl) {
+        hintEl.textContent = isMobile()
+          ? '双指缩放（最高 400%） · 单指拖动看细节 · 双击放大/复位 · 左右滑切图'
+          : '滚轮无损缩放（最高 400%） · 按住拖拽平移看足迹图细节 · 方向键 ← / → 切图 · Esc 关闭';
+      }
+      lbEl.classList.remove('hidden');
+    }
+    function closeLightbox() { lbEl.classList.add('hidden'); }
 
-  document.getElementById('lbClose').onclick = closeLightbox;
-  document.getElementById('lbPrev').onclick = () => openLightbox(lbIdx - 1);
-  document.getElementById('lbNext').onclick = () => openLightbox(lbIdx + 1);
-  document.getElementById('lbZoomIn').onclick = () => { lbScale = Math.min(4, lbScale + 0.35); updateLb(); };
-  document.getElementById('lbZoomOut').onclick = () => { lbScale = Math.max(0.5, lbScale - 0.35); updateLb(); };
-  document.getElementById('lbZoomReset').onclick = () => { lbScale = 1; lbX = 0; lbY = 0; updateLb(); };
-  document.getElementById('lbPin').onclick = () => { closeLightbox(); openSplitChart(lbIdx); };
+    document.getElementById('lbClose').onclick = closeLightbox;
+    document.getElementById('lbPrev').onclick = () => openLightbox(lbIdx - 1);
+    document.getElementById('lbNext').onclick = () => openLightbox(lbIdx + 1);
+    document.getElementById('lbZoomIn').onclick = () => { lbScale = Math.min(4, lbScale + 0.35); updateLb(); };
+    document.getElementById('lbZoomOut').onclick = () => { lbScale = Math.max(0.5, lbScale - 0.35); updateLb(); };
+    document.getElementById('lbZoomReset').onclick = () => { lbScale = 1; lbX = 0; lbY = 0; updateLb(); };
+    document.getElementById('lbPin').onclick = () => { closeLightbox(); openSplitChart(lbIdx); };
 
-  lbStage.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    lbScale = Math.min(4, Math.max(0.5, lbScale + (e.deltaY < 0 ? 0.2 : -0.2)));
-    updateLb();
-  }, { passive: false });
-  lbStage.addEventListener('mousedown', (e) => { dragging = true; dragX = e.clientX - lbX; dragY = e.clientY - lbY; });
-  window.addEventListener('mousemove', (e) => { if (!dragging) return; lbX = e.clientX - dragX; lbY = e.clientY - dragY; updateLb(); });
-  window.addEventListener('mouseup', () => { dragging = false; });
+    lbStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      lbScale = Math.min(4, Math.max(0.5, lbScale + (e.deltaY < 0 ? 0.2 : -0.2)));
+      updateLb();
+    }, { passive: false });
+    lbStage.addEventListener('mousedown', (e) => { dragging = true; dragX = e.clientX - lbX; dragY = e.clientY - lbY; });
+    window.addEventListener('mousemove', (e) => { if (!dragging) return; lbX = e.clientX - dragX; lbY = e.clientY - dragY; updateLb(); });
+    window.addEventListener('mouseup', () => { dragging = false; });
 
-  // =========================================================================
-  // 3. Setups & 4. Glossary Views
-  // =========================================================================
-  function renderSetups() {
-    const tags = ['all', 'Volume Profile', 'Price Action', 'VWAP', 'Order Flow'];
-    const list = state.setupFilter === 'all' ? DATA.setups : DATA.setups.filter(s => s.tag === state.setupFilter);
-    const sec = document.getElementById('view-setups');
-    sec.innerHTML = `
+    // Touch gestures for Lightbox
+    let touchMode = 'none'; // 'pan' | 'pinch' | 'swipe'
+    let pinchStartDist = 0, pinchStartScale = 1;
+    let touchStartX = 0, touchStartY = 0, lastTapTime = 0;
+
+    function touchDist(t1, t2) {
+      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    lbStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        touchMode = 'pinch';
+        pinchStartDist = touchDist(e.touches[0], e.touches[1]);
+        pinchStartScale = lbScale;
+        e.preventDefault();
+      } else if (e.touches.length === 1) {
+        const t = e.touches[0];
+        const now = Date.now();
+        if (now - lastTapTime < 280) {
+          // Double tap toggles 1x <-> 2.2x zoom
+          if (lbScale > 1.1) { lbScale = 1; lbX = 0; lbY = 0; }
+          else { lbScale = 2.2; lbX = 0; lbY = 0; }
+          updateLb();
+          lastTapTime = 0;
+          touchMode = 'none';
+          e.preventDefault();
+          return;
+        }
+        lastTapTime = now;
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        dragX = t.clientX - lbX;
+        dragY = t.clientY - lbY;
+        touchMode = lbScale > 1.05 ? 'pan' : 'swipe';
+      }
+    }, { passive: false });
+
+    lbStage.addEventListener('touchmove', (e) => {
+      if (touchMode === 'pinch' && e.touches.length === 2) {
+        e.preventDefault();
+        const d = touchDist(e.touches[0], e.touches[1]);
+        if (pinchStartDist > 0) {
+          lbScale = Math.min(4, Math.max(0.7, pinchStartScale * (d / pinchStartDist)));
+          if (lbScale <= 1.02) { lbX = 0; lbY = 0; }
+          updateLb();
+        }
+      } else if (touchMode === 'pan' && e.touches.length === 1) {
+        e.preventDefault();
+        lbX = e.touches[0].clientX - dragX;
+        lbY = e.touches[0].clientY - dragY;
+        updateLb();
+      }
+    }, { passive: false });
+
+    lbStage.addEventListener('touchend', (e) => {
+      if (touchMode === 'swipe' && e.changedTouches.length === 1 && lbScale <= 1.05) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dy) < 80) {
+          if (dx < 0) openLightbox(lbIdx + 1);
+          else openLightbox(lbIdx - 1);
+        }
+      }
+      if (e.touches.length === 0) touchMode = 'none';
+    });
+
+    // =========================================================================
+    // 3. Setups & 4. Glossary Views
+    // =========================================================================
+    function renderSetups() {
+      const tags = ['all', 'Volume Profile', 'Price Action', 'VWAP', 'Order Flow'];
+      const list = state.setupFilter === 'all' ? DATA.setups : DATA.setups.filter(s => s.tag === state.setupFilter);
+      const sec = document.getElementById('view-setups');
+      sec.innerHTML = `
       <div class="page-wrap">
         <div class="page-header">
           <h1>实战策略速查清单</h1>
@@ -852,30 +1159,30 @@
         </div>
       </div>
     `;
-    sec.querySelectorAll('[data-stag]').forEach(b => { b.onclick = () => { state.setupFilter = b.dataset.stag; saveState(); renderSetups(); }; });
-    sec.querySelectorAll('[data-go-book]').forEach(b => {
-      b.onclick = () => { state.bookId = b.dataset.goBook; state.chapterId = b.dataset.goCh; saveState(); setView('reader'); };
-    });
-  }
+      sec.querySelectorAll('[data-stag]').forEach(b => { b.onclick = () => { state.setupFilter = b.dataset.stag; saveState(); renderSetups(); }; });
+      sec.querySelectorAll('[data-go-book]').forEach(b => {
+        b.onclick = () => { state.bookId = b.dataset.goBook; state.chapterId = b.dataset.goCh; saveState(); setView('reader'); };
+      });
+    }
 
-  let glossQ = '';
-  function renderGlossary() {
-    const cats = ['all', ...new Set(DATA.glossary.map(g => g.category))];
-    const q = glossQ.trim().toLowerCase();
-    const list = DATA.glossary.filter(g => {
-      if (state.glossFilter !== 'all' && g.category !== state.glossFilter) return false;
-      if (!q) return true;
-      return (g.term + ' ' + g.cn + ' ' + (g.aliases || []).join(' ') + ' ' + g.definition).toLowerCase().includes(q);
-    });
-    const sec = document.getElementById('view-glossary');
-    sec.innerHTML = `
+    let glossQ = '';
+    function renderGlossary() {
+      const cats = ['all', ...new Set(DATA.glossary.map(g => g.category))];
+      const q = glossQ.trim().toLowerCase();
+      const list = DATA.glossary.filter(g => {
+        if (state.glossFilter !== 'all' && g.category !== state.glossFilter) return false;
+        if (!q) return true;
+        return (g.term + ' ' + g.cn + ' ' + (g.aliases || []).join(' ') + ' ' + g.definition).toLowerCase().includes(q);
+      });
+      const sec = document.getElementById('view-glossary');
+      sec.innerHTML = `
       <div class="page-wrap">
         <div class="page-header">
           <h1>统一核心交易术语词典</h1>
           <p>三本书统一译法与实盘软件英文原词对照，覆盖 Volume Profile、VWAP、Order Flow 与风险管理。</p>
         </div>
-        <div class="filter-row">
-          <input id="glossSearch" class="search-inline" type="text" placeholder="筛选术语（如 POC、Delta、失衡、VWAP）..." value="${escHtml(glossQ)}" />
+        <div class="filter-row has-search">
+          <input id="glossSearch" class="search-inline" type="search" placeholder="筛选术语（如 POC、Delta、失衡、VWAP）..." value="${escHtml(glossQ)}" />
           ${cats.map(c => `<button class="filter-pill ${state.glossFilter === c ? 'active' : ''}" data-gcat="${c}">${c === 'all' ? '全部' : c}</button>`).join('')}
         </div>
         <div class="glossary-grid">
@@ -890,190 +1197,291 @@
         </div>
       </div>
     `;
-    const inp = document.getElementById('glossSearch');
-    inp.oninput = () => {
-      glossQ = inp.value;
-      const pos = inp.selectionStart;
-      renderGlossary();
-      const inp2 = document.getElementById('glossSearch');
-      inp2.focus(); inp2.setSelectionRange(pos, pos);
-    };
-    sec.querySelectorAll('[data-gcat]').forEach(b => { b.onclick = () => { state.glossFilter = b.dataset.gcat; saveState(); renderGlossary(); }; });
-  }
-
-  // Hover Glossary Tooltip
-  const tt = document.getElementById('termTooltip');
-  document.addEventListener('mouseover', (e) => {
-    const hl = e.target.closest('.term-hl');
-    if (!hl || hl.closest('.no-terms')) return;
-    if (hl.closest('.en-txt') && (state.langMode === 'bilingual' || state.langMode === 'split')) return;
-    const g = DATA.glossary.find(x => x.term === hl.dataset.term);
-    if (!g) return;
-    document.getElementById('ttCn').textContent = g.cn;
-    document.getElementById('ttCat').textContent = g.category;
-    document.getElementById('ttTerm').textContent = g.term;
-    document.getElementById('ttDef').textContent = g.definition;
-    tt.classList.remove('hidden');
-    const r = hl.getBoundingClientRect();
-    const top = r.bottom + 140 > window.innerHeight ? Math.max(12, r.top - 134) : r.bottom + 8;
-    const left = Math.min(window.innerWidth - 336, Math.max(12, r.left));
-    tt.style.top = `${top}px`;
-    tt.style.left = `${left}px`;
-  });
-  document.addEventListener('mouseout', (e) => { if (e.target.closest('.term-hl')) tt.classList.add('hidden'); });
-
-  // Global Search Modal (Ctrl+K)
-  const searchModal = document.getElementById('searchModal');
-  const searchInput = document.getElementById('searchInput');
-  const searchResults = document.getElementById('searchResults');
-  let searchBook = 'all';
-
-  function openSearch() { searchModal.classList.remove('hidden'); searchInput.focus(); searchInput.select(); }
-  function closeSearch() { searchModal.classList.add('hidden'); }
-
-  function runSearch() {
-    const q = searchInput.value.trim();
-    if (q.length < 2) {
-      searchResults.innerHTML = '<div class="empty-hint">输入 2 个以上字符，实时检索 3 本书 478 页双语内容</div>';
-      return;
+      const inp = document.getElementById('glossSearch');
+      inp.oninput = () => {
+        glossQ = inp.value;
+        const pos = inp.selectionStart;
+        renderGlossary();
+        const inp2 = document.getElementById('glossSearch');
+        inp2.focus(); inp2.setSelectionRange(pos, pos);
+      };
+      sec.querySelectorAll('[data-gcat]').forEach(b => { b.onclick = () => { state.glossFilter = b.dataset.gcat; saveState(); renderGlossary(); }; });
     }
-    const ql = q.toLowerCase();
-    const hits = [];
-    for (const b of DATA.books) {
-      if (searchBook !== 'all' && b.id !== searchBook) continue;
-      for (const ch of b.chapters) {
-        for (const blk of ch.blocks) {
-          if (blk.type === 'image') continue;
-          const ic = (blk.cn || '').toLowerCase().indexOf(ql);
-          const ie = (blk.en || '').toLowerCase().indexOf(ql);
-          if (ic !== -1 || ie !== -1) {
-            const src = ic !== -1 ? blk.cn : blk.en;
-            const pos = ic !== -1 ? ic : ie;
-            const s = Math.max(0, pos - 38), e = Math.min(src.length, pos + q.length + 78);
-            const raw = (s > 0 ? '…' : '') + src.slice(s, e) + (e < src.length ? '…' : '');
-            const marked = escHtml(raw).replace(new RegExp(escRe(escHtml(q)), 'ig'), m => `<mark>${m}</mark>`);
-            hits.push({ book: b, ch, blk, snippet: marked });
+
+    // Hover (Desktop) & Tap (Mobile) Glossary Tooltip
+    const tt = document.getElementById('termTooltip');
+      let ttPinned = false;
+
+      function showTermTooltip(hl) {
+        if (!hl || hl.closest('.no-terms')) return false;
+        if (hl.closest('.en-txt') && (state.langMode === 'bilingual' || state.langMode === 'split')) return false;
+        const g = DATA.glossary.find(x => x.term === hl.dataset.term);
+        if (!g) return false;
+        document.getElementById('ttCn').textContent = g.cn;
+        document.getElementById('ttCat').textContent = g.category;
+        document.getElementById('ttTerm').textContent = g.term;
+        document.getElementById('ttDef').textContent = g.definition;
+        tt.classList.remove('hidden');
+        if (!isMobile()) {
+          const r = hl.getBoundingClientRect();
+          const top = r.bottom + 140 > window.innerHeight ? Math.max(12, r.top - 134) : r.bottom + 8;
+          const left = Math.min(window.innerWidth - 336, Math.max(12, r.left));
+          tt.style.top = `${top}px`;
+          tt.style.left = `${left}px`;
+        }
+        return true;
+      }
+
+      function hideTermTooltip() {
+        ttPinned = false;
+        tt.classList.add('hidden');
+      }
+
+      document.addEventListener('mouseover', (e) => {
+        if (isMobile() || ttPinned) return;
+        const hl = e.target.closest('.term-hl');
+        if (hl) showTermTooltip(hl);
+      });
+      document.addEventListener('mouseout', (e) => {
+        if (isMobile() || ttPinned) return;
+        if (e.target.closest('.term-hl')) tt.classList.add('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        const hl = e.target.closest('.term-hl');
+        if (hl) {
+          if (showTermTooltip(hl)) {
+            e.stopPropagation();
+            hideParaActionBar();
+            ttPinned = true;
+          }
+          return;
+        }
+        if (!e.target.closest('#termTooltip')) {
+          hideTermTooltip();
+        }
+      });
+      document.getElementById('ttClose').onclick = (e) => {
+        e.stopPropagation();
+        hideTermTooltip();
+      };
+
+      // Global Search Modal (Ctrl+K)
+      const searchModal = document.getElementById('searchModal');
+      const searchInput = document.getElementById('searchInput');
+      const searchResults = document.getElementById('searchResults');
+      let searchBook = 'all';
+
+      function openSearch() {
+        if (isMobile()) closeAllMobileSheets();
+        searchModal.classList.remove('hidden');
+        searchInput.focus();
+        searchInput.select();
+      }
+      function closeSearch() { searchModal.classList.add('hidden'); }
+
+      function runSearch() {
+        const q = searchInput.value.trim();
+        if (q.length < 2) {
+          searchResults.innerHTML = '<div class="empty-hint">输入 2 个以上字符，实时检索 3 本书 478 页双语内容</div>';
+          return;
+        }
+        const ql = q.toLowerCase();
+        const hits = [];
+        for (const b of DATA.books) {
+          if (searchBook !== 'all' && b.id !== searchBook) continue;
+          for (const ch of b.chapters) {
+            for (const blk of ch.blocks) {
+              if (blk.type === 'image') continue;
+              const ic = (blk.cn || '').toLowerCase().indexOf(ql);
+              const ie = (blk.en || '').toLowerCase().indexOf(ql);
+              if (ic !== -1 || ie !== -1) {
+                const src = ic !== -1 ? blk.cn : blk.en;
+                const pos = ic !== -1 ? ic : ie;
+                const s = Math.max(0, pos - 38), e = Math.min(src.length, pos + q.length + 78);
+                const raw = (s > 0 ? '…' : '') + src.slice(s, e) + (e < src.length ? '…' : '');
+                const marked = escHtml(raw).replace(new RegExp(escRe(escHtml(q)), 'ig'), m => `<mark>${m}</mark>`);
+                hits.push({ book: b, ch, blk, snippet: marked });
+                if (hits.length >= 60) break;
+              }
+            }
             if (hits.length >= 60) break;
           }
+          if (hits.length >= 60) break;
         }
-        if (hits.length >= 60) break;
-      }
-      if (hits.length >= 60) break;
-    }
-    if (!hits.length) { searchResults.innerHTML = '<div class="empty-hint">未找到匹配内容</div>'; return; }
-    searchResults.innerHTML = hits.map((h, i) => `
+        if (!hits.length) { searchResults.innerHTML = '<div class="empty-hint">未找到匹配内容</div>'; return; }
+        searchResults.innerHTML = hits.map((h, i) => `
       <div class="sr-item" data-hit="${i}">
         <div class="sr-meta">${escHtml(h.book.short_cn)} · 第 ${h.ch.index} 章 ${escHtml(h.ch.title_cn)} · p.${h.blk.page}</div>
         <div class="sr-snippet">${h.snippet}</div>
       </div>
     `).join('');
-    searchResults.querySelectorAll('.sr-item').forEach(el => {
-      el.onclick = () => {
-        const h = hits[Number(el.dataset.hit)];
-        state.bookId = h.book.id; state.chapterId = h.ch.id; saveState();
-        closeSearch();
-        setView('reader');
-        renderChapter(h.blk.id);
+        searchResults.querySelectorAll('.sr-item').forEach(el => {
+          el.onclick = () => {
+            const h = hits[Number(el.dataset.hit)];
+            state.bookId = h.book.id; state.chapterId = h.ch.id; saveState();
+            closeSearch();
+            setView('reader');
+            renderChapter(h.blk.id);
+          };
+        });
+      }
+
+      document.getElementById('btnOpenSearch').onclick = openSearch;
+      document.getElementById('btnCloseSearch').onclick = closeSearch;
+      searchModal.onclick = (e) => { if (e.target === searchModal) closeSearch(); };
+      searchInput.oninput = runSearch;
+      document.querySelectorAll('#searchFilters .filter-pill').forEach(p => {
+        p.onclick = () => {
+          searchBook = p.dataset.book;
+          document.querySelectorAll('#searchFilters .filter-pill').forEach(x => x.classList.toggle('active', x === p));
+          runSearch();
+        };
+      });
+
+      // Topbar, Aa Popover / Mobile Bottom Sheet & Zen Mode
+      btnAa.onclick = (e) => {
+        e.stopPropagation();
+        const opening = pop.classList.contains('hidden');
+        if (opening && isMobile()) {
+          mobileSidebarOpen = false;
+          closeDrawer();
+          hideParaActionBar();
+        }
+        pop.classList.toggle('hidden', !opening);
+        btnAa.classList.toggle('active', opening);
+        syncMobileBackdrop();
       };
-    });
-  }
-
-  document.getElementById('btnOpenSearch').onclick = openSearch;
-  document.getElementById('btnCloseSearch').onclick = closeSearch;
-  searchModal.onclick = (e) => { if (e.target === searchModal) closeSearch(); };
-  searchInput.oninput = runSearch;
-  document.querySelectorAll('#searchFilters .filter-pill').forEach(p => {
-    p.onclick = () => {
-      searchBook = p.dataset.book;
-      document.querySelectorAll('#searchFilters .filter-pill').forEach(x => x.classList.toggle('active', x === p));
-      runSearch();
-    };
-  });
-
-  // Topbar, Aa Popover & Zen Mode
-  const pop = document.getElementById('appearancePopover');
-  const btnAa = document.getElementById('btnAppearance');
-  btnAa.onclick = (e) => { e.stopPropagation(); pop.classList.toggle('hidden'); btnAa.classList.toggle('active', !pop.classList.contains('hidden')); };
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('#readerControlsAnchor')) { pop.classList.add('hidden'); btnAa.classList.remove('active'); }
-  });
-
-  document.querySelectorAll('[data-set-theme]').forEach(b => { b.onclick = () => { state.theme = b.dataset.setTheme; saveState(); applyPrefs(); }; });
-  document.querySelectorAll('#langModeGroup button, #topbarLangSwitch button').forEach(b => { b.onclick = () => { state.langMode = b.dataset.mode; saveState(); applyPrefs(); }; });
-  document.querySelectorAll('#fontFamilyGroup button').forEach(b => { b.onclick = () => { state.font = b.dataset.font; saveState(); applyPrefs(); }; });
-  document.querySelectorAll('#lineHeightGroup button').forEach(b => { b.onclick = () => { state.lineHeight = Number(b.dataset.lh); saveState(); applyPrefs(); }; });
-  document.querySelectorAll('#widthGroup button').forEach(b => { b.onclick = () => { state.widthMode = b.dataset.w; saveState(); applyPrefs(); }; });
-  document.getElementById('fontRange').oninput = (e) => { state.fontSize = Number(e.target.value); saveState(); applyPrefs(); };
-  document.getElementById('btnFontInc').onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); saveState(); applyPrefs(); };
-  document.getElementById('btnFontDec').onclick = () => { state.fontSize = Math.max(14, state.fontSize - 1); saveState(); applyPrefs(); };
-  document.getElementById('chkIndent').onchange = (e) => { state.cnIndent = e.target.checked; saveState(); applyPrefs(); };
-  document.getElementById('chkTerms').onchange = (e) => { state.showTerms = e.target.checked; saveState(); applyPrefs(); };
-  document.getElementById('chkSummary').onchange = (e) => { state.showSummary = e.target.checked; saveState(); applyPrefs(); };
-
-  document.getElementById('btnSidebarToggle').onclick = () => { state.sidebarCollapsed = !state.sidebarCollapsed; saveState(); applyPrefs(); };
-  document.getElementById('btnZenMode').onclick = () => {
-    state.zenMode = !state.zenMode; saveState(); applyPrefs();
-    showToast(state.zenMode ? '已进入专注模式（移至顶部或按 F 退出）' : '已退出专注模式');
-  };
-  document.getElementById('zenHoverZone').addEventListener('mouseenter', () => document.body.classList.add('zen-reveal'));
-  document.getElementById('topbar').addEventListener('mouseleave', () => document.body.classList.remove('zen-reveal'));
-
-  document.getElementById('brandHome').onclick = () => setView('dashboard');
-  document.querySelectorAll('.nav-tab').forEach(b => { b.onclick = () => setView(b.dataset.view); });
-
-  document.getElementById('btnExportNotes').onclick = () => {
-    const lines = ['# Trader Dale 交易三部曲 · 个人复盘笔记与高亮汇总', '', `导出时间：${new Date().toLocaleString()}`, ''];
-    for (const b of DATA.books) {
-      lines.push(`## ${b.title_cn} (${b.title_en})`, '');
-      for (const c of b.chapters) {
-        const k = chKey(b.id, c.id);
-        lines.push(`- [${state.completed[k] ? 'x' : ' '}] 第 ${c.index} 章：${c.title_cn} (p.${c.start_page}-${c.end_page})`);
-        // Export highlights for this chapter
-        const chHls = c.blocks.filter(blk => blk.type !== 'image' && state.highlights[hlKey(b.id, c.id, blk.id)]);
-        for (const blk of chHls) {
-          lines.push(`  - [高亮 p.${blk.page}] ${blk.cn}`);
+      document.getElementById('btnCloseAppearance').onclick = (e) => {
+        e.stopPropagation();
+        pop.classList.add('hidden');
+        btnAa.classList.remove('active');
+        syncMobileBackdrop();
+      };
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#appearancePopover') && !e.target.closest('#btnAppearance')) {
+          pop.classList.add('hidden');
+          btnAa.classList.remove('active');
+          syncMobileBackdrop();
         }
-        if (state.notes[k] && state.notes[k].trim()) {
-          lines.push('', ...state.notes[k].trim().split('\n').map(l => `  > ${l}`), '');
+        if (!e.target.closest('#paraActionBar') && !e.target.closest('.blk-p, .blk-li')) {
+          hideParaActionBar();
         }
-      }
-      lines.push('');
-    }
-    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href = url; a.download = 'trader-dale-study-notes.md'; a.click();
-    URL.revokeObjectURL(url);
-    showToast('已导出 Markdown 笔记与高亮');
-  };
+      });
 
-  // Keyboard shortcuts
-  const LANG_CYCLE = ['bilingual', 'split', 'cn', 'en'];
-  window.addEventListener('keydown', (e) => {
-    const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
-    if (e.key === 'Escape') { closeSearch(); closeLightbox(); pop.classList.add('hidden'); closeDrawer(); return; }
-    if (!lbEl.classList.contains('hidden')) {
-      if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
-      if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
-      if (e.key === '+' || e.key === '=') { lbScale = Math.min(4, lbScale + 0.35); updateLb(); }
-      if (e.key === '-') { lbScale = Math.max(0.5, lbScale - 0.35); updateLb(); }
-      if (e.key === '0') { lbScale = 1; lbX = 0; lbY = 0; updateLb(); }
-      return;
-    }
-    if (!inInput && state.view === 'reader') {
-      const k = e.key.toLowerCase();
-      if (k === 'b') { state.sidebarCollapsed = !state.sidebarCollapsed; saveState(); applyPrefs(); }
-      if (k === 'o') { openDrawer('outline'); }
-      if (k === 'g') { openDrawer('gallery'); }
-      if (k === 'f') { state.zenMode = !state.zenMode; saveState(); applyPrefs(); showToast(state.zenMode ? '专注模式（按 F 退出）' : '已退出专注模式'); }
-      if (k === 'l') {
-        const nextIdx = (LANG_CYCLE.indexOf(state.langMode) + 1) % LANG_CYCLE.length;
-        state.langMode = LANG_CYCLE[nextIdx]; saveState(); applyPrefs();
-        showToast({ bilingual: '上下对照', split: '左右双栏', cn: '纯中文', en: '纯英文' }[state.langMode]);
-      }
-    }
-  });
+      document.querySelectorAll('[data-set-theme]').forEach(b => { b.onclick = () => { state.theme = b.dataset.setTheme; saveState(); applyPrefs(); }; });
+      document.querySelectorAll('#langModeGroup button, #topbarLangSwitch button').forEach(b => { b.onclick = () => { state.langMode = b.dataset.mode; saveState(); applyPrefs(); }; });
+      document.querySelectorAll('#fontFamilyGroup button').forEach(b => { b.onclick = () => { state.font = b.dataset.font; saveState(); applyPrefs(); }; });
+      document.querySelectorAll('#lineHeightGroup button').forEach(b => { b.onclick = () => { state.lineHeight = Number(b.dataset.lh); saveState(); applyPrefs(); }; });
+      document.querySelectorAll('#widthGroup button').forEach(b => { b.onclick = () => { state.widthMode = b.dataset.w; saveState(); applyPrefs(); }; });
+      document.getElementById('fontRange').oninput = (e) => { state.fontSize = Number(e.target.value); saveState(); applyPrefs(); };
+      document.getElementById('btnFontInc').onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); saveState(); applyPrefs(); };
+      document.getElementById('btnFontDec').onclick = () => { state.fontSize = Math.max(14, state.fontSize - 1); saveState(); applyPrefs(); };
+      document.getElementById('chkIndent').onchange = (e) => { state.cnIndent = e.target.checked; saveState(); applyPrefs(); };
+      document.getElementById('chkTerms').onchange = (e) => { state.showTerms = e.target.checked; saveState(); applyPrefs(); };
+      document.getElementById('chkSummary').onchange = (e) => { state.showSummary = e.target.checked; saveState(); applyPrefs(); };
 
-  applyPrefs();
-  setView(state.view);
-})();
+      document.getElementById('btnSidebarToggle').onclick = () => {
+        if (isMobile()) {
+          closeDrawer();
+          pop.classList.add('hidden');
+          btnAa.classList.remove('active');
+          hideParaActionBar();
+          mobileSidebarOpen = !mobileSidebarOpen;
+          applyPrefs();
+        } else {
+          state.sidebarCollapsed = !state.sidebarCollapsed;
+          saveState();
+          applyPrefs();
+        }
+      };
+      document.getElementById('btnZenMode').onclick = () => {
+        if (isMobile()) closeAllMobileSheets();
+        state.zenMode = !state.zenMode; saveState(); applyPrefs();
+        showToast(state.zenMode
+          ? (isMobile() ? '已进入专注模式（轻点正文呼出菜单，或点右下角退出）' : '已进入专注模式（移至顶部或按 F 退出）')
+          : '已退出专注模式');
+      };
+      document.getElementById('btnExitZenMobile').onclick = () => {
+        state.zenMode = false;
+        saveState();
+        applyPrefs();
+        showToast('已退出专注模式');
+      };
+      document.getElementById('zenHoverZone').addEventListener('mouseenter', () => document.body.classList.add('zen-reveal'));
+      document.getElementById('topbar').addEventListener('mouseleave', () => {
+        if (!isMobile()) document.body.classList.remove('zen-reveal');
+      });
+
+      document.getElementById('brandHome').onclick = () => setView('dashboard');
+      document.querySelectorAll('.nav-tab, .m-nav-btn').forEach(b => { b.onclick = () => setView(b.dataset.view); });
+
+      // Clean inline split dimensions when switching between mobile & desktop viewports
+      let wasMobile = isMobile();
+      window.addEventListener('resize', () => {
+        const nowMobile = isMobile();
+        if (nowMobile !== wasMobile) {
+          wasMobile = nowMobile;
+          splitPane.style.width = '';
+          splitPane.style.height = '';
+          mobileSidebarOpen = false;
+          hideParaActionBar();
+          hideTermTooltip();
+          applyPrefs();
+        }
+      });
+
+      document.getElementById('btnExportNotes').onclick = () => {
+        const lines = ['# Trader Dale 交易三部曲 · 个人复盘笔记与高亮汇总', '', `导出时间：${new Date().toLocaleString()}`, ''];
+        for (const b of DATA.books) {
+          lines.push(`## ${b.title_cn} (${b.title_en})`, '');
+          for (const c of b.chapters) {
+            const k = chKey(b.id, c.id);
+            lines.push(`- [${state.completed[k] ? 'x' : ' '}] 第 ${c.index} 章：${c.title_cn} (p.${c.start_page}-${c.end_page})`);
+            const chHls = c.blocks.filter(blk => blk.type !== 'image' && state.highlights[hlKey(b.id, c.id, blk.id)]);
+            for (const blk of chHls) {
+              lines.push(`  - [高亮 p.${blk.page}] ${blk.cn}`);
+            }
+            if (state.notes[k] && state.notes[k].trim()) {
+              lines.push('', ...state.notes[k].trim().split('\n').map(l => `  > ${l}`), '');
+            }
+          }
+          lines.push('');
+        }
+        const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'trader-dale-study-notes.md'; a.click();
+        URL.revokeObjectURL(url);
+        showToast('已导出 Markdown 笔记与高亮');
+      };
+
+      // Keyboard shortcuts
+      const LANG_CYCLE = ['bilingual', 'split', 'cn', 'en'];
+      window.addEventListener('keydown', (e) => {
+        const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
+        if (e.key === 'Escape') { closeSearch(); closeLightbox(); closeAllMobileSheets(); hideTermTooltip(); hideParaActionBar(); return; }
+        if (!lbEl.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
+          if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+          if (e.key === '+' || e.key === '=') { lbScale = Math.min(4, lbScale + 0.35); updateLb(); }
+          if (e.key === '-') { lbScale = Math.max(0.5, lbScale - 0.35); updateLb(); }
+          if (e.key === '0') { lbScale = 1; lbX = 0; lbY = 0; updateLb(); }
+          return;
+        }
+        if (!inInput && state.view === 'reader') {
+          const k = e.key.toLowerCase();
+          if (k === 'b') { state.sidebarCollapsed = !state.sidebarCollapsed; saveState(); applyPrefs(); }
+          if (k === 'o') { openDrawer('outline'); }
+          if (k === 'g') { openDrawer('gallery'); }
+          if (k === 'f') { state.zenMode = !state.zenMode; saveState(); applyPrefs(); showToast(state.zenMode ? '专注模式（按 F 退出）' : '已退出专注模式'); }
+          if (k === 'l') {
+            const nextIdx = (LANG_CYCLE.indexOf(state.langMode) + 1) % LANG_CYCLE.length;
+            state.langMode = LANG_CYCLE[nextIdx]; saveState(); applyPrefs();
+            showToast({ bilingual: '上下对照', split: '左右双栏', cn: '纯中文', en: '纯英文' }[state.langMode]);
+          }
+        }
+      });
+
+      applyPrefs();
+      setView(state.view);
+    })();
