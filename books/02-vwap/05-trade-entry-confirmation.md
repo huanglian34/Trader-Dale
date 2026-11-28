@@ -7,24 +7,22 @@ title_en: "Trade entry confirmation"
 start_page: 77
 end_page: 86
 image_count: 9
-summary_cn: "本章系统介绍了价格触及成交量加权平均价（VWAP）时的多种入场确认方法及其优缺点。首先对比了无确认直接首次触及入场的高风险与多重信号叠加（Combo）首次触及入场的可靠性；随后重点讲解了等待价格在支撑位/阻力位形成有效反应（如 K 线收线确认）后再入场的标准流程、以“反应点（Reaction Point）”设置止损的方法，以及入场滞后可能踏空部分波段的权衡与时间周期选择原则。"
+summary_cn: "本章系统对比了价格抵达 VWAP 关键位后的四大入场与确认机制：包括直接“首次触及即入场”、依托多重信号共振（Combo）的首次触及入场、等待同周期确认 K 线收盘后再入场，以及借助订单流（Order Flow）工具进行微观精准确认（筹码吸收 Absorption、大额限价单与累积 Delta 背离）。"
 takeaways_cn:
-  - "单纯在价格首次触及 VWAP 时毫无确认地盲目入场风险极高，虽能获得最多交易次数，但交易结果缺乏一致性，不利于控制风险和逐步加大仓位。"
-  - "若价格首次触及的位置同时存在多个独立交易形态形成共振（多重信号叠加），则该支撑位或阻力位（S/R）的信号极其强劲，胜率也更稳定，此时可考虑首次触及即入场。"
-  - "更稳健的做法是等待价格在关键位出现有效反应后再入场：做多需等待一根阳线收于支撑位上方，做空需等待一根阴线收于阻力位下方，并在新 K 线开盘时执行交易。"
-  - "采用反应确认法入场时，可将止损清晰地放置在市场反应摆动高低点——即“反应点（Reaction Point）”的后方，但需接受确认 K 线实体过大时可能错失部分初始行情的权衡，并坚持单一时间周期进行确认。"
+  - "单一 VWAP 位首次触及直接挂单风险较高，但若该位置叠加了成交量分布、价格行为 S/R 等多重共振（Combo），则首次触及即入场的胜率与执行效率极高。"
+  - "价格行为 K 线确认法：做多等待阳线收盘站上支撑/VWAP，做空等待阴线收盘跌破阻力/VWAP，且应始终坚持与分析一致的单一时间周期（如统一使用 30 分钟图）。"
+  - "订单流微观确认（Order Flow Confirmation）：价格抵达关键位后，可在足迹图上观察筹码吸收（Bid 与 Ask 两侧同时爆量停滞）、大额限价单阻挡以及累积 Delta 背离（价格创新高/低但主动买卖差未同步）作为精准扳机。"
 ---
 
 # 05. 交易入场确认
 ###### Trade entry confirmation · 原书第 77–86 页
 
 > [!SUMMARY] 本章导读
-> 本章系统介绍了价格触及成交量加权平均价（VWAP）时的多种入场确认方法及其优缺点。首先对比了无确认直接首次触及入场的高风险与多重信号叠加（Combo）首次触及入场的可靠性；随后重点讲解了等待价格在支撑位/阻力位形成有效反应（如 K 线收线确认）后再入场的标准流程、以“反应点（Reaction Point）”设置止损的方法，以及入场滞后可能踏空部分波段的权衡与时间周期选择原则。
+> 本章系统对比了价格抵达 VWAP 关键位后的四大入场与确认机制：包括直接“首次触及即入场”、依托多重信号共振（Combo）的首次触及入场、等待同周期确认 K 线收盘后再入场，以及借助订单流（Order Flow）工具进行微观精准确认（筹码吸收 Absorption、大额限价单与累积 Delta 背离）。
 >
-> - 单纯在价格首次触及 VWAP 时毫无确认地盲目入场风险极高，虽能获得最多交易次数，但交易结果缺乏一致性，不利于控制风险和逐步加大仓位。
-> - 若价格首次触及的位置同时存在多个独立交易形态形成共振（多重信号叠加），则该支撑位或阻力位（S/R）的信号极其强劲，胜率也更稳定，此时可考虑首次触及即入场。
-> - 更稳健的做法是等待价格在关键位出现有效反应后再入场：做多需等待一根阳线收于支撑位上方，做空需等待一根阴线收于阻力位下方，并在新 K 线开盘时执行交易。
-> - 采用反应确认法入场时，可将止损清晰地放置在市场反应摆动高低点——即“反应点（Reaction Point）”的后方，但需接受确认 K 线实体过大时可能错失部分初始行情的权衡，并坚持单一时间周期进行确认。
+> - 单一 VWAP 位首次触及直接挂单风险较高，但若该位置叠加了成交量分布、价格行为 S/R 等多重共振（Combo），则首次触及即入场的胜率与执行效率极高。
+> - 价格行为 K 线确认法：做多等待阳线收盘站上支撑/VWAP，做空等待阴线收盘跌破阻力/VWAP，且应始终坚持与分析一致的单一时间周期（如统一使用 30 分钟图）。
+> - 订单流微观确认（Order Flow Confirmation）：价格抵达关键位后，可在足迹图上观察筹码吸收（Bid 与 Ask 两侧同时爆量停滞）、大额限价单阻挡以及累积 Delta 背离（价格创新高/低但主动买卖差未同步）作为精准扳机。
 
 <!-- block:p:p077:id=0 -->
 当价格触及成交量加权平均价（VWAP）时，有几种方法可以判断是否应当入场交易。下面我们来逐一探讨这些方法，并分析它们的优缺点：
@@ -66,13 +64,13 @@ takeaways_cn:
 > *EN:* I do not recommend trading this way. While it's the easiest, it's also the riskiest. As traders, we must control our risks, and this approach doesn't provide that.
 
 <!-- block:h2:p078:id=8 -->
-## 首次触及即入场——结合多重信号叠加（Combo）的
-<!-- en: Entering a trade at first touch – with combos of multiple -->
+## 首次触及即入场——结合多重信号叠加（Combo）的交易形态
+<!-- en: Entering a trade at first touch – with combos of multiple setups -->
 
 <!-- block:p:p078:id=9 -->
-交易形态 价格一触及 VWAP 就立刻入场确实存在风险，但情况并非一概而论——当你手头有多个彼此独立的交易形态在同一位置形成共振（多重信号叠加）时，情形就完全不同了。这种信号要可靠得多！
+价格一触及 VWAP 就立刻入场确实存在风险，但情况并非一概而论——当你手头有多个彼此独立的交易形态在同一位置形成共振（多重信号叠加）时，情形就完全不同了。这种信号要可靠得多！
 
-> *EN:* setups Entering a trade as soon as the price touches VWAP can be risky. However, it's a different story when you have a combination of multiple independent trading setups aligning together. This is much more reliable!
+> *EN:* Entering a trade as soon as the price touches VWAP can be risky. However, it's a different story when you have a combination of multiple independent trading setups aligning together. This is much more reliable!
 
 <!-- block:p:p078:id=10 -->
 就我个人而言，如果价格到达了一个由多个交易形态共同指向的强支撑位或阻力位（S/R），我完全接受在首次触及该价位时直接入场。这类信号极其强劲，且胜率的稳定性要高得多。
@@ -159,7 +157,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 81 页](assets/p081_img065.png)
 
 <!-- block:p:p081:id=29 -->
-时间周期在使用这种确认方法时，我建议始终坚持单一时间周期。例如，例如，如果你看的是 30 分钟图表，做多确认时就应该寻找一根 30 分钟看涨K 线收盘站上支撑位，而不是切换去参考其他时间周期（例如5 分钟 K 线）。在与你最初分析一致的同一时间周期内保持连贯性，是更稳妥的做法。
+时间周期：在使用这种确认方法时，我建议始终坚持单一时间周期。例如，如果你看的是 30 分钟图表，做多确认时就应该寻找一根 30 分钟看涨K 线收盘站上支撑位，而不是切换去参考其他时间周期（例如5 分钟 K 线）。在与你最初分析一致的同一时间周期内保持连贯性，是更稳妥的做法。
 
 > *EN:* Time frame I recommend sticking to a single time frame when using this confirmation method. For instance, if you are working with 30-minute charts, you should look for a bullish 30-minute candle closing above the Support for a long trade confirmation, not a different time frame like a 5-minute candle. Consistency within the same time frame you initially analyzed is a safer approach.
 
@@ -206,7 +204,7 @@ takeaways_cn:
 > *EN:* Here are a couple of examples of how to use Order Flow to confirm trade entries:
 
 <!-- block:p:p083:id=39 -->
-示例 #1：订单流入场确认在订单流分析中，我最喜欢的确认信号之一叫做“筹码吸收 (Absorption)”。在下面的示例中，你可以看到价格正在上涨，此时在订单流足迹图 (Footprint) 的买盘报价 / 主动卖出成交 (Bid) 一侧（左侧）和卖盘报价 / 主动买入成交 (Ask) 一侧（右侧）突然同时出现巨额成交量。
+示例 #1：订单流入场确认：在订单流分析中，我最喜欢的确认信号之一叫做“筹码吸收 (Absorption)”。在下面的示例中，你可以看到价格正在上涨，此时在订单流足迹图 (Footprint) 的Bid 一侧（左侧）和 Ask 一侧（右侧）突然同时出现巨额成交量。
 
 > *EN:* Example #1: Order Flow trade entry confirmation One of my favorite confirmations using Order Flow analysis is called "Absorption." In the example below, you can see the price rising when suddenly there are significant volumes on both the Bid (left) and Ask (right) sides of the Order Flow footprint.
 
@@ -229,7 +227,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 83 页](assets/p083_img067.png)
 
 <!-- block:p:p084:id=44 -->
-示例 #2：订单流入场确认下面的示例展示了另一种订单流确认信号，称为“限价单(Limit Order)”确认。
+示例 #2：订单流入场确认：下面的示例展示了另一种订单流确认信号，称为“限价单(Limit Order)”确认。
 
 > *EN:* Example #2: Order Flow trade entry confirmation The example below illustrates another type of Order Flow confirmation, known as "Limit Order" confirmation.
 
@@ -262,12 +260,12 @@ takeaways_cn:
 ![实盘图表 · 原书第 84 页](assets/p084_img068.png)
 
 <!-- block:p:p085:id=51 -->
-示例 #3：订单流入场确认下方图表展示的是一张 1 分钟图（由黑线表示），在其下方，绿线代表累积 Delta (CD) 图表。虽然严格来说它并非订单流足迹图，但累积 Delta (CD) 提供的是源自订单流的衍生信息（同时它也是我定制开发的订单流软件中的一部分）。
+示例 #3：订单流入场确认：下方图表展示的是一张 1 分钟图（由黑线表示），在其下方，绿线代表累积 Delta (CD) 图表。虽然严格来说它并非订单流足迹图，但累积 Delta (CD) 提供的是源自订单流的衍生信息（同时它也是我定制开发的订单流软件中的一部分）。
 
 > *EN:* Example #3: Order Flow trade entry confirmation The chart below displays a 1-Minute chart (represented by the black line), and below it, the green line represents a Cumulative Delta chart. While not exactly an Order Flow chart, Cumulative Delta provides information derived from the Order Flow (and it's also a part of my custom-made order flow software).
 
 <!-- block:p:p085:id=52 -->
-累积 Delta (CD) 本质上反映的是买盘报价 (Bid) 与卖盘报价 (Ask) 之间的差值，归根结底就是主动（激进）买家与卖家之间的力量对比。当累积 Delta 上升时，这表明主动（激进）买家占据主导地位；而当其下降时，则说明主动（激进）卖家正在掌握主导权。
+累积 Delta (CD) 本质上反映的是主动买入成交量（Ask）与主动卖出成交量（Bid）之间的差值，归根结底就是主动（激进）买家与卖家之间的力量对比。当累积 Delta 上升时，这表明主动（激进）买家占据主导地位；而当其下降时，则说明主动（激进）卖家正在掌握主导权。
 
 > *EN:* Cumulative Delta essentially illustrates the difference between bid and ask, which boils down to the distinction between aggressive buyers and sellers. When Cumulative Delta rises, it indicates that aggressive buyers are in control, whereas a decline suggests that aggressive sellers are taking the lead.
 

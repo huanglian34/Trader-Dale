@@ -7,24 +7,22 @@ title_en: "Real trades"
 start_page: 161
 end_page: 186
 image_count: 41
-summary_cn: "本章通过大量日内与波段实盘交易案例，展示了如何将成交量累积、趋势以及强势价格拒绝三大核心形态应用于真实多变的市场环境中。作者结合具体货币对走势，重点演示了多周期成交量分布图的控制点（POC）双重确认、开盘点差风控，以及价位被提前测试后的作废原则。"
+summary_cn: "本章通过大量真实历史交易截图案例，完整复盘了作者在日内交易与波段交易中运用成交量分布核心体系的全过程。案例全面覆盖形态 #1（成交量累积）、形态 #2（趋势形态）、形态 #3（强势价格拒绝形态）以及反手交易（Reversal Trade），直观展示关键位画法、逻辑推导与进出场执行细节。"
 takeaways_cn:
-  - "利用局部自定义成交量分布图与日内分布图（1天=1个分布图）重合的控制点（POC），形成关键支撑/阻力位的双重确认。"
-  - "不同交易时段流动性差异显著（如纽约尾盘的 AUD/USD），但若关键价位结构清晰，依然能产生精准的价格反应并触及 +10 点止盈目标。"
-  - "开盘跳空缺口落在关键位上虽是极佳的确认信号，但开盘时段点差通常较宽，务必将交易成本与点差风控置于首位，必要时果断放弃入场。"
-  - "当价格在触及预设关键位之前就提前出现反弹或回落反应时，说明该价位已被提前测试并消耗，应立即将其作废，切勿在后续触及时强行入场。"
+  - "日内实战复盘逐一演示了形态 #1（横盘吸筹后回踩 POC）、形态 #2（单边趋势中途成交量簇回踩）、形态 #3（强势拒绝内部密集筹码回踩）及反手交易的精确入场位置。"
+  - "波段实战案例展示了如何在日线/4 小时等高周期上复用完全相同的三大成交量分布交易形态，捕捉更大级别的多日波段行情。"
+  - "结合实盘图表重点体会“如何框选灵活成交量分布（Flexible Volume Profile）”以及“价格精准触及密集筹码区后立刻出现反转反应”的典型盘面特征。"
 ---
 
 # 14. 实盘交易案例
 ###### Real trades · 原书第 161–186 页
 
 > [!SUMMARY] 本章导读
-> 本章通过大量日内与波段实盘交易案例，展示了如何将成交量累积、趋势以及强势价格拒绝三大核心形态应用于真实多变的市场环境中。作者结合具体货币对走势，重点演示了多周期成交量分布图的控制点（POC）双重确认、开盘点差风控，以及价位被提前测试后的作废原则。
+> 本章通过大量真实历史交易截图案例，完整复盘了作者在日内交易与波段交易中运用成交量分布核心体系的全过程。案例全面覆盖形态 #1（成交量累积）、形态 #2（趋势形态）、形态 #3（强势价格拒绝形态）以及反手交易（Reversal Trade），直观展示关键位画法、逻辑推导与进出场执行细节。
 >
-> - 利用局部自定义成交量分布图与日内分布图（1天=1个分布图）重合的控制点（POC），形成关键支撑/阻力位的双重确认。
-> - 不同交易时段流动性差异显著（如纽约尾盘的 AUD/USD），但若关键价位结构清晰，依然能产生精准的价格反应并触及 +10 点止盈目标。
-> - 开盘跳空缺口落在关键位上虽是极佳的确认信号，但开盘时段点差通常较宽，务必将交易成本与点差风控置于首位，必要时果断放弃入场。
-> - 当价格在触及预设关键位之前就提前出现反弹或回落反应时，说明该价位已被提前测试并消耗，应立即将其作废，切勿在后续触及时强行入场。
+> - 日内实战复盘逐一演示了形态 #1（横盘吸筹后回踩 POC）、形态 #2（单边趋势中途成交量簇回踩）、形态 #3（强势拒绝内部密集筹码回踩）及反手交易的精确入场位置。
+> - 波段实战案例展示了如何在日线/4 小时等高周期上复用完全相同的三大成交量分布交易形态，捕捉更大级别的多日波段行情。
+> - 结合实盘图表重点体会“如何框选灵活成交量分布（Flexible Volume Profile）”以及“价格精准触及密集筹码区后立刻出现反转反应”的典型盘面特征。
 
 <!-- block:p:p161:id=0 -->
 现在，你应该已经掌握了我所使用交易策略背后的逻辑与理论。不过，我认为再多看几个实盘交易案例，会让你对这一切理解得更加透彻。原因在于每一个市场行情都是独一无二的。每次的价格走势都略有不同，成交量的分布方式也总会有些许差异，市场波动率和主动买卖的激进程度也总是各不相同……正因如此，你应当仔细研读这些交易案例，才能真正领悟这套策略的盘感。以下是我亲自操作过的一些实盘交易。逐一梳理这些案例，将帮助你了解我在真实交易中是如何运用各种交易形态（Setup）的，也会让你在自行划定关键价位时更有信心。首先，我会讲解日内交易案例，然后再介绍波段交易案例。
@@ -80,7 +78,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 163 页](assets/p163_img121.png)
 
 <!-- block:p:p164:id=13 -->
-成交量累积交易案例 #6注意，在这个案例中，我使用了两个成交量分布图（Profile）。第一个（较窄的那个）仅覆盖了买盘启动前的吸筹区间；第二个则是日内分布图（1 天 = 1 个分布图）。在这两个分布图中，最大成交量所在位置（控制点 POC）处于同一价格水平。这种对关键价位的双重确认总是非常理想。
+成交量累积交易案例 #6：注意，在这个案例中，我使用了两个成交量分布图（Profile）。第一个（较窄的那个）仅覆盖了买盘启动前的吸筹区间；第二个则是日内分布图（1 天 = 1 个分布图）。在这两个分布图中，最大成交量所在位置（控制点 POC）处于同一价格水平。这种对关键价位的双重确认总是非常理想。
 
 > *EN:* Volume accumulation trade #6 Notice that in this case, I used two profiles. First one (the narrow one) only for the accumulation area before the buying activity started. The second one is a daily profile (1day = 1 profile). In both profiles, the heaviest volumes (POC) were at the same price level. Such a double confirmation of a level is always good.
 
@@ -96,7 +94,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 164 页](assets/p164_img123.png)
 
 <!-- block:p:p165:id=17 -->
-成交量累积交易案例 #8在这个案例中，我同样使用了两个成交量分布图。第一个仅覆盖强势抛售前的盘整区间，第二个则覆盖了更宽泛的盘整区域（大致为周一至周三的区间）。两个分布图都显示最大成交量出现在同一价格水平 = 对该关键价位的双重确认。
+成交量累积交易案例 #8：在这个案例中，我同样使用了两个成交量分布图。第一个仅覆盖强势抛售前的盘整区间，第二个则覆盖了更宽泛的盘整区域（大致为周一至周三的区间）。两个分布图都显示最大成交量出现在同一价格水平 = 对该关键价位的双重确认。
 
 > *EN:* Volume accumulation trade #8 In this case, I used two profiles. The first one only for the rotation before the strong sell-off, the second one for a wider rotation area (basically Monday to Wednesday area). Both profiles show the heaviest volumes at the same price level = double confirmation of a level.
 
@@ -279,16 +277,16 @@ takeaways_cn:
 ![实盘图表 · 原书第 176 页](assets/p176_img143.png)
 
 <!-- block:h2:p177:id=62 -->
-## 反转交易
+## 反手交易
 <!-- en: Reversal trades -->
 
 <!-- block:p:p177:id=63 -->
-反转交易 #1：
+反手交易 #1：
 
 > *EN:* Reversal trade #1:
 
 <!-- block:p:p177:id=64 -->
-最初这笔交易基于澳元/美元（AUD/USD）的趋势形态。此前曾出现过 8–9 个点（pips）的反应，位置就在该点位下方 3 个点处。尽管该点位已被部分测试，我仍决定更激进地入场交易。最终，这笔交易以亏损告终。基于这个原因，我决定做一笔多头反转交易（即在之前做空的同一精确价位入场做多）。
+最初这笔交易基于澳元/美元（AUD/USD）的趋势形态。此前曾出现过 8–9 个点（pips）的反应，位置就在该点位下方 3 个点处。尽管该点位已被部分测试，我仍决定更激进地入场交易。最终，这笔交易以亏损告终。基于这个原因，我决定做一笔多头反手交易（即在之前做空的同一精确价位入场做多）。
 
 > *EN:* The original trade was based on the Trend setup on the AUD/USD. There was an 8-9 pip reaction 3 pips below the level. I decided to be more aggressive and still take the trade even though the level got partially tested. In the end, this trade ended up as a losing trade. For this reason, I decided to take a long Reversal trade (long trade from the exact price level I went short before).
 
@@ -301,12 +299,12 @@ takeaways_cn:
 ![实盘图表 · 原书第 177 页](assets/p177_img144.png)
 
 <!-- block:p:p177:id=67 -->
-反转交易 #2：
+反手交易 #2：
 
 > *EN:* Reversal trade #2:
 
 <!-- block:p:p177:id=68 -->
-此前出现了一波激进的买盘活动，并在此过程中形成了一个显著的成交量簇。当价格回落至该区域时，我入场做多（基于趋势形态）。遗憾的是，该点位支撑不够强劲，我很快便触发了 -12 个点的止损（SL）。之后，我想入场做一笔反转交易。这是一笔在之前做多的同一价位（106.24）入场的空头交易。
+此前出现了一波激进的买盘活动，并在此过程中形成了一个显著的成交量簇。当价格回落至该区域时，我入场做多（基于趋势形态）。遗憾的是，该点位支撑不够强劲，我很快便触发了 -12 个点的止损（SL）。之后，我想入场做一笔反手交易。这是一笔在之前做多的同一价位（106.24）入场的空头交易。
 
 > *EN:* There was an aggressive buying activity in which a significant volume cluster got created. When the price returned back to this area I took a long trade (based on the Trend setup). Unfortunately, the level wasn‘t strong enough and I took a-12 pip SL pretty quickly. After that, I wanted to enter a Reversal trade. This was a short from the same level I previously went long from (106.24).
 
@@ -324,12 +322,12 @@ takeaways_cn:
 ![实盘图表 · 原书第 178 页](assets/p178_img145.png)
 
 <!-- block:p:p178:id=72 -->
-反转交易 #3：
+反手交易 #3：
 
 > *EN:* Reversal trade #3:
 
 <!-- block:p:p178:id=73 -->
-最初，我基于成交量累积形态入场做空。整周以来，在 106.40–106.60 区域附近累积了相当庞大的成交量。这个高成交量区域的控制点（POC）位于 106.53。我决定从该位置做空，因为它是一个相当强劲的阻力区。出乎意料的是，价格对该点位没有任何明显反应，甚至极度逼近我的止损位。当价格回到盈亏平衡点（106.53）时，我平仓退出该交易，并按照策略规则入场做了一笔多头反转交易。
+最初，我基于成交量累积形态入场做空。整周以来，在 106.40–106.60 区域附近累积了相当庞大的成交量。这个高成交量区域的控制点（POC）位于 106.53。我决定从该位置做空，因为它是一个相当强劲的阻力区。出乎意料的是，价格对该点位没有任何明显反应，甚至极度逼近我的止损位。当价格回到盈亏平衡点（106.53）时，我平仓退出该交易，并按照策略规则入场做了一笔多头反手交易。
 
 > *EN:* At first, I entered a short trade based on the Volume Accumulation Setup. Pretty heavy volumes got accumulated throughout the week around the 106.40-106.60 area. The Point of control (POC) of this heavy volume area was at 106.53. I decided to go short from there because it was a pretty strong resistance zone. Surprisingly, there wasn’t any significant reaction to the level and the price got extremely close to my Stop-loss. When the price returned to the Break-even point (106.53) I quit the trade and entered a long Reversal trade according to the rules of the strategy.
 
@@ -352,12 +350,12 @@ takeaways_cn:
 ![实盘图表 · 原书第 179 页](assets/p179_img146.png)
 
 <!-- block:p:p179:id=78 -->
-反转交易 #4：
+反手交易 #4：
 
 > *EN:* Reversal trade #4:
 
 <!-- block:p:p179:id=79 -->
-我在美元/日元（USD/JPY）上基于趋势形态预设了一个多头点位。遗憾的是，当时先是公布了宏观经济数据，紧接着又出现了唐纳德·特朗普（D. Trump）的意外消息/讲话。这引发了市场波动率上升，价格直接穿透我的多头点位而未产生任何反应。我迅速止损离场。紧接着，我下了一张反转交易的限价单。凭借这笔反转交易，我得以切入下跌趋势，并迅速拿到了 +10 个点的盈利。
+我在美元/日元（USD/JPY）上基于趋势形态预设了一个多头点位。遗憾的是，当时先是公布了宏观经济数据，紧接着又出现了唐纳德·特朗普（D. Trump）的意外消息/讲话。这引发了市场波动率上升，价格直接穿透我的多头点位而未产生任何反应。我迅速止损离场。紧接着，我下了一张反手交易的限价单。凭借这笔反手交易，我得以切入下跌趋势，并迅速拿到了 +10 个点的盈利。
 
 > *EN:* I had a long level based on a Trend setup on the USD/JPY. Unfortunately, there was macroeconomic news followed by unexpected news/speech by D. Trump. This caused a rise in volatility and the price just went through my long level without any reaction to it. I took a quick Stop-loss. Immediately after that, I placed a limit order with a Reversal trade. With this Reversal trade, I was able to jump into the downtrend and get my +10 pip profit quickly.
 
@@ -365,7 +363,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 180 页](assets/p180_img147.png)
 
 <!-- block:p:p180:id=81 -->
-反转交易 #5：
+反手交易 #5：
 
 > *EN:* Reversal trade #5:
 
@@ -373,7 +371,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 180 页](assets/p180_img148.png)
 
 <!-- block:p:p181:id=83 -->
-反转交易 #6：
+反手交易 #6：
 
 > *EN:* Reversal trade #6:
 
@@ -381,7 +379,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 181 页](assets/p181_img149.png)
 
 <!-- block:p:p181:id=85 -->
-反转交易 #7：
+反手交易 #7：
 
 > *EN:* Reversal trade #7:
 
@@ -389,7 +387,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 181 页](assets/p181_img150.png)
 
 <!-- block:p:p182:id=87 -->
-反转交易 #8：
+反手交易 #8：
 
 > *EN:* Reversal trade #8:
 

@@ -146,6 +146,7 @@ takeaways_cn:
 - 研习贯穿全书的真实市场案例与实战剖析。
   > *EN:* See real-world examples and case studies throughout the book.
 
-<!-- block:li:p007:id=27 -->
-- 读完本书后，你将全面掌握成交量加权平均价（VWAP）交易体系，并能够立即将其应用于你的实战交易中。让我们正式开始吧！
-  > *EN:* By the end of this book, you will have a comprehensive understanding of VWAP trading and you will be able to immediately start implementing that into your trading. Let's dive in!
+<!-- block:p:p007:id=27 -->
+读完本书后，你将全面掌握成交量加权平均价（VWAP）交易体系，并能够立即将其应用于你的实战交易中。让我们正式开始吧！
+
+> *EN:* By the end of this book, you will have a comprehensive understanding of VWAP trading and you will be able to immediately start implementing that into your trading. Let's dive in!

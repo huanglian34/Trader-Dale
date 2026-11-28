@@ -190,7 +190,7 @@ takeaways_cn:
 > *EN:* Imbalance = Sign of aggressive Buyers/Sellers.
 
 <!-- block:p:p109:id=36 -->
-*顺便帮你回顾一下：如果主动卖出成交（Bid）大于或等于主动买入成交（Ask）的 300%，则说明出现了卖方失衡（Imbalance）。它会以蓝色标记并显示在买盘报价（Bid）一侧。如果卖盘报价（Ask）大于或等于买盘报价（Bid）的 300%，那么这就是买入失衡（Buying Imbalance）。它同样会以蓝色标记，并显示在卖盘报价（Ask）一侧。
+*顺便帮你回顾一下：如果 Bid 一侧成交量大于或等于 Ask 一侧的 300%，则说明出现了卖出失衡（Selling Imbalance）。它会以蓝色标记并显示在 Bid 一侧。如果 Ask 一侧成交量大于或等于 Bid 一侧的 300%，那么这就是买入失衡（Buying Imbalance）。它同样会以蓝色标记，并显示在 Ask 一侧。
 
 > *EN:* *Just to freshen up your memory: If the Bid is 300% or larger than the Ask, then it is a Selling Imbalance. It is marked in blue and shows on Bid. If the Ask is 300% or larger than the Bid, then it is a Buying Imbalance. This would also be marked blue and it shows on Ask.
 

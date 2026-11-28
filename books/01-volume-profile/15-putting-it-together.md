@@ -130,37 +130,37 @@ takeaways_cn:
 > *EN:* Think about any other complicated profession (or even those that are not so complicated) and you will quickly see that NONE OF them are taught with just a course or book, and hands on training is always required.
 
 <!-- block:p:p189:id=21 -->
-正因如此，我创办了 Trader Dale 高级成交量分布课程（Advanced Volume Profile Course）以及交易社区，这样我不仅能提供极其详尽的视频课程，更重要的是，能够通过每日实战演示，为您提供切实的指导与方向，手把手教您如何运用成交量分布进行实时交易。
+正因如此，我创办了 Trader Dale 高级成交量分布课程（Advanced Volume Profile Course）以及交易社区，这样我不仅能提供极其详尽的视频课程，更重要的是，能够通过每日实战演示，为你提供切实的指导与方向，手把手教你如何运用成交量分布进行实时交易。
 
 > *EN:* This is why I created the Trader Dale Advanced Volume Profile Course and trading community, so that I could not only provide an extremely detailed video course but more importantly provide daily guidance and direction by actually showing you how to trade with Volume Profile in real-time.
 
 <!-- block:p:p189:id=22 -->
-正如我们在上文提到的学习成为外科医生的例子一样，亲身实践的训练往往正是那个缺失的关键环节，或是拼图中的最后一块——它能真正帮您吃透精髓，并让您牢固掌握策略的正确运用方法。
+正如我们在上文提到的学习成为外科医生的例子一样，亲身实践的训练往往正是那个缺失的关键环节，或是拼图中的最后一块——它能真正帮你吃透精髓，并让你牢固掌握策略的正确运用方法。
 
 > *EN:* Just like in our example above of someone learning to become a surgeon, the hands on training is very often the missing link or the final piece of the puzzle that really drives home and instills a proper application of the strategy.
 
 <!-- block:p:p189:id=23 -->
-如果您是认真想学交易，并且已经准备好全身心投入、学习像聪明钱（Smart Money）那样去交易，那么我鼓励您了解一下我的综合培训课程——《精英套装》（The Elite Pack）。《精英套装》包含以下内容的终身使用权：1.）成交量分布视频课程：这是一套包含 44 节、总时长超过 15 小时的视频课程，极其详尽地拆解了我最盈利策略的各项规则。课程中还收录了数百个真实交易案例，涵盖外汇、期货、股票等多种交易品种……
+如果你是认真想学交易，并且已经准备好全身心投入、学习像聪明钱（Smart Money）那样去交易，那么我鼓励你了解一下我的综合培训课程——《精英套装》（The Elite Pack）。《精英套装》包含以下内容的终身使用权：1.）成交量分布视频课程：这是一套包含 44 节、总时长超过 15 小时的视频课程，极其详尽地拆解了我最盈利策略的各项规则。课程中还收录了数百个真实交易案例，涵盖外汇、期货、股票等多种交易品种……
 
 > *EN:* If you’re serious about learning to trade, and you’re ready to fully committed to learning to trade like smart money, then I would encourage you to check out my comprehensive training program called The Elite Pack The Elite Pack includes Lifetime Access to: 1.) Volume Profile Video Course: This is a 44-part video course with 15+ hours of training which, breaks down rules of my most profitable strategies in great detail. It includes hundreds of REAL trade examples on many trading instruments, including Forex, Futures, Stocks, etc...
 
 <!-- block:p:p189:id=24 -->
-2.）每日交易点位：每天您都会收到一段新视频，详细列出我准备入场的具体关键点位，以及我选择该点位的原因。这让您能够在学习的同时跟随我的点位进行交易，真正做到“边学边赚”。3.）波段交易点位：没时间做日内点位交易？完全没问题！每个月我都会发布涵盖 15 个不同货币对的次月波段交易关键点位！
+2.）每日交易点位：每天你都会收到一段新视频，详细列出我准备入场的具体关键点位，以及我选择该点位的原因。这让你能够在学习的同时跟随我的点位进行交易，真正做到“边学边赚”。3.）波段交易点位：没时间做日内点位交易？完全没问题！每个月我都会发布涵盖 15 个不同货币对的次月波段交易关键点位！
 
 > *EN:* 2.) Daily Trading Levels: Every day, you will get a new video that details the exact levels I will be looking to trade from, as well as WHY I’m using this point. This allows you to trade my levels while you are learning and effectively ‘earn while you learn.’ 3.) Swing Trading Levels: Don’t have time to trade intraday levels, no problem! Every month I release my Swing Trading levels for the following month on 15 different currency pairs!
 
 <!-- block:p:p189:id=25 -->
-4.）Dale 的点位交易指南：一份深入详尽的图文与视频指南，教您如何交易我的日内及波段点位。
+4.）Dale 的点位交易指南：一份深入详尽的图文与视频指南，教你如何交易我的日内及波段点位。
 
 > *EN:* 4.) Dale’s Levels Guide: An in-depth text and video guide on how to trade my Intraday and Swing trading levels.
 
 <!-- block:p:p189:id=26 -->
-5.）会员论坛：会员还将获得我们这个志同道合的交易者社区的终身访问权限。交易往往是一场孤独的修行，拥有一个能够实时交流想法、碰撞思路的活跃交易员社区，对您的成功至关重要！
+5.）会员论坛：会员还将获得我们这个志同道合的交易者社区的终身访问权限。交易往往是一场孤独的修行，拥有一个能够实时交流想法、碰撞思路的活跃交易员社区，对你的成功至关重要！
 
 > *EN:* 5.) Members Forum: Members also receive Lifetime Access to our community of like-minded traders. Trading can be a lonely business, and having an active community of traders that you can bounce ideas off in real-time is essential to your success!
 
 <!-- block:p:p189:id=27 -->
-6.）终身支持与指导：我坚信交易员需要手把手的引导与支持才能走向成功，而这正是我为会员提供的服务。7.）成交量分布指标包：拥有这款能帮您洞察市场内部运作的独家指标！成交量分布指标包内含我专为 NinjaTrader 8 和 Metatrader 4 平台定制开发的成交量分布指标。
+6.）终身支持与指导：我坚信交易员需要手把手的引导与支持才能走向成功，而这正是我为会员提供的服务。7.）成交量分布指标包：拥有这款能帮你洞察市场内部运作的独家指标！成交量分布指标包内含我专为 NinjaTrader 8 和 Metatrader 4 平台定制开发的成交量分布指标。
 
 > *EN:* 6.) Lifetime Support & Direction: I’m a firm believer that traders need hands-on guidance and support to succeed, and this is what I provide our members. 7.) Volume Profile Pack: Get the one indicator that allows you to see inside the market! Volume Profile Pack includes my custom-made Volume Profile indicators developed for NinjaTrader 8 and Metatrader 4.
 
@@ -170,7 +170,7 @@ takeaways_cn:
 > *EN:* 8.) BONUS - Free VWAP indicator: Get my custom made VWAP indicator (for NinjaTrader 8) as a FREE bonus to all this. This also includes a 2-hour video course on trading with the VWAP!
 
 <!-- block:p:p189:id=29 -->
-您可以前往我的网站获取《精英套装》：www.trader-dale.com总而言之，我鼓励您把这本书当作迈向全职交易员之路的起点，而非终点！如果您想进一步深造，并相信这就是适合您的策略，那就别再浪费时间，开始认真对待您的交易吧——因为时间是您唯一无法挽回的东西！我真诚地希望您喜欢这本书，更重要的是，希望书中的理念能为您带来丰厚的盈利。对于那些选择与我继续同行这段旅程的朋友，我期待在会员专区与您相见！祝交易顺利！——Dale
+你可以前往我的网站获取《精英套装》：www.trader-dale.com。总而言之，我鼓励你把这本书当作迈向全职交易员之路的起点，而非终点！如果你想进一步深造，并相信这就是适合你的策略，那就别再浪费时间，开始认真对待你的交易吧——因为时间是你唯一无法挽回的东西！我真诚地希望你喜欢这本书，更重要的是，希望书中的理念能为你带来丰厚的盈利。对于那些选择与我继续同行这段旅程的朋友，我期待在会员专区与你相见！祝交易顺利！——Dale
 
 > *EN:* You can get the Elite pack on my website: www.trader-dale.com In summary, I would encourage you to let this book be the start of your journey to becoming a full- time trader, not the end! If you want to learn more and you believe this is the strategy for you, then stop wasting time and start taking your trading seriously, as time is the only thing you cannot get back! I genuinely hope you have enjoyed this book and, more importantly, find the ideas within profitable. For those of you who continue this journey with me, I look forward to seeing you in the member’s area! Happy trading, -Dale
 
@@ -192,7 +192,7 @@ takeaways_cn:
 > *EN:* It's a relief to see a transparent trader who follows his own system. He goes through all of his trades, whether they were winners or losers. He tells you what his decisions for taking the trade were based on, and tells you how each one performed after the trade. Even if you have your own system, this is a really good system too, and having more than one system gives you a huge advantage when you feel like your having trouble finding trades. There's no BS theory here, really, what more can you ask from a trading knowledge service?
 
 <!-- block:p:p192:id=34 -->
-诚实与正直——Trader Dale我在搜索市场分布（Market Profile）概念时偶然发现了 Trader Dale 的网站。我非常喜欢 Dale 对自己每笔交易入场逻辑的简明解析。由于我对市面上大多数交易员没完没了的推销感到厌倦，我决定先试用 3 个月 Dale 的课程与服务，借此学习这一交易理念。遗憾的是，我当时没注意到自己选择的套餐是每 3 个月自动续费一次，而且我也没有为这笔续费预留预算。
+诚实与正直——Trader Dale我在搜索市场轮廓（Market Profile）概念时偶然发现了 Trader Dale 的网站。我非常喜欢 Dale 对自己每笔交易入场逻辑的简明解析。由于我对市面上大多数交易员没完没了的推销感到厌倦，我决定先试用 3 个月 Dale 的课程与服务，借此学习这一交易理念。遗憾的是，我当时没注意到自己选择的套餐是每 3 个月自动续费一次，而且我也没有为这笔续费预留预算。
 
 > *EN:* Honesty and integrity - Trader Dale I stumbled upon Trader Dale's website in search for the Market Profile concept. I liked Dale's simplistic explanation of his reasoning for taking every trade. Being weary of all the up selling of the majority of traders out there I decided to try out Dale's course and service for 3 months and to learn the concept. Unfortunately I didn't know that the option I chose was a repeat every 3 months and I did not make provision for that expense.
 
@@ -222,7 +222,7 @@ Trader Dale 的独特方法是所有潜在外汇交易员迈向成功的最佳�
 > *EN:* Trader Dale's unique approach is the best way forward for all potential FX traders.
 
 <!-- block:p:p193:id=40 -->
-我在寻找另一种日内交易方法时，偶然发现了 Trader-Dale。事实证明，这是我在外汇市场交易方面做过的最棒的一次搜索。Dale 独树一帜的交易方法以及他持续不断地指导学员的敬业精神令人惊叹。他总是乐于助人，并且总是不厌其烦地解释他的交易方法论，以及他在外汇市场中每一笔下单操作背后的具体原因。最近，Dale 还向全体会员开放了极其出色的“弹性市场分布指标”（Flexible Market Profile Indicator），它远远领先于我使用过的任何其他指标（相信我，在我 10 年的外汇交易生涯中，市面上所有的指标我都试过）。追随 Dale 的教学，我取得了惊人的成功。因此，如果您目前在外汇交易中举步维艰，请帮自己一个忙，联系 Trader-Dale 吧。我敢肯定，这将会是您下过的最值得的一注决定！
+我在寻找另一种日内交易方法时，偶然发现了 Trader-Dale。事实证明，这是我在外汇市场交易方面做过的最棒的一次搜索。Dale 独树一帜的交易方法以及他持续不断地指导学员的敬业精神令人惊叹。他总是乐于助人，并且总是不厌其烦地解释他的交易方法论，以及他在外汇市场中每一笔下单操作背后的具体原因。最近，Dale 还向全体会员开放了极其出色的“灵活市场轮廓指标”（Flexible Market Profile Indicator），它远远领先于我使用过的任何其他指标（相信我，在我 10 年的外汇交易生涯中，市面上所有的指标我都试过）。追随 Dale 的教学，我取得了惊人的成功。因此，如果你目前在外汇交易中举步维艰，请帮自己一个忙，联系 Trader-Dale 吧。我敢肯定，这将会是你做过的最明智的一笔决定！
 
 > *EN:* I stumbled across Trader-Dale whilst doing a search for an alternative approach to intra-day trading. It has turned out to be the best search I have ever done with regard to trading the FX markets. Dale's unique approach and constant efforts to guide his clients is amazing. He is always willing to help and always explains his methodology and the reasons as to what he is doing regarding the trades he is placing in the FX market. Dale has recently made available to all his members the amazing "Flexible Market Profile Indicator" which is streets ahead of any other indicator I have ever used (believe me I have tried them all in the 10 years as a FX trader). I have had amazing success following Dale's teaching. So If you are struggling with your FX trading then do yourself a favor and make contact with Trader-Dale. I am sure it will be the best bet you ever placed!
 

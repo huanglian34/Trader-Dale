@@ -105,6 +105,20 @@
     "definition": "由双顶/双底、平头或缺乏拒绝形成的边界，下方聚集大量散户止损单，容易被机构扫损猎杀；强高低点则伴随干脆利落的强势拒绝。"
   },
   {
+    "term": "Rotation",
+    "cn": "横盘震荡 / 区间震荡",
+    "aliases": ["Rotational", "Rotation Zone", "Rotation Area"],
+    "category": "Price Action",
+    "definition": "买卖双方处于相对平衡状态时，价格在上下边界之间反复来回波动的横向盘整区间；大机构常在此隐蔽吸筹或派发。"
+  },
+  {
+    "term": "Reversal Trade",
+    "cn": "反手交易 (Reversal Trade)",
+    "aliases": ["Reversal Setup"],
+    "category": "Volume Profile",
+    "definition": "当原本有效的支撑位或阻力位被强势直接击穿后，顺应新的突破方向、待价格回踩该被击穿的筹码位时反手介入（旧支撑变阻力，或旧阻力变支撑）。"
+  },
+  {
     "term": "VWAP",
     "cn": "成交量加权平均价 (VWAP)",
     "aliases": ["Volume Weighted Average Price", "Value Weighted Average Price"],

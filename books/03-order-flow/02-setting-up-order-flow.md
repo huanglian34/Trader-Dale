@@ -63,7 +63,7 @@ NinjaTrader 8 的一个显著优势在于它是一款免费平台。没错，真
 > *EN:* Here are some useful links for you:
 
 <!-- block:p:p013:id=7 -->
-NinjaTrader 8 平台下载：https://ninjatrader.com我个人首选的经纪商：https://www.trader-dale.com/forex-brokers
+NinjaTrader 8 平台下载：https://ninjatrader.com ；我个人首选的经纪商：https://www.trader-dale.com/forex-brokers
 
 > *EN:* NinjaTrader 8 platform download: https://ninjatrader.com My preferred broker: https://www.trader-dale.com/forex-brokers
 
@@ -115,7 +115,7 @@ NinjaTrader 8 平台下载：https://ninjatrader.com我个人首选的经纪商�
 <!-- en: CQG – Futures Data Feed -->
 
 <!-- block:p:p014:id=18 -->
-你可以在这里申请免费试用数据源连接：https://ninjatrader.com/FreeLiveData这个免费试用的 CQG 连接在一段时间后会到期，届时你将有两个选择。第一个选择是使用另一个电子邮箱重新注册一次免费试用；第二个选择则是开始按月付费订阅该数据源。
+你可以在这里申请免费试用数据源连接：https://ninjatrader.com/FreeLiveData。这个免费试用的 CQG 连接在一段时间后会到期，届时你将有两个选择。第一个选择是使用另一个电子邮箱重新注册一次免费试用；第二个选择则是开始按月付费订阅该数据源。
 
 > *EN:* You can get a free trial data feed connection here: https://ninjatrader.com/FreeLiveData This trial CQG connection will expire after some time, and then you will have two options. The first option will be to create a new trial using a different email address. The second option will be to start paying monthly fees for the data feed.
 
@@ -149,7 +149,7 @@ NinjaTrader 8 平台下载：https://ninjatrader.com我个人首选的经纪商�
 > *EN:* Let’s first talk about the cheap ones. As with many things in this world, here also applies: “You buy cheap, you get cheap.” If you manage to purchase Order Flow for $100 somewhere on the internet, don’t expect the functionality to be any good. You also can’t expect any help or service from the software provider either.
 
 <!-- block:p:p015:id=25 -->
-另一个极端则是售价高达数千美元的订单流软件。根据我的经验，这类往往堆砌了大量实战交易员根本不需要的微调选项和功能。它们存在的唯一目的，只是为了给高昂的售价找理由。而且据我的经验，这类软件往往是由并非真正交易员的程序员开发的。他们根本不懂订单流交易员真正需要什么。那些人通常会把能想到的所有功能（无论实用与否）都写进代码并塞进软件里。
+另一个极端则是售价高达数千美元的订单流软件。根据我的经验，这类软件往往堆砌了大量实战交易员根本不需要的微调选项和功能。它们存在的唯一目的，只是为了给高昂的售价找理由。而且据我的经验，这类软件往往是由并非真正交易员的程序员开发的。他们根本不懂订单流交易员真正需要什么。那些人通常会把能想到的所有功能（无论实用与否）都写进代码并塞进软件里。
 
 > *EN:* The other extreme is Order Flow software for thousands of dollars. In my experience, those are full of many tweaks and features a real trader does not really need. They are there only to justify the high price. Also, in my experience, such software is often developed by coders who are not real traders. They don’t know what an Order Flow trader really needs. Those guys usually code any feature they can think of (useful or not), and they add it to their software.
 
@@ -195,79 +195,84 @@ NinjaTrader 8 平台下载：https://ninjatrader.com我个人首选的经纪商�
   > *EN:* Oil, Metals (Gold…)
 
 <!-- block:li:p016:id=35 -->
-- 股票我主要将订单流用于外汇期货。正如我前面提到的，我在 NinjaTrader 8 上使用外汇期货图表进行分析，然后通过我的外汇经纪商在外汇现货市场执行具体交易。
-  > *EN:* Stocks I use Order Flow mostly for currency Futures. As I mentioned before, I do my analysis on NinjaTrader 8 using currency Futures. I then execute the trades with my Forex broker in the spot Forex market.
+- 股票
+  > *EN:* Stocks
 
-<!-- block:h2:p016:id=36 -->
+<!-- block:p:p016:id=36 -->
+我主要将订单流用于外汇期货。正如我前面提到的，我在 NinjaTrader 8 上使用外汇期货图表进行分析，然后通过我的外汇经纪商在外汇现货市场执行具体交易。
+
+> *EN:* I use Order Flow mostly for currency Futures. As I mentioned before, I do my analysis on NinjaTrader 8 using currency Futures. I then execute the trades with my Forex broker in the spot Forex market.
+
+<!-- block:h2:p016:id=37 -->
 ## 你应该从哪个交易品种入手？
 <!-- en: Which Trading Instrument Should You Start With? -->
 
-<!-- block:p:p016:id=37 -->
+<!-- block:p:p016:id=38 -->
 我建议刚开始时只专注于一个交易品种，例如 6E（欧元期货），并把全部精力集中在这一个品种上。原因在于每个交易品种的脾性各不相同。每个品种或市场都有不同的平均成交量、不同的最活跃时段、不同的价格反应特征等等。哪怕仅仅要吃透一个品种，都需要花费大量时间！
 
 > *EN:* I recommend starting with just one trading instrument, for example 6E (EUR Futures), and focusing solely on that. The reason is that every trading instrument behaves differently. Every instrument or market has a different average volume traded, different times when it is most active, different reactions, etc. It takes a lot of time just to master one instrument!
 
-<!-- block:p:p016:id=38 -->
+<!-- block:p:p016:id=39 -->
 职业日内交易员往往也只专注于自己已经吃透的那一个交易品种，并只交易该品种。在入门阶段，同时选择太多市场并没有任何好处，反而只会让学习过程变得更加复杂。
 
 > *EN:* Professional day traders often focus only on one trading instrument they have mastered and which they trade. When starting, I don’t see an advantage to choosing many markets as it will just complicate the learning process.
 
-<!-- block:p:p016:id=39 -->
+<!-- block:p:p016:id=40 -->
 我个人主要专注于 6E（欧元期货）。这是我最得心应手的品种，也是我迄今为止交易战绩最出色的市场。
 
 > *EN:* I focus primarily on the 6E (EUR Futures). This is where I feel most comfortable and where I have by far my best trading results.
 
-<!-- block:h2:p016:id=40 -->
+<!-- block:h2:p016:id=41 -->
 ## 订单流：外汇现货 vs. 期货
 <!-- en: Order Flow: Forex vs. Futures -->
 
-<!-- block:p:p016:id=41 -->
+<!-- block:p:p016:id=42 -->
 “为什么我们需要用期货而不是直接用外汇现货？”这是我经常被问到的一个好问题。
 
 > *EN:* “Why do we need to use Futures instead of Forex?” That’s a good question I get quite often.
 
-<!-- block:p:p016:id=42 -->
+<!-- block:p:p016:id=43 -->
 这两者之间的区别如下：
 
 > *EN:* The distinction between these two is this:
 
-<!-- block:p:p017:id=43 -->
+<!-- block:p:p017:id=44 -->
 期货：采用集中撮合交易机制，这意味着全球所有人看到的价格和成交量都是完全一致的。最重要的是，期货数据能让我们清晰看到买盘报价 / 主动卖出成交 (Bid) 与卖盘报价 / 主动买入成交 (Ask) 各自的实际成交量。
 
 > *EN:* Futures: Is centralized, which means that everybody on the planet sees the same price and volumes traded. Most importantly, Futures allow us to see how much volume was traded on the Bid as well as the Ask.
 
-<!-- block:image:p017:id=44:w=871:h=446 -->
+<!-- block:image:p017:id=45:w=871:h=446 -->
 ![实盘图表 · 原书第 17 页](assets/p017_img003.png)
 
-<!-- block:p:p017:id=45 -->
+<!-- block:p:p017:id=46 -->
 外汇现货：采用去中心化交易机制，这意味着只有使用同一家数据源提供商的交易者，才会看到相同的价格和成交量。不同数据源提供商之间的数据会有细微差异——虽然差别不算太大，但确实存在。与期货相比，外汇现货的主要劣势在于外汇数据商无法区分买盘报价 / 主动卖出成交 (Bid) 与卖盘报价 / 主动买入成交 (Ask)（即便勉强提供，准确度也极差）。因此，你最多只能看到总成交量（即 Bid 与 Ask 成交量之和）。
 
 > *EN:* Forex: Is decentralized, which means that only people who use the same data feed provider see the same price and volumes. Data from each data provider can differ a bit. Not too much, but the difference is there. The main disadvantage to Futures is that Forex providers are unable to distinguish Bid and Ask (or if they do, they do it very badly). So, the best you can get is Total volume (= sum of Bid + Ask).
 
-<!-- block:image:p017:id=46:w=891:h=361 -->
+<!-- block:image:p017:id=47:w=891:h=361 -->
 ![实盘图表 · 原书第 17 页](assets/p017_img004.png)
 
-<!-- block:h2:p018:id=47 -->
+<!-- block:h2:p018:id=48 -->
 ## 将交易关键价位从外汇期货转换至外汇现货
 <!-- en: Transferring Trading Levels from Currency Futures to Forex -->
 
-<!-- block:p:p018:id=48 -->
+<!-- block:p:p018:id=49 -->
 由于我在外汇期货上完成分析，随后再在外汇现货市场执行交易，因此我需要把自己的支撑位 / 阻力位 (S/R) 从期货图表转换到外汇现货图表上。
 
 > *EN:* Because I do my analysis on currency Futures but then execute my trades in the Forex market, I need to transfer my Support/Resistance levels from Futures to Forex.
 
-<!-- block:p:p018:id=49 -->
+<!-- block:p:p018:id=50 -->
 将欧元期货（EUR）和澳元期货（AUD）的价位转换到 EUR/USD 和 AUD/USD（外汇现货）相当简单。你只需把两张图表并排放在一起，通过肉眼对比，然后把价位从左边对应标记到右边即可。找准对应价位非常容易，因为它们之间的相关性几乎达到100%（两张图表的走势形态基本完全一致）。
 
 > *EN:* Transferring levels from EUR and AUD Futures to EUR/USD and AUD/USD (Forex) is pretty simple. You place the two charts next to each other, visually compare, and then transfer the level from left to right. It is pretty simple to find the level because the correlation is virtually 100 % (the charts look the same).
 
-<!-- block:image:p018:id=50:w=1429:h=739 -->
+<!-- block:image:p018:id=51:w=1429:h=739 -->
 ![实盘图表 · 原书第 18 页](assets/p018_img005.png)
 
-<!-- block:p:p018:id=51 -->
+<!-- block:p:p018:id=52 -->
 而对于加元（CAD）、日元（JPY）和瑞郎（CHF）期货，转换价位就要更具挑战性一些，因为它们的相关性为 -100%，这意味着图表走势是完全反向的。此外，期货上的 1 个点（pip）并不相当于外汇市场上的 1 个点（pip）。对于加元（CAD）、日元（JPY）和瑞郎（CHF）期货，我依然会“凭视觉”转移价位，但你需要在脑海中把外汇图表想象成上下翻转的。每天这样操作几次确实需要花些时间和精力，不过只要多加练习，你就能迅速上手。这非常像学骑自行车——一旦你的大脑掌握了窍门，就彻底学会了！
 
 > *EN:* Transferring levels gets more challenging with the CAD, JPY, and CHF Futures because the correlation is-100 %, which means the charts are inverse. Also, one pip on Futures doesn't equal one pip on Forex. With CAD, JPY, and CHF futures, I still transfer the levels "visually," but you need to imagine the Forex chart is reversed. It takes some time and effort to do this a few times a day, but with some practice, you will be able to do it quickly. It’s very similar to learning to ride a bike; once your brain gets it, it gets it!
 
-<!-- block:image:p019:id=52:w=1429:h=739 -->
+<!-- block:image:p019:id=53:w=1429:h=739 -->
 ![实盘图表 · 原书第 19 页](assets/p019_img006.png)

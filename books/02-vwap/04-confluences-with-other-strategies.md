@@ -7,24 +7,22 @@ title_en: "Confluences with other strategies"
 start_page: 58
 end_page: 76
 image_count: 15
-summary_cn: "本章探讨如何将纯粹的成交量加权平均价（VWAP）策略与价格行为及成交量分布（Volume Profile）等独立交易形态相结合，从而构建高胜率的共振（Confluence）交易区。在本分块中，作者首先重点拆解了经典的价格行为形态——支撑位与阻力位互换（S/R Flip），并通过 NZD/JPY 的 30 分钟实盘案例展示了如何等待强阻力位被突破并回踩后顺势做多。"
+summary_cn: "本章重点阐述如何将 VWAP 策略与其他独立技术分析工具叠加，打造高胜率的“多重共振组合（Combo）”。作者先分别拆解了价格行为中的经典支撑/阻力互换形态，以及成交量分布中的趋势交易法（Volume Profile Trend Setup）；随后通过多组实战图例，全面演示如何把价格行为、成交量分布与 VWAP/一倍标准差带精准叠加在同一价格区域，大幅提升交易胜率与置信度。"
 takeaways_cn:
-  - "单纯依赖 VWAP 的策略虽然在长期内有效，但容易出现短期信号失效；将 VWAP 与相互独立的价格行为及成交量分布形态结合形成共振（Confluence），能显著提高交易的一致性与胜率。"
-  - "当两个或更多相互独立的交易形态同时指向同一支撑位或阻力位（S/R）时，该区域便构成极高价值的强力交易介入区。"
-  - "支撑位与阻力位互换（S/R Flip）的识别步骤：首先寻找曾引发价格强烈反应（一次或多次）的强支撑/阻力区域，随后等待价格以强劲动能和可观成交量突破该区域，最后在价格回踩该位置时入场交易。"
-  - "由于突破强支撑位或阻力位需要主力买方或卖方投入巨大力量，该区域在被突破后依然极具防守价值；作者个人偏好在日线图和 30 分钟图上寻找此类形态。"
+  - "价格行为支撑/阻力互换（S/R Flip）：显著支撑位被强势跌破后转化为强阻力位，显著阻力位被强势突破后转化为强支撑位。"
+  - "成交量分布趋势交易法（Volume Profile Trend Setup）：在强劲单边趋势途中识别机构加仓留下的突出成交量簇（Volume Cluster），待价格回踩该成交量簇起始位置时顺势入场。"
+  - "多重策略共振组合（Combos）：当两个或以上彼此独立的信号（如 VWAP / 一倍标准差带 + 成交量簇 + 水平 S/R 互换位）指向同一狭窄价格区间时，该关键位的可靠度远高于任何单一工具。"
 ---
 
 # 04. 与其他策略的共振叠加
 ###### Confluences with other strategies · 原书第 58–76 页
 
 > [!SUMMARY] 本章导读
-> 本章探讨如何将纯粹的成交量加权平均价（VWAP）策略与价格行为及成交量分布（Volume Profile）等独立交易形态相结合，从而构建高胜率的共振（Confluence）交易区。在本分块中，作者首先重点拆解了经典的价格行为形态——支撑位与阻力位互换（S/R Flip），并通过 NZD/JPY 的 30 分钟实盘案例展示了如何等待强阻力位被突破并回踩后顺势做多。
+> 本章重点阐述如何将 VWAP 策略与其他独立技术分析工具叠加，打造高胜率的“多重共振组合（Combo）”。作者先分别拆解了价格行为中的经典支撑/阻力互换形态，以及成交量分布中的趋势交易法（Volume Profile Trend Setup）；随后通过多组实战图例，全面演示如何把价格行为、成交量分布与 VWAP/一倍标准差带精准叠加在同一价格区域，大幅提升交易胜率与置信度。
 >
-> - 单纯依赖 VWAP 的策略虽然在长期内有效，但容易出现短期信号失效；将 VWAP 与相互独立的价格行为及成交量分布形态结合形成共振（Confluence），能显著提高交易的一致性与胜率。
-> - 当两个或更多相互独立的交易形态同时指向同一支撑位或阻力位（S/R）时，该区域便构成极高价值的强力交易介入区。
-> - 支撑位与阻力位互换（S/R Flip）的识别步骤：首先寻找曾引发价格强烈反应（一次或多次）的强支撑/阻力区域，随后等待价格以强劲动能和可观成交量突破该区域，最后在价格回踩该位置时入场交易。
-> - 由于突破强支撑位或阻力位需要主力买方或卖方投入巨大力量，该区域在被突破后依然极具防守价值；作者个人偏好在日线图和 30 分钟图上寻找此类形态。
+> - 价格行为支撑/阻力互换（S/R Flip）：显著支撑位被强势跌破后转化为强阻力位，显著阻力位被强势突破后转化为强支撑位。
+> - 成交量分布趋势交易法（Volume Profile Trend Setup）：在强劲单边趋势途中识别机构加仓留下的突出成交量簇（Volume Cluster），待价格回踩该成交量簇起始位置时顺势入场。
+> - 多重策略共振组合（Combos）：当两个或以上彼此独立的信号（如 VWAP / 一倍标准差带 + 成交量簇 + 水平 S/R 互换位）指向同一狭窄价格区间时，该关键位的可靠度远高于任何单一工具。
 
 <!-- block:p:p058:id=0 -->
 到目前为止，我们已经介绍了一些纯粹基于成交量加权平均价（VWAP）本身的简单交易策略。你可以按照我演示的方式直接应用这些策略，而且它们往往能带来不错的收益，因为这些策略都经过了充分的实战检验。然而，由于这些策略相对简单，它们未必总能产出稳定一致的结果。有时候你会收到多个交易信号，而且每一个最终都能盈利；但也会有价格对 VWAP 或其标准差带（Deviations）毫无反应的情况，让你不禁怀疑这个策略是不是失效了，或者哪里出了问题。
@@ -192,7 +190,7 @@ takeaways_cn:
 <!-- en: Volume Profile Trend setup -->
 
 <!-- block:p:p064:id=35 -->
-我有几种自己很喜欢交易的成交量分布策略模型，并在我的成交量分布交易著作中对它们做了全面详尽的阐述。不过，其中有一个特别的策略模型——成交量分布趋势交易法，与 VWAP 搭配使用时效果尤为出色。我之所以说它效果最佳，是因为 VWAP 交易模型往往在趋势行情中表现卓越（除了VWAP 震荡轮动交易法之外）。我的成交量分布趋势交易法正是专门为趋势行情而设计的。正因如此，我会寻找这两种策略相互印证、指向同一支撑位或阻力位的情况，并将其作为交易信号。
+我有几种自己很喜欢交易的成交量分布策略模型，并在我的成交量分布交易著作中对它们做了全面详尽的阐述。不过，其中有一个特别的策略模型——成交量分布趋势交易法，与 VWAP 搭配使用时效果尤为出色。我之所以说它效果最佳，是因为 VWAP 交易模型往往在趋势行情中表现卓越（除了VWAP 横盘震荡交易法之外）。我的成交量分布趋势交易法正是专门为趋势行情而设计的。正因如此，我会寻找这两种策略相互印证、指向同一支撑位或阻力位的情况，并将其作为交易信号。
 
 > *EN:* I have several Volume Profile setups that I enjoy trading, and I've detailed them comprehensively in my Volume Profile trading book. However, there's one particular setup, the Volume Profile Trend Setup, that pairs exceptionally well with VWAP. I say it works best because VWAP setups tend to excel in markets that are trending (except for the VWAP rotation setup). My Volume Profile Trend Setup is specifically designed for use in trending markets. This is why I seek instances where these two setups align, indicating the same Support or Resistance level, and use them as trade signals.
 
@@ -244,7 +242,7 @@ takeaways_cn:
 > *EN:* Short trade scenario:
 
 <!-- block:p:p066:id=46 -->
-如果在强劲的下降趋势中形成了一个成交量簇，这说明卖方随着价格下跌不断追加他们的空头仓位。如果价格反弹回撤至该成交量簇，很可能会在该价位遭遇阻力并继续下行。在下降趋势中，我们将该成交量簇视为阻力点位，而我更倾向于在它的起始位置入场该成交量簇。
+如果在强劲的下降趋势中形成了一个成交量簇，这说明卖方随着价格下跌不断追加他们的空头仓位。如果价格反弹回撤至该成交量簇，很可能会在该价位遭遇阻力并继续下行。在下降趋势中，我们将该成交量簇视为阻力点位，而我更倾向于在该成交量簇的起始位置入场交易。
 
 > *EN:* If a volume cluster forms within a strong downtrend, it suggests that sellers were adding more to their Short positions there as the price was falling. If the price retraces to the volume cluster, it's likely to encounter resistance at that level and continue moving downward. In a downtrend, we view the volume cluster as a Resistance point, and I prefer to enter my trades at the start of this volume cluster.
 
@@ -280,7 +278,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 67 页](assets/p067_img052.png)
 
 <!-- block:p:p068:id=54 -->
-案例 #2：成交量分布趋势形态下图展示的是 GBP/USD 的 30 分钟图表。在一段上涨趋势中，出现了三个重要的成交量簇。当价格回撤并依次测试这些位置时，它们全都如期发挥了作用，价格从这些位置漂亮地反弹回升。
+案例 #2：成交量分布趋势形态：下图展示的是 GBP/USD 的 30 分钟图表。在一段上涨趋势中，出现了三个重要的成交量簇。当价格回撤并依次测试这些位置时，它们全都如期发挥了作用，价格从这些位置漂亮地反弹回升。
 
 > *EN:* Example #2: Volume Profile Trend setup The image below displays a 30-minute chart of GBP/USD. During an uptrend, three important volume clusters appeared. When the price retraced and tested each of them, they all acted as expected, and the price bounced off them nicely.
 
@@ -288,7 +286,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 68 页](assets/p068_img053.png)
 
 <!-- block:p:p069:id=56 -->
-案例 #3：成交量分布趋势形态在下一个案例中，您将看到 NZD/USD 的日线图。这张图表展示了一段强劲的下跌趋势，其间形成了两个显著的成交量簇。随着时间推移，价格回撤至这些成交量簇所在位置，并在触及它们时给出了积极的行情反应。
+案例 #3：成交量分布趋势形态在下一个案例中，你将看到 NZD/USD 的日线图。这张图表展示了一段强劲的下跌趋势，其间形成了两个显著的成交量簇。随着时间推移，价格回撤至这些成交量簇所在位置，并在触及它们时给出了积极的行情反应。
 
 > *EN:* Example #3: Volume Profile Trend Setup In the next example, you'll see a daily chart of NZD/USD. This chart displays a strong downtrend where two significant volume clusters were created. As time went on, the price retraced to these volume clusters, and it responded positively when it reached them.
 
@@ -317,33 +315,33 @@ takeaways_cn:
   > *EN:* Price Action setup
 
 <!-- block:li:p070:id=63 -->
-- 成交量分布形态接下来，我将向您展示如何将这些形态结合起来，以识别极强的支撑位和阻力区域。将这些方法结合起来，往往能带来更稳定且更有效的交易结果，胜过单独使用其中任何一种方法。
-  > *EN:* Volume Profile setup Now, I'll show you how to combine these setups to identify very strong Support and Resistance zones. Combining these methods often results in more consistent and effective outcomes compared to using each one individually.
+- 成交量分布形态
+  > *EN:* Volume Profile setup
 
 <!-- block:p:p070:id=64 -->
-整个过程非常直观。您只需要审视图表，寻找两个或更多交易策略同时指向支撑位或阻力位的区域。例如，如果锚定
+接下来，我将向你展示如何将这些形态结合起来，以识别极强的支撑位和阻力区域。将这些方法结合起来，往往能带来更稳定且更有效的交易结果，胜过单独使用其中任何一种方法。
 
-> *EN:* The process is straightforward. You examine a chart and search for areas where two or more trading strategies indicate a Support or Resistance level. For instance, if both the Anchored
+> *EN:* Now, I'll show you how to combine these setups to identify very strong Support and Resistance zones. Combining these methods often results in more consistent and effective outcomes compared to using each one individually.
 
 <!-- block:p:p070:id=65 -->
+整个过程非常直观。你只需要审视图表，寻找两个或更多交易策略同时指向支撑位或阻力位的区域。例如，如果锚定价位具有重要意义的几率就会高于仅由单一策略识别出来的情况。
+
+> *EN:* The process is straightforward. You examine a chart and search for areas where two or more trading strategies indicate a Support or Resistance level. For instance, if both the Anchored level being significant increases compared to when only one strategy identifies it.
+
+<!-- block:p:p070:id=66 -->
 VWAP 和成交量分布形态都标出了同一个价格水平（或非常接近的位置），那么该
 
 > *EN:* VWAP and Volume Profile setups highlight the same level (or very close), the likelihood of that
 
-<!-- block:p:p070:id=66 -->
-价位具有重要意义的几率就会高于仅由单一策略识别出来的情况。
-
-> *EN:* level being significant increases compared to when only one strategy identifies it.
-
 <!-- block:p:p070:id=67 -->
-请记住，这些交易形态并不需要分毫不差地重合在完全相同的价位上，只要它们汇聚在同一大致区域内，就可以被视为一次共振。下面让我通过几个案例来为您详细说明。
+请记住，这些交易形态并不需要分毫不差地重合在完全相同的价位上，只要它们汇聚在同一大致区域内，就可以被视为一次共振。下面让我通过几个案例来为你详细说明。
 
 > *EN:* Keep in mind that these setups don't have to align precisely at the exact level, but if they converge within the same general area, it can be considered a confluence. Let me clarify with a couple of examples.
 
 <!-- block:p:p071:id=68 -->
-案例 #1：多重交易形态共振组合这是一张亿滋国际（Mondelez International）的日线图，我们在其中结合了两种交易策略：
+案例 #1：多重交易形态共振组合这是一张亿滋国际（Mondelez International）的日线图，我们在其中结合了两种交易策略：使其成为一个重要的参考基准。当价格偏离 VWAP 时，它往往会回落并再次回测该位置。
 
-> *EN:* Example #1: Multiple setups combo Here's a daily chart for Mondelez International, where we're combining two trading strategies:
+> *EN:* Example #1: Multiple setups combo Here's a daily chart for Mondelez International, where we're combining two trading strategies: making it an important point of reference. When the price moves away from the VWAP, it tends to come back for a retest.
 
 <!-- block:p:p071:id=69 -->
 成交量加权平均价 (VWAP) 和成交量分布。这里的 VWAP 锚定在财报公布当天，
@@ -351,139 +349,124 @@ VWAP 和成交量分布形态都标出了同一个价格水平（或非常接近
 > *EN:* VWAP and Volume Profile. The VWAP is anchored to the day when earnings were reported,
 
 <!-- block:p:p071:id=70 -->
-使其成为一个重要的参考基准。当价格偏离 VWAP 时，它往往会回落并再次回测该位置。
-
-> *EN:* making it an important point of reference. When the price moves away from the VWAP, it tends to come back for a retest.
-
-<!-- block:p:p071:id=71 -->
 这里尤其耐人寻味的是，在价格向 VWAP 回撤的过程中，恰好还有一个成交量分布趋势形态与该价位重合。简单来说，两个指标同时指向了同一个支撑位。两个独立交易策略的这种共振对齐，使该价位显得更加关键，也提高了价格产生有效反应的概率。
 
 > *EN:* What's especially interesting here is that during this pullback to the VWAP, there's also a Volume Profile Trend Setup lining up with this level. In simple terms, both indicators are pointing to the same Support level. This alignment of two independent trading strategies makes this level even more significant and increases the likelihood of a successful price reaction.
 
-<!-- block:image:p071:id=72:w=1404:h=767 -->
+<!-- block:image:p071:id=71:w=1404:h=767 -->
 ![实盘图表 · 原书第 71 页](assets/p071_img055.png)
 
-<!-- block:p:p072:id=73 -->
-案例 #2：多重交易形态共振组合我们来看看比特币的日线图，这里我们运用了两种出色的交易策略——VWAP与成交量分布。我们基于一段强成交量区域锚定了 VWAP，该区域恰好出现在一轮显著上涨趋势启动之前。
+<!-- block:p:p072:id=72 -->
+案例 #2：多重交易形态共振组合我们来看看比特币的日线图，：这里我们运用了两种出色的交易策略——VWAP与成交量分布。我们基于一段强成交量区域锚定了 VWAP，该区域恰好出现在一轮显著上涨趋势启动之前。
 
 > *EN:* Example #2: Multiple setups combo Let's check out Bitcoin's daily chart, where we're using two good trading strategies – VWAP and Volume Profile. We've set the VWAP based on a strong volume zone that appeared just before a significant uptrend.
 
-<!-- block:p:p072:id=74 -->
+<!-- block:p:p072:id=73 -->
 起初，价格运行在 VWAP 上方，表明买方兴趣浓厚。但随后价格出现回落，逐渐向 VWAP 靠拢，形成一次回调。
 
 > *EN:* At first, the price was above the VWAP, indicating strong buyer interest. But later on, it dropped and came closer to the VWAP, making a pullback.
 
-<!-- block:p:p072:id=75 -->
-有意思的地方在于，在这次回调过程中，又出现了另一个支撑位——这要归功于专注于密集筹码簇的成交量分布趋势形态。当这两种交易形态共同标出同一个支撑位时，这里就形成了一个稳固的支撑区域。
+<!-- block:p:p072:id=74 -->
+有意思的地方在于，在这次回调过程中，又出现了另一个支撑位——这要归功于专注于成交量簇的成交量分布趋势形态。当这两种交易形态共同标出同一个支撑位时，这里就形成了一个稳固的支撑区域。
 
 > *EN:* What's intriguing here is that during this pullback, another Support level popped up thanks to the Volume Profile Trend Setup, which focuses on trading volume clusters. When both of these setups highlight the same Support level, it becomes a robust Support zone.
 
-<!-- block:p:p072:id=76 -->
+<!-- block:p:p072:id=75 -->
 通俗地说，当两种策略在某个价位上达成一致时，该位置就会成为一个强关键位，并更有可能产生成功的价格反应。
 
 > *EN:* In simpler terms, when two strategies agree on a level, it becomes a strong level with a better chance of a successful reaction.
 
-<!-- block:image:p072:id=77:w=1405:h=771 -->
+<!-- block:image:p072:id=76:w=1405:h=771 -->
 ![实盘图表 · 原书第 72 页](assets/p072_img056.png)
 
-<!-- block:p:p073:id=78 -->
+<!-- block:p:p073:id=77 -->
 案例 #3：多重交易信号共振叠加让我们来看一下标普期货（ES）的这张 5 分钟图表。在这里我们结合使用了两种交易策略——成交量加权平均价（VWAP）与价格行为（Price Action）。
 
 > *EN:* Example #3: Multiple setups combo Let's take a look at this 5-minute chart for S&P futures (ES). We're using two trading strategies here – VWAP and Price Action.
 
-<!-- block:p:p073:id=79 -->
+<!-- block:p:p073:id=78 -->
 交易日伊始，价格围绕 VWAP 上下波动，没有明确方向。但随后，价格大幅跌破 VWAP，表明卖方正在接管市场主导权。
 
 > *EN:* At the start of the day, the price was moving around the VWAP without a clear direction. But later on, it took a significant drop below the VWAP, signaling that the sellers were taking control.
 
-<!-- block:p:p073:id=80 -->
+<!-- block:p:p073:id=79 -->
 接着，当价格回抽至 VWAP 时，有趣的情况出现了。价格行为（Price Action）信号同样指出此处存在一个已被跌破的支撑位，而它此时已转化为新的阻力位。
 
 > *EN:* Now, when the price made a pullback to the VWAP, something interesting occurred. The Price Action setup also indicated a broken Support level, which had now become a new Resistance level.
 
-<!-- block:p:p073:id=81 -->
+<!-- block:p:p073:id=80 -->
 简而言之，两种不同的策略同时指向了同一件事——在该位置存在一个强阻力区域。这使其成为一个极佳的做空交易信号。
 
 > *EN:* To put it simply, two different strategies were both pointing out the same thing – there was a strong Resistance zone at that level. This made it a good signal for a short trade.
 
-<!-- block:image:p073:id=82:w=1403:h=768 -->
+<!-- block:image:p073:id=81:w=1403:h=768 -->
 ![实盘图表 · 原书第 73 页](assets/p073_img057.png)
 
+<!-- block:p:p074:id=82 -->
+案例 #4：多重交易信号共振叠加让我们来看一下英镑/美元（GBP/USD）的这张日线图，在图中我们使用了两种交易策略——VWAP 与价格行为（Price Action）。
+
+> *EN:* Example #4: Multiple setups combo Let's take a look at this daily chart of GBP/USD, where we're using two trading strategies – VWAP and Price Action.
+
 <!-- block:p:p074:id=83 -->
-案例 #4：多重交易信号共振叠加让我们来看一下英镑/美元（GBP/USD）的这张日线图，在图中我们使用了两种交易策略——
-
-> *EN:* Example #4: Multiple setups combo Let's take a look at this daily chart of GBP/USD, where we're using two trading strategies –
-
-<!-- block:p:p074:id=84 -->
-VWAP 与价格行为（Price Action）。
-
-> *EN:* VWAP and Price Action.
-
-<!-- block:p:p074:id=85 -->
 这里的 VWAP 最初设定在年初，代表年度 VWAP。在起初，价格在窄幅区间内震荡。但随后出现了一波急跌，标志着新趋势的开启。
 
 > *EN:* The VWAP was initially set at the start of the year, representing the Yearly VWAP. In the beginning, the price was moving in a narrow range. But then, there was a sudden drop, signaling the start of a new trend.
 
-<!-- block:p:p074:id=86 -->
+<!-- block:p:p074:id=84 -->
 在这波下跌之后，当价格从下方回抽至VWAP 一倍标准差带时，我们迎来了一个不错的做空机会。尽管这笔交易仅依赖 VWAP 策略、并未涉及多重信号叠加，但依然具备相当的潜力。
 
 > *EN:* After this drop, we had a good opportunity for a Short trade when the price retraced to the 1st deviation from below. While this trade relied solely on the VWAP strategy and didn't involve multiple setups, it still had potential.
 
-<!-- block:p:p074:id=87 -->
+<!-- block:p:p074:id=85 -->
 然而，第二次测试则更具看点。此时，价格行为（Price Action）策略开始发挥作用。它清晰标记出了一个已跌破并转化为阻力位的原支撑位。
 
 > *EN:* However, the second test was even more interesting. This is where the Price Action strategy came into play. It highlighted a broken Support level that had turned into a Resistance level.
 
-<!-- block:p:p074:id=88 -->
+<!-- block:p:p074:id=86 -->
 当这两种信号共同指向同一阻力区域时，这里就成了一个绝佳的做空入场点。
 
 > *EN:* When both of these setups pointed to the same Resistance zone, it became an excellent point to enter a Short trade.
 
-<!-- block:image:p074:id=89:w=1405:h=768 -->
+<!-- block:image:p074:id=87:w=1405:h=768 -->
 ![实盘图表 · 原书第 74 页](assets/p074_img058.png)
 
-<!-- block:p:p075:id=90 -->
+<!-- block:p:p075:id=88 -->
 案例 #5：多重交易信号共振叠加让我们来看看特斯拉（Tesla）的日线股价图，这里我们使用了两种交易策略——VWAP 与价格行为（Price Action）。
 
 > *EN:* Example #5: Multiple setups combo Let's check out Tesla's daily stock chart, where we're using two trading strategies – VWAP and Price Action.
 
-<!-- block:p:p075:id=91 -->
-可以把 VWAP 理解为年度平均价格。在年初时，股价位于
+<!-- block:p:p075:id=89 -->
+可以把 VWAP 理解为年度平均价格。在年初时，股价位于考虑做多的机会。
 
-> *EN:* Think of VWAP like an average yearly price. In the beginning of the year, the price was above
+> *EN:* Think of VWAP like an average yearly price. In the beginning of the year, the price was above consider a Long trade when the price pulled back.
 
-<!-- block:p:p075:id=92 -->
+<!-- block:p:p075:id=90 -->
 VWAP 上方，表明买方占据主导地位。起初，当价格回调时曾出现过两次
 
 > *EN:* VWAP, suggesting that buyers were in charge. Initially, there were two opportunities to
 
-<!-- block:p:p075:id=93 -->
-考虑做多的机会。
-
-> *EN:* consider a Long trade when the price pulled back.
-
-<!-- block:p:p075:id=94 -->
+<!-- block:p:p075:id=91 -->
 不过，第三次回调则更有意思。这一次，它与另一种策略——价格行为（Price Action）完美契合。该方法识别出了一个此前的阻力位，而如今它已经转化为支撑位。
 
 > *EN:* However, the third pullback was more interesting. This time, it aligned perfectly with another strategy – Price Action. This approach identified a previous Resistance level that had now turned into a Support level.
 
-<!-- block:p:p075:id=95 -->
+<!-- block:p:p075:id=92 -->
 这个支撑位的特别之处在于，它正好与年度 VWAP 相吻合。当两种不同的策略指向同一价位时，便会形成强有力的信号。正如你在图表上所看到的，价格对此作出了积极的反应。
 
 > *EN:* What made this Support level special was that it matched with the Yearly VWAP. When two different strategies point to the same level, it creates a strong signal. And as you can see on the chart, the price reacted positively to it.
 
-<!-- block:image:p075:id=96:w=1403:h=766 -->
+<!-- block:image:p075:id=93:w=1403:h=766 -->
 ![实盘图表 · 原书第 75 页](assets/p075_img059.png)
 
-<!-- block:p:p076:id=97 -->
+<!-- block:p:p076:id=94 -->
 案例 #6：多重交易信号共振叠加来看一下辉瑞（Pfizer）的日线股价图，在这里我们使用了两种基于锚定 VWAP（AVWAP）的交易策略。第一条 VWAP 称为年度 VWAP，从年初开始计算。在它与第二条 VWAP 汇合之前，它对价格并未产生太大影响。第二条 VWAP 则锚定在图表上的一个重要高点。
 
 > *EN:* Example #6: Multiple setups combo Take a look at Pfizer's daily stock chart, where we're using two trading strategies based on Anchored VWAP. The first VWAP, called the Yearly VWAP, starts from the beginning of the year. It didn't have much impact on the price until it aligned with the second VWAP. The second VWAP is anchored at a significant high point in the chart.
 
-<!-- block:p:p076:id=98 -->
+<!-- block:p:p076:id=95 -->
 随着这两条 VWAP 逐渐靠拢，它们共同构成了一个强大的阻力区域。当价格反弹或回抽至该区域时，引发了积极的响应。
 
 > *EN:* As these two VWAPs moved closer together, they created a powerful Resistance zone. When the price retraced or pulled back to this zone, it triggered a positive response.
 
-<!-- block:image:p076:id=99:w=1401:h=769 -->
+<!-- block:image:p076:id=96:w=1401:h=769 -->
 ![实盘图表 · 原书第 76 页](assets/p076_img060.png)

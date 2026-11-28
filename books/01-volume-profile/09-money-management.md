@@ -65,7 +65,7 @@ takeaways_cn:
 <!-- en: Risk Reward Ratio (RRR) -->
 
 <!-- block:p:p125:id=8 -->
-盈亏比（RRR）体现的是你所承担的风险与潜在收益之间的比例关系。例如，如果你入场一笔交易，设定承担 20 个点（pips）的风险（即价格向不利方向波动时），而你的潜在盈利目标为 40 个点，那么你的盈亏比（RRR）就是 1:2。请看下面这个简单的示例：
+风险回报比（RRR，通常也称盈亏比）体现的是你所承担的风险与潜在收益之间的比例关系。例如，如果你入场一笔交易，设定承担 20 个点（pips）的风险（即价格向不利方向波动时），而你的潜在盈利目标为 40 个点，那么你的风险回报比（RRR）就是 1:2（注：此处按英文 Risk:Reward 顺序记为“风险:回报”，即中文常说的 2:1 正盈亏比）。请看下面这个简单的示例：
 
 > *EN:* Risk Reward Ratio shows how much you risk compared to how much you can win. For example, if you enter a trade where you risk 20 pips (in the case the price goes against you) and where your potential gain is 40 pips, then your RRR = 1:2. Have a look at the simple example below:
 
@@ -88,7 +88,7 @@ takeaways_cn:
 > *EN:* There is one more factor, that everybody seems to miss. It is the time factor. The longer you are in an open position, the higher the chance that something unexpected will happen (something will go wrong). For example, the market could lose its momentum, or there can be some unexpected economic news that completely changes the direction and mood of the markets, etc... A lot of unexpected things can happen. If you stretch your PT too far to have positive RRR, then the risk of something unexpected happening is bigger than if you used RRR for example 1:1.
 
 <!-- block:p:p126:id=13 -->
-有些交易者更喜欢频繁获胜的感觉，因此他们会选择负盈亏比（即盈利小于所冒的风险）。这种负盈亏比的缺点在于，一旦出现一笔亏损交易，打击就会非常沉重（单次亏损远大于你平时的单笔盈利）
+有些交易者更喜欢频繁获胜的感觉，因此他们会选择负盈亏比（即盈利小于所冒的风险）。这种负盈亏比的缺点在于，一旦出现一笔亏损交易，打击就会非常沉重（单次亏损远大于你平时的单笔盈利）。
 
 > *EN:* Some people prefer to win often so they chose negative RRR (you win less then you risk). The downside to negative RRR is that when you take a losing trade, it hurts bad (loss is much bigger than your standard profit)
 
@@ -106,7 +106,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 126 页](assets/p126_img100.png)
 
 <!-- block:h2:p127:id=17 -->
-## 仓位管理
+## 仓位规模计算
 <!-- en: Position sizing -->
 
 <!-- block:p:p127:id=18 -->
@@ -125,12 +125,12 @@ takeaways_cn:
 > *EN:* Because of this, I stick to a firm plan and trade all my trades with the same position size.
 
 <!-- block:p:p127:id=21 -->
-我需要指出的是，不同类型的交易在仓位大小上“可以”有所区别。例如，你可以在标准日内交易中承担 2% 的风险，在反转交易中承担 1% 的风险，以及在波段交易中承担 3% 的风险。但是，你必须严格遵守这些既定比例，绝不能仅仅因为更看好某笔交易，就在一笔日内交易上冒 1% 的风险，而在另一笔日内交易上冒 3% 的风险。
+我需要指出的是，不同类型的交易在仓位大小上“可以”有所区别。例如，你可以在标准日内交易中承担 2% 的风险，在反手交易中承担 1% 的风险，以及在波段交易中承担 3% 的风险。但是，你必须严格遵守这些既定比例，绝不能仅仅因为更看好某笔交易，就在一笔日内交易上冒 1% 的风险，而在另一笔日内交易上冒 3% 的风险。
 
 > *EN:* I need to point out that different types of trades CAN vary as far as the position size is concerned. You can risk for example 2 % on standard intraday trades, 1 % on reversal trades and 3 % on swing trades. But, you need to stick to those numbers and don’t risk for example 1 % on one intraday trade and 3 % on another intraday trade just because you believe in the trade more.
 
 <!-- block:p:p127:id=22 -->
-网上有很多仓位计算器（有时交易平台内部也会自带）。例如，你可以使用下面这个工具：https://www.babypips.com/tools/position-size-calculator你不需要每次交易账户余额一有变动就重新计算仓位大小。我的建议如下：
+网上有很多仓位计算器（有时交易平台内部也会自带）。例如，你可以使用下面这个工具：https://www.babypips.com/tools/position-size-calculator。你不需要每次交易账户余额一有变动就重新计算仓位大小。我的建议如下：
 
 > *EN:* There are many position size calculators on the internet (sometimes also part of a trading platform). You can use for example this one: https://www.babypips.com/tools/position-sizecalculator You don’t need to calculate your position size with every change of your trading balance. What I suggest is this:
 

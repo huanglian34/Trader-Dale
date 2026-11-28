@@ -142,58 +142,63 @@ takeaways_cn:
   > *EN:* What are the most common trading mistakes and how to avoid them
 
 <!-- block:li:p010:id=26 -->
-- 我在自己交易中实际运用的具体方法与规则本书将以通俗易懂、直击要害的方式，结合大量实战案例与图表，带你掌握这一切。
-  > *EN:* The exact ways and rules I apply to my own trading You will learn all this in a simple, poignant way along with many examples and pictures.
+- 我在自己交易中实际运用的具体方法与规则
+  > *EN:* The exact ways and rules I apply to my own trading
 
-<!-- block:h2:p010:id=27 -->
+<!-- block:p:p010:id=27 -->
+本书将以通俗易懂、直击要害的方式，结合大量实战案例与图表，带你掌握这一切。
+
+> *EN:* You will learn all this in a simple, poignant way along with many examples and pictures.
+
+<!-- block:h2:p010:id=28 -->
 ## 我为什么不把这些方法秘而不宣？
 <!-- en: Why don't I keep it secret? -->
 
-<!-- block:p:p010:id=28 -->
+<!-- block:p:p010:id=29 -->
 首先，我想回答大多数人心中的一个非常重要的问题。事实上，如果你对此没有任何怀疑，那你就算不上是一个聪明的投资者。问题是：我为什么要向你公开我行之有效的交易策略？为什么不留着自己用？如果这套方法真的这么好，为什么不把它当成秘密？
 
 > *EN:* Let me address one pretty important question most people have. In fact, you wouldn‘t really be a smart investor if you weren‘t skeptical about this. The thing is: Why would I reveal to you my working trading strategies? Why not keep it to myself? Why not keep it secret, if it is really that good?
 
-<!-- block:p:p011:id=29 -->
+<!-- block:p:p011:id=30 -->
 我在这个行业见过太多骗子。有太多人根本没有任何金融教育背景、没有专业资质，也缺乏对市场的真正理解，却依然把自己包装成“交易大师”。而且，他们根本不在乎花钱购买他们服务的人最终是亏是赚。我以前供职的那家经纪商也是如此。
 
 > *EN:* I have seen so many scammers in this industry. There are so many people who don't have any financial education, no certification, no real knowledge of the markets and still they place themselves in a position of a "guru." Still, they don't care if the people who pay for their service fail or not. The brokerage company I worked for before wasn‘t different.
 
-<!-- block:p:p011:id=30 -->
+<!-- block:p:p011:id=31 -->
 我个人非常反感这种做法。我想以不同的方式做事，真正去帮助别人，而且向你伸出援手对我自身没有任何损害。你知道像你我这样的普通人交易外汇的规模有多大吗？我们掌握了多少成交量？仅仅只有 3.5%。
 
 > *EN:* I am personally strongly against such practices. I want to do things differently and actually help people, and giving you a helping hand doesn‘t hurt me in any way. Do you know how many people like you and me trade currencies? How much volumes do we control? It is only 3.5%.
 
-<!-- block:p:p011:id=31 -->
+<!-- block:p:p011:id=32 -->
 每日外汇总成交量中只有 3.5% 由散户交易员掌控（数据来源：国际清算银行，Bank for International Settlements）。其余全部由机构主导。
 
 > *EN:* Only 3.5% of daily forex volume is controlled by retail traders (statistics from Bank for International Settlements). The rest is institutions.
 
-<!-- block:p:p011:id=32 -->
+<!-- block:p:p011:id=33 -->
 基于这一事实，帮助你以及其他像你一样的散户交易员提升交易水平，根本不会对市场产生任何影响，也不会危及我本人和我的交易策略。因此，我认为没有任何理由藏私不分享。只要你愿意学习，并且愿意花功夫提升自己的交易水平，我非常乐意倾囊相授。
 
 > *EN:* Based on this fact, helping you and other retail traders like you with their trading can‘t have any impact on the market, and it can‘t endanger me and my trading strategy. So I don‘t think there is a reason not to share. If you are willing to learn and you are willing put some work into improving your trading, then I am more than glad to share my knowledge.
 
-<!-- block:h2:p011:id=33 -->
+<!-- block:h2:p011:id=34 -->
 ## 重要提示
 <!-- en: Important notice -->
 
-<!-- block:p:p011:id=34 -->
+<!-- block:p:p011:id=35 -->
 这不是一本“一夜暴富”的魔法指南。我不会欺骗你，也不会做出任何虚假承诺。学习和掌握交易以及成交量分布，需要时间与刻苦钻研。如果你在寻找某种万能暴富公式，那你选错书了。我真的无法给出任何保证。
 
 > *EN:* This is not a “get rich quick“ magic guide. I won‘t lie to you and make any false promises. It takes time and hard work to learn and master trading and the Volume Profile. If you are looking for a magic formula, you are reading the wrong book. I really can‘t make any promises.
 
-<!-- block:p:p011:id=35 -->
+<!-- block:p:p011:id=36 -->
 我只会向你展示我自己的做法以及对我行之有效的方法，仅此而已。我无法保证它对你同样适用。每个人都是不同的，我的交易风格未必适合所有人，这是客观事实。
 
 > *EN:* I will show you what I do and what works for me. That‘s it. I can‘t guarantee that it will work for you too. Everybody is different, and my trading style may not suit everyone. That's a fact.
 
-<!-- block:p:p011:id=36 -->
+<!-- block:p:p011:id=37 -->
 但同样不可否认的是，这是我在长达十年的交易生涯中所接触到的最佳交易方法。我在本书中即将传授给你的，是我所知最精华的内容。
 
 > *EN:* What is also a fact though, is that this is the best trading approach I came across in my decadelong trading career. What I am about to teach you with this book is the best I know.
 
-<!-- block:p:p011:id=37 -->
+<!-- block:p:p011:id=38 -->
 所以，如果你不介意我无法给你一颗“灵丹妙药”（因为那根本不存在），那么现在就让我们进入第一章吧！
 
 > *EN:* So, if you don‘t mind that I won‘t be giving you a “magic pill,“ (as it doesn’t exist) then let‘s move on to the first chapter!

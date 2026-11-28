@@ -7,24 +7,22 @@ title_en: "How to Find Supports and Resistances with Volume Profile"
 start_page: 120
 end_page: 129
 image_count: 8
-summary_cn: "本章介绍了成交量分布（Volume Profile）的核心概念及其在识别强势支撑位与阻力位（S/R）中的关键作用。作者阐述了成交量分布“按价格展示成交量”与 MT4 等传统按时间周期统计成交量指标的本质区别，并结合实例解析了机构资金在高成交量区域建仓、在瘦长型分布区域快速推动价格以及随后平仓或加仓的运作逻辑。此外，本章还引入了常见的成交量分布基本形态（如 D 型分布与 P 型分布），为后续结合订单流确认信号进行实战交易奠定基础。"
+summary_cn: "本章作为订单流与大周期分析衔接的基石，系统讲解如何利用成交量分布（Volume Profile）精准定位强支撑与阻力位。内容涵盖成交量分布与传统 MT4 时间成交量指标的本质区别、四大经典分布形态（D 型、P 型、b 型、瘦长型分布）的市场含义，以及为何基于机构真实成交量的分布工具远胜于传统滞后技术指标。"
 takeaways_cn:
-  - "宏观与微观互补：成交量分布用于描绘市场宏观结构并定位关键支撑位与阻力位（S/R），订单流则用于提供微观细节确认，判断价格对 S/R 区域的真实反应或潜在失效。"
-  - "“量在价上”的核心优势：与仅反映“何时”放量的 MT4 标准成交量指标不同，成交量分布按价格水平统计成交量，能够精准定位大型金融机构重点布局的关键价位。"
-  - "洞察机构操作轨迹：分布图厚实的区域往往是机构集中建仓、了结或加仓的核心区（如示例中的 1.1230–1.1240 与 1.1205–1.1215），而单薄的瘦长型分布则表明价格迅速脱离、机构无意在该区间过多交投。"
-  - "掌握基本形态语言：D 型分布表明市场处于暂时的平衡状态，机构正在积蓄仓位准备迎接大行情；P 型分布则反映激进买方推升价格后在高位找到公允价值并展开轮动，是上涨趋势的显著信号。"
+  - "传统成交量指标仅按“时间”统计，而成交量分布按“价格水平”呈现成交密集度，能直接锁定大机构投入重金建仓的关键支撑与阻力区域。"
+  - "熟练识别四大分布形态：D 型（买卖平衡、横盘震荡）、P 型（买方强势/涨势高位盘整）、b 型（卖方强势/跌势低位盘整）与瘦长型（单边强势趋势）。"
+  - "与传统基于历史价格计算的滞后指标不同，成交量分布追踪占市场绝大多数成交量的顶级金融机构真实足迹，具备指向未来关键反应位的前瞻价值。"
 ---
 
 # 11. 如何利用成交量分布寻找支撑位与阻力位
 ###### How to Find Supports and Resistances with Volume Profile · 原书第 120–129 页
 
 > [!SUMMARY] 本章导读
-> 本章介绍了成交量分布（Volume Profile）的核心概念及其在识别强势支撑位与阻力位（S/R）中的关键作用。作者阐述了成交量分布“按价格展示成交量”与 MT4 等传统按时间周期统计成交量指标的本质区别，并结合实例解析了机构资金在高成交量区域建仓、在瘦长型分布区域快速推动价格以及随后平仓或加仓的运作逻辑。此外，本章还引入了常见的成交量分布基本形态（如 D 型分布与 P 型分布），为后续结合订单流确认信号进行实战交易奠定基础。
+> 本章作为订单流与大周期分析衔接的基石，系统讲解如何利用成交量分布（Volume Profile）精准定位强支撑与阻力位。内容涵盖成交量分布与传统 MT4 时间成交量指标的本质区别、四大经典分布形态（D 型、P 型、b 型、瘦长型分布）的市场含义，以及为何基于机构真实成交量的分布工具远胜于传统滞后技术指标。
 >
-> - 宏观与微观互补：成交量分布用于描绘市场宏观结构并定位关键支撑位与阻力位（S/R），订单流则用于提供微观细节确认，判断价格对 S/R 区域的真实反应或潜在失效。
-> - “量在价上”的核心优势：与仅反映“何时”放量的 MT4 标准成交量指标不同，成交量分布按价格水平统计成交量，能够精准定位大型金融机构重点布局的关键价位。
-> - 洞察机构操作轨迹：分布图厚实的区域往往是机构集中建仓、了结或加仓的核心区（如示例中的 1.1230–1.1240 与 1.1205–1.1215），而单薄的瘦长型分布则表明价格迅速脱离、机构无意在该区间过多交投。
-> - 掌握基本形态语言：D 型分布表明市场处于暂时的平衡状态，机构正在积蓄仓位准备迎接大行情；P 型分布则反映激进买方推升价格后在高位找到公允价值并展开轮动，是上涨趋势的显著信号。
+> - 传统成交量指标仅按“时间”统计，而成交量分布按“价格水平”呈现成交密集度，能直接锁定大机构投入重金建仓的关键支撑与阻力区域。
+> - 熟练识别四大分布形态：D 型（买卖平衡、横盘震荡）、P 型（买方强势/涨势高位盘整）、b 型（卖方强势/跌势低位盘整）与瘦长型（单边强势趋势）。
+> - 与传统基于历史价格计算的滞后指标不同，成交量分布追踪占市场绝大多数成交量的顶级金融机构真实足迹，具备指向未来关键反应位的前瞻价值。
 
 <!-- block:h2:p120:id=0 -->
 ## 成交量分布简介
@@ -87,7 +85,7 @@ takeaways_cn:
 > *EN:* That is a big difference!
 
 <!-- block:p:p122:id=13 -->
-成交量分布向你揭示了哪些价格水平对大型交易机构至关重要，
+成交量分布向你揭示了哪些价格水平对大型交易机构至关重要。
 
 > *EN:* Volume Profile shows you what price levels are important for the big trading institutions.
 
@@ -177,90 +175,94 @@ takeaways_cn:
 <!-- en: P-Shaped Profile -->
 
 <!-- block:p:p125:id=33 -->
-它的形状酷似字母“P”，这是上涨趋势的标志。激进的机构买方持续将价格向上推升；随后价格找到了公允价值，并开始进入震荡轮动。
+它的形状酷似字母“P”，这是上涨趋势的标志。激进的机构买方持续将价格向上推升；随后价格找到了公允价值，并开始进入横盘震荡。
 
 > *EN:* It corresponds with the letter “P” and this is a sign of an uptrend. Aggressive institutional buyers were pushing the price upwards; then the price found fair value and a rotation started.
 
 <!-- block:p:p125:id=34 -->
-在这段盘整轮动中，市场交投了巨额成交量，并为下一波大行情做好了准备。P 型分布通常出现在上升趋势中，或下降趋势的末端。
+在这段横盘震荡中，市场交投了巨额成交量，并为下一波大行情做好了准备。P 型分布通常出现在上升趋势中，或下降趋势的末端。
 
 > *EN:* In this rotation, heavy volumes were traded, and the market was getting ready for the next big move. P-shaped profiles are usually seen in an uptrend or at the end of a downtrend.
 
 <!-- block:image:p125:id=35:w=400:h=400 -->
 ![实盘图表 · 原书第 125 页](assets/p125_img143.jpg)
 
-<!-- block:p:p126:id=36 -->
-b 型分布它的形态对应字母“b”，与 P 型分布完全相反。b 型分布通常出现在下降趋势中，或上升趋势的末端。
+<!-- block:h3:p126:id=36 -->
+### b 型分布
+<!-- en: b-Shaped Profile -->
 
-> *EN:* b-Shaped Profile It corresponds with the letter “b” and is the exact opposite of P-shaped profile. b-shaped profiles are usually seen in a downtrend or at the end of an uptrend.
+<!-- block:p:p126:id=37 -->
+它的形态对应字母“b”，与 P 型分布完全相反。b 型分布通常出现在下降趋势中，或上升趋势的末端。
 
-<!-- block:image:p126:id=37:w=1272:h=1271 -->
+> *EN:* It corresponds with the letter “b” and is the exact opposite of P-shaped profile. b-shaped profiles are usually seen in a downtrend or at the end of an uptrend.
+
+<!-- block:image:p126:id=38:w=1272:h=1271 -->
 ![实盘图表 · 原书第 126 页](assets/p126_img144.png)
 
-<!-- block:h3:p127:id=38 -->
+<!-- block:h3:p127:id=39 -->
 ### 瘦长型分布
 <!-- en: Thin Profile -->
 
-<!-- block:p:p127:id=39 -->
+<!-- block:p:p127:id=40 -->
 它的形态对应字母“I”（上面带有些许小凸起）。
 
 > *EN:* It corresponds with the letter “I” (with little bumps in it).
 
-<!-- block:p:p127:id=40 -->
+<!-- block:p:p127:id=41 -->
 瘦长型分布意味着强劲的趋势。没有太多时间来建立交易仓位——面对激进的价格单边推进，只会形成小型的成交量簇（类似“小凸起”）出现在这种分布中。
 
 > *EN:* A thin profile means a strong trend. There is not much time for building up trading positions in an aggressive price movement. Only small Volume Clusters (sort of “bumps”) are created in this kind of profile.
 
-<!-- block:p:p127:id=41 -->
+<!-- block:p:p127:id=42 -->
 我最喜欢的交易策略之一，正是基于这些成交量簇！
 
 > *EN:* One of my favorite trading strategies is based on those Volume Clusters!
 
-<!-- block:image:p127:id=42:w=400:h=400 -->
+<!-- block:image:p127:id=43:w=400:h=400 -->
 ![实盘图表 · 原书第 127 页](assets/p127_img145.jpg)
 
-<!-- block:h2:p128:id=43 -->
+<!-- block:h2:p128:id=44 -->
 ## 是什么让成交量分布有别于其他交易指标？
 <!-- en: What Makes Volume Profile Different to Other Trading Indicators? -->
 
-<!-- block:p:p128:id=44 -->
+<!-- block:p:p128:id=45 -->
 没有任何其他指标（当然，订单流除外）能够向你展示大型交易机构最有可能在哪里买入或卖出！为什么？因为 99% 的常规指标都仅基于两个变量计算：价格与时间。而成交量分布则使用三个变量来计算——价格、时间与成交量。
 
 > *EN:* No other indicator (apart from Order Flow, of course) can show you where the big trading institutions were likely buying/selling! Why? Because 99% of all standard indicators are calculated only from two variables: Price and Time. Volume Profile gets calculated using three variables—Price, Time, and Volume.
 
-<!-- block:p:p128:id=45 -->
+<!-- block:p:p128:id=46 -->
 换句话说，99% 的常规交易指标只告诉你价格过去是如何波动的。那成千上万种指标之间唯一的区别，仅仅在于它们如何将历史走势可视化。无论是 EMA、布林带（Bollinger bands）、RSI、MACD 还是其他任何指标，都毫无区别……所有这些指标都只是过去价格走势的不同可视化形式（它们都是滞后的——它们展示的都是已经发生过的事情）。
 
 > *EN:* In other words, 99% of standard trading indicators only show you how the price was moving in the past. The only difference between those thousands of indicators is how they visualize it. It does not matter whether it is EMA, Bollinger bands, RSI, MACD, or any other indicator… All those only show a different visualization of a price movement in the past (they are delayed—they visualize something that has already happened).
 
-<!-- block:p:p128:id=46 -->
+<!-- block:p:p128:id=47 -->
 没错——它们几乎毫无用处，这也正是交易员们不断从一个指标跳到另一个指标，却始终无法取得真正成功的原因。
 
 > *EN:* YES – they are pretty useless, which is the reason traders keep jumping from one to the other without having any real success.
 
-<!-- block:p:p128:id=47 -->
+<!-- block:p:p128:id=48 -->
 相反，成交量分布能够为你指出那些过去以及未来都对大型交易机构至关重要的区域。简而言之——成交量分布能够向你揭示未来将会发生什么！
 
 > *EN:* On the other hand, Volume Profile points you to zones that were and will be important for big trading institutions. Simply put – Volume Profile can show you what will happen in the future!
 
-<!-- block:h2:p128:id=48 -->
+<!-- block:h2:p128:id=49 -->
 ## 为什么要关注成交量以及大型机构的动向？
 <!-- en: Why Care about Volumes and What the Big Institutions Are Doing? -->
 
-<!-- block:p:p128:id=49 -->
+<!-- block:p:p128:id=50 -->
 我们需要了解大型金融机构在做什么，原因非常直接：因为正是它们主导、推动并操纵着市场。决定价格接下来走向何方的是它们，而不是你或我。我们的体量实在太小了。
 
 > *EN:* There is a straightforward reason why we need to know what the big financial institutions are doing. The reason is that they dominate, move, and manipulate the markets. It is they who decide where the price will go, not you or I. We are too small.
 
-<!-- block:p:p128:id=50 -->
+<!-- block:p:p128:id=51 -->
 请看下面这张图。它展示了全球最大的 10 家银行及其所掌控的成交量份额。它们合计占到了整个市场的近 65%。仅仅 10 家银行！
 
 > *EN:* Take a look at following picture. It shows the 10 biggest banks and how much volume they control. Together it is almost 65% of the market. Just 10 banks!
 
-<!-- block:p:p128:id=51 -->
+<!-- block:p:p128:id=52 -->
 正是这些巨头掌控着这场游戏。他们才是我们需要追踪和追随的对象。那么，我们如何追随他们呢？答案就是利用成交量分布来追踪他们的成交量。
 
 > *EN:* It is those guys who own this game. Those are the guys we need to track and follow. And how do we follow them? By using Volume Profile to track their volumes.
 
-<!-- block:image:p129:id=52:w=445:h=381 -->
+<!-- block:image:p129:id=53:w=445:h=381 -->
 ![实盘图表 · 原书第 129 页](assets/p129_img146.png)

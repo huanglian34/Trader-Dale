@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-ROOT = Path(r"d:\Desktop\tbook")
+ROOT = Path(__file__).resolve().parent.parent
 g = json.loads((ROOT / "glossary" / "trading_glossary.json").read_text(encoding="utf-8"))
 
 lines = [

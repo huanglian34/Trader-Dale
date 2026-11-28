@@ -75,12 +75,12 @@ takeaways_cn:
 > *EN:* When the price hits the limit order you placed in the market, the order gets filled, and you get into the trade (you have just opened a trading position). This trading position will show on the Order Flow footprint.
 
 <!-- block:p:p020:id=10 -->
-如果你使用限价单建立多头仓位（做多），它就会出现在足迹图的买盘报价/主动卖出成交（Bid）一侧（位于左侧）。
+如果你使用限价单建立多头仓位（做多），它就会出现在足迹图的买盘报价（Bid）一侧（位于左侧）。
 
 > *EN:* If you open a LONG position with a limit order, then it will appear on the BID side of the footprint (on the left).
 
 <!-- block:p:p020:id=11 -->
-如果你使用限价单建立空头仓位（做空），它就会出现在足迹图的卖盘报价/主动买入成交（Ask）一侧（位于右侧）。
+如果你使用限价单建立空头仓位（做空），它就会出现在足迹图的卖盘报价（Ask）一侧（位于右侧）。
 
 > *EN:* If you opened a SHORT position with a limit order, then it will appear on the ASK side of the footprint (on the right).
 

@@ -7,26 +7,24 @@ title_en: "Finding your style"
 start_page: 80
 end_page: 86
 image_count: 5
-summary_cn: "本章阐述了成交量分布（Volume Profile）作为跨周期通用工具，如何分别应用于日内交易与波段交易（及长线投资），帮助交易者找到最契合自身的交易风格。作者详细对比了不同交易风格下的核心图表时间周期、交易品种流动性与点差要求，并给出了基于平均真实波幅（ATR）以及价格行为的止损（SL）与止盈目标（PT）量化设定方法。"
+summary_cn: "本章系统对比了日内交易、波段交易与长线投资三种交易风格的特点、时间投入、适用人群与品种选择标准。针对不同风格，作者给出了基于平均真实波幅（ATR）动态评估止损与止盈空间的实用方法，并重点提示了波段及长线持仓中隔夜利息（Swap）成本的测算与规避要点。"
 takeaways_cn:
-  - "成交量分布（Volume Profile）不依赖特定时间周期，核心交易形态在日内、波段及长线周期上完全通用。"
-  - "日内交易建议在 5 分钟至 1 小时图表（作者偏好 30 分钟图）上进行，优先选择高流动性、极低点差且对成交量支撑位/阻力位（S/R）反应敏锐的品种，如 EUR/USD 等直盘货币对、标普 500、DAX 指数及原油，尽量避开高交易成本的交叉盘。"
-  - "日内交易的止损（SL）与止盈目标（PT）可根据 200 周期日线平均真实波幅（ATR）的 10%–20% 来动态设定（例如 EUR/USD 日均波幅 85 点时，对应 8.5–17 点）。"
-  - "波段交易建议在 1 小时至日线（作者偏好 4 小时/240 分钟图和日线图）上规划；由于止损和止盈空间大幅放宽，点差成本几乎可忽略，因此可交易外汇、股指、股票、加密货币、原油或期货等各类品种。"
-  - "波段交易的止损与止盈更侧重结合价格行为与成交量结构来判定，同时可大致参考日均 ATR 的 50%–400%（即 0.5–4 倍日均波动率）作为区间基准。"
+  - "日内交易适合时间相对充裕、能每日盯盘的交易者，偏好高流动性、点差低的主流外汇货币对或期货（如 EUR/USD），止盈/止损空间通常控制在日均 ATR 的合理比例内。"
+  - "波段交易采用 4 小时/日线等高周期分析，耗时极少，非常适合兼职上班族；止损与止盈取决于基于成交量的支撑/阻力区域宽度与大周期结构。"
+  - "长线投资适合构建多元资产组合（股票、指数、大宗商品与低隔夜成本品种），以周线/月线级成交量分布定位长期建仓区。"
+  - "中长线持仓必须借助经纪商的隔夜利息计算器（Swap Calculator）核算每日持仓利息成本，避免高额负隔夜利息侵蚀盈利。"
 ---
 
 # 04. 寻找你的交易风格
 ###### Finding your style · 原书第 80–86 页
 
 > [!SUMMARY] 本章导读
-> 本章阐述了成交量分布（Volume Profile）作为跨周期通用工具，如何分别应用于日内交易与波段交易（及长线投资），帮助交易者找到最契合自身的交易风格。作者详细对比了不同交易风格下的核心图表时间周期、交易品种流动性与点差要求，并给出了基于平均真实波幅（ATR）以及价格行为的止损（SL）与止盈目标（PT）量化设定方法。
+> 本章系统对比了日内交易、波段交易与长线投资三种交易风格的特点、时间投入、适用人群与品种选择标准。针对不同风格，作者给出了基于平均真实波幅（ATR）动态评估止损与止盈空间的实用方法，并重点提示了波段及长线持仓中隔夜利息（Swap）成本的测算与规避要点。
 >
-> - 成交量分布（Volume Profile）不依赖特定时间周期，核心交易形态在日内、波段及长线周期上完全通用。
-> - 日内交易建议在 5 分钟至 1 小时图表（作者偏好 30 分钟图）上进行，优先选择高流动性、极低点差且对成交量支撑位/阻力位（S/R）反应敏锐的品种，如 EUR/USD 等直盘货币对、标普 500、DAX 指数及原油，尽量避开高交易成本的交叉盘。
-> - 日内交易的止损（SL）与止盈目标（PT）可根据 200 周期日线平均真实波幅（ATR）的 10%–20% 来动态设定（例如 EUR/USD 日均波幅 85 点时，对应 8.5–17 点）。
-> - 波段交易建议在 1 小时至日线（作者偏好 4 小时/240 分钟图和日线图）上规划；由于止损和止盈空间大幅放宽，点差成本几乎可忽略，因此可交易外汇、股指、股票、加密货币、原油或期货等各类品种。
-> - 波段交易的止损与止盈更侧重结合价格行为与成交量结构来判定，同时可大致参考日均 ATR 的 50%–400%（即 0.5–4 倍日均波动率）作为区间基准。
+> - 日内交易适合时间相对充裕、能每日盯盘的交易者，偏好高流动性、点差低的主流外汇货币对或期货（如 EUR/USD），止盈/止损空间通常控制在日均 ATR 的合理比例内。
+> - 波段交易采用 4 小时/日线等高周期分析，耗时极少，非常适合兼职上班族；止损与止盈取决于基于成交量的支撑/阻力区域宽度与大周期结构。
+> - 长线投资适合构建多元资产组合（股票、指数、大宗商品与低隔夜成本品种），以周线/月线级成交量分布定位长期建仓区。
+> - 中长线持仓必须借助经纪商的隔夜利息计算器（Swap Calculator）核算每日持仓利息成本，避免高额负隔夜利息侵蚀盈利。
 
 <!-- block:p:p080:id=0 -->
 在前面向你展示成交量交易形态的部分中，我并没有拘泥于任何特定的时间周期。原因在于这些交易形态适用于任何时间周期，因为成交量分布（Volume Profile）具有极强的通用性，而且并不依赖于时间。
@@ -149,7 +147,7 @@ takeaways_cn:
 > *EN:* As far as swing trading is concerned, I prefer to determine my SL and PT values based on price action and volumes rather than ATR number as in intraday trading. Still, you should try to stick at least a bit to some range based on the ATR. Very roughly the range could be somewhere around 50 to 400 % of average daily ATR value. This means 0.5 - 4 times average daily volatility. I know this is a very rough number, but it gives you at least some idea where your SL and PT should be.
 
 <!-- block:p:p083:id=26 -->
-这个参考数值之所以如此粗略，是因为波段交易的止损和止盈在很大程度上取决于具体行情。有时在 EUR/USD 的波段交易中使用 50 点（pip）的止损是合适的，但当是一个非常宽的基于成交量的支撑位/阻力位（S/R）区域，那么你需要将止损（SL）设在该区域上方或下方，这很容易就达到例如 300 个点（pips）。
+这个参考数值之所以如此粗略，是因为波段交易的止损和止盈在很大程度上取决于具体行情。有时在 EUR/USD 的波段交易中使用 50 点（pip）的止损是合适的，但当遇到一个非常宽的基于成交量的支撑位/阻力位（S/R）区域，那么你需要将止损（SL）设在该区域上方或下方，这很容易就达到例如 300 个点（pips）。
 
 > *EN:* The reason why this is such a rough number is that SL and PT for swing trades hugely depends on the situation. Sometimes it is okay to use 50 pip SL on the EUR/USD swing trade, but when there is really wide S/R volume-based zone, then you need to place your SL above/below the zone, which could easily be for example 300 pips.
 
@@ -224,7 +222,7 @@ takeaways_cn:
 > *EN:* If you trade currencies, there is one thing that you need to be careful about though. The thing is the swap. A swap/rollover fee is charged when you keep a position open overnight. A forex swap is the interest rate differential between the two currencies of the pair you are trading, and it is calculated according to whether your position is long or short. If your swap is positive, then you will be given a small amount of money every day you hold the position. If you swap is negative, you will be charged a small fee every day. If you hold your position for months, a negative swap can become quite irritating, especially if the price goes sideways for months without making any significant movement.
 
 <!-- block:p:p085:id=42 -->
-外汇经纪商通常会在其网站上或直接在其交易平台中提供隔夜利息计算器（Swap Calculator）工具。通过它，你可以轻松算出每天需要支付或获得多少利息。附图是 IC Markets 经纪商的隔夜利息计算器工具。你只需填入你的账户货币、准备交易的外汇货币对以及交易手数（100.000代表 1 标准手）。在这个例子中，如果我在 EUR/USD 上建立 1 手多头仓位并持仓过夜，我将被扣除 $8.5；相反，如果我建立空头仓位，我将获得 $6.3。
+外汇经纪商通常会在其网站上或直接在其交易平台中提供隔夜利息计算器（Swap Calculator）工具。通过它，你可以轻松算出每天需要支付或获得多少利息。附图是 IC Markets 经纪商的隔夜利息计算器工具。你只需填入你的账户货币、准备交易的外汇货币对以及交易手数（100,000 代表 1 标准手）。在这个例子中，如果我在 EUR/USD 上建立 1 手多头仓位并持仓过夜，我将被扣除 $8.5；相反，如果我建立空头仓位，我将获得 $6.3。
 
 > *EN:* Forex brokers usually have a Swap Calculator tool available on their website or directly in their trading platform. This way you can easily tell how much you will pay or receive every day. The attached picture is a Swap Calculator tool from IC Markets broker. You only need to fill in your account currency, the forex pair you are going to trade and the lot size of your trade (100.000 means 1 standard lot). In this case, if I enter a 1 lot long position on the EUR/USD and hold it overnight, I will be charged $8.5. If, on the other hand, I enter a short, then I will receive $6.3.
 

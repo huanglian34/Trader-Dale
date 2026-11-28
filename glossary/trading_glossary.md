@@ -17,6 +17,7 @@
 | **P-shaped Profile** | P 型分布 | P-profile, P-Shaped Profile | 成交量集中在上方、下方细长的分布，常见于上涨趋势中或上涨末端的顶部横盘。 |
 | **b-shaped Profile** | b 型分布 | b-profile, b-Shaped Profile | 成交量集中在下方、上方细长的分布，常见于下跌趋势中或下跌末端的底部横盘。 |
 | **Thin Profile** | 瘦长型分布 | Thin profile | 单边强势趋势中形成的纵向拉长、整体成交较薄的分布形态，其中零星出现的成交量簇是极佳的顺势回调位。 |
+| **Reversal Trade** | 反手交易 (Reversal Trade) | Reversal Setup | 当原本有效的支撑位或阻力位被强势直接击穿后，顺应新的突破方向、待价格回踩该被击穿的筹码位时反手介入（旧支撑变阻力，或旧阻力变支撑）。 |
 
 ## Price Action
 
@@ -26,6 +27,7 @@
 | **Open-drive** | 开盘单边驱动 | Open-Drive | 开盘或横盘结束后，价格毫无犹豫、持续强劲地朝单一方向推进的行情，反映机构极强的进场意愿。 |
 | **Failed Auction** | 失败拍卖 | Failed auction | 价格短暂突破关键高低点（如前日高低点）后未能获得成交量与买/卖盘接力，迅速跌回原区间，常引发反向剧烈行情。 |
 | **Weak High / Low** | 弱高点 / 弱低点 | Weak High, Weak Low, Strong High, Strong Low | 由双顶/双底、平头或缺乏拒绝形成的边界，下方聚集大量散户止损单，容易被机构扫损猎杀；强高低点则伴随干脆利落的强势拒绝。 |
+| **Rotation** | 横盘震荡 / 区间震荡 | Rotational, Rotation Zone, Rotation Area | 买卖双方处于相对平衡状态时，价格在上下边界之间反复来回波动的横向盘整区间；大机构常在此隐蔽吸筹或派发。 |
 | **Support / Resistance** | 支撑位 / 阻力位 (S/R) | Support, Resistance, S/R | 预期价格到达后将产生反弹或受阻反应的关键价格水平或区域；支撑跌破后常转化为阻力，阻力突破后常转化为支撑。 |
 
 ## VWAP

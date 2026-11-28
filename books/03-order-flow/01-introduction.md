@@ -116,7 +116,7 @@ takeaways_cn:
 > *EN:* At first, I started to use a third-party Order Flow software. After some time, I came up with a few ideas for how the Order Flow could be improved by adding some specific and helpful features. Long story short—I had a custom-made Order Flow developed with the additional features built in!
 
 <!-- block:p:p011:id=19 -->
-现在，我每天的日内交易都在使用我的订单流工具。我更倾向于将它与价格行为以及成交量分布结合使用，因为它们能为我展示更大的市场宏观格局。不过，也有一些交易员更喜欢将订单流作为独立指标来构建你的整个交易体系。
+现在，我每天的日内交易都在使用我的订单流工具。我更倾向于将它与价格行为以及成交量分布结合使用，因为它们能为我展示更大的市场宏观格局。不过，也有一些交易员更喜欢将订单流作为独立指标来构建自己的整个交易体系。
 
 > *EN:* Now I use my Order Flow every day for my intraday trading. I prefer to use it with Price Action and Volume Profile as those show me the bigger picture. Still, there are others who prefer to use Order Flow as a standalone indicator you build your trading around.
 
@@ -162,7 +162,7 @@ takeaways_cn:
   > *EN:* How to set up Order Flow workspace
 
 <!-- block:li:p011:id=30 -->
-- 订单流——实战交易设置
+- 订单流——实战交易形态
   > *EN:* Order Flow – trading setups
 
 <!-- block:li:p011:id=31 -->
@@ -182,53 +182,58 @@ takeaways_cn:
   > *EN:* How to find strong institutional Supports and Resistances using Volume Profile
 
 <!-- block:li:p011:id=35 -->
-- 如何将订单流与成交量分布结合使用所有这些内容都将以直白易懂的方式呈现，并配有大量图表与实战案例。
-  > *EN:* How to combine Order Flow with Volume Profile All that in a straightforward way with many pictures and examples.
+- 如何将订单流与成交量分布结合使用
+  > *EN:* How to combine Order Flow with Volume Profile
 
-<!-- block:h2:p012:id=36 -->
+<!-- block:p:p011:id=36 -->
+所有这些内容都将以直白易懂的方式呈现，并配有大量图表与实战案例。
+
+> *EN:* All that in a straightforward way with many pictures and examples.
+
+<!-- block:h2:p012:id=37 -->
 ## 电子书下载
 <!-- en: E-book Download -->
 
-<!-- block:p:p012:id=37 -->
+<!-- block:p:p012:id=38 -->
 在正式开始之前先做个简短提示：如果你购买的是本书的黑白印刷版，那么你可能会发现图表中的部分细节不太容易看清，有些文字或数字也会显得过小、难以辨认。
 
 > *EN:* A quick note before we begin: If you purchased a printed black-and-white version of this book, then I expect you will find some details in pictures a bit challenging to see and some text or numbers too small and difficult to read.
 
-<!-- block:p:p012:id=38 -->
+<!-- block:p:p012:id=39 -->
 为此，我在一个专门的网页上上传了本书的电子版（以及部分订单流教学视频）。这样一来，你就能查看彩色高清图片，如有需要，还可以放大图片以看清更多细节。
 
 > *EN:* For this reason, I uploaded an electronic version of the book (along with some Order Flow videos) on a special webpage. This way, you will be able to check the pictures in color and high resolution. If needed, you can also zoom in to see the images better.
 
-<!-- block:p:p012:id=39 -->
+<!-- block:p:p012:id=40 -->
 链接：https://www.trader-dale.com/of-book/
 
 > *EN:* Link: https://www.trader-dale.com/of-book/
 
-<!-- block:p:p012:id=40 -->
+<!-- block:p:p012:id=41 -->
 密码：happy trading
 
 > *EN:* Password: happy trading
 
-<!-- block:h2:p012:id=41 -->
+<!-- block:h2:p012:id=42 -->
 ## 重要提示
 <!-- en: Important Notice -->
 
-<!-- block:p:p012:id=42 -->
+<!-- block:p:p012:id=43 -->
 在正式进入正题之前，我必须提醒你：这并不是一本神奇的“一夜暴富”指南。
 
 > *EN:* Before we jump straight into it, I need to tell you that this is not a magic “get rich quick” guide.
 
-<!-- block:p:p012:id=43 -->
+<!-- block:p:p012:id=44 -->
 订单流是一款极其强大的工具，我将向你展示的策略也是我所知的经过充分验证的最佳实战策略。但是，单靠这些还不足以让你成为一名优秀的交易员。正如买了一辆全新法拉利并不能直接让你成为更出色的车手。你需要不断练习，也需要亲身实盘积累。你必须投入时间和精力，亲自学习并掌握如何运用订单流进行交易！
 
 > *EN:* The Order Flow is a fantastic tool, and the strategies I am going to show you are the bestproven strategies I know. BUT this alone won’t make you a great trader. Just like getting a new Ferrari does not make you a better driver. You need to practice and you need hands-on experience. You must spend time and energy learning to trade with the Order Flow yourself!
 
-<!-- block:p:p012:id=44 -->
+<!-- block:p:p012:id=45 -->
 实战经验是无法光靠看书学来的！
 
 > *EN:* Hands-on experience cannot be learned from a book!
 
-<!-- block:p:p012:id=45 -->
+<!-- block:p:p012:id=46 -->
 所以，如果你不介意我无法给你一颗“万能灵药”（因为这根本不存在），那就让我们一起翻开第一章吧！
 
 > *EN:* So, if you don’t mind that I won’t be giving you a “magic pill” (as it doesn’t exist), let‘s move on to the first chapter!

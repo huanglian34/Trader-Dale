@@ -2,31 +2,29 @@
 book_id: "03-order-flow"
 chapter_id: "ch-08-order-flow-confirmations"
 chapter_index: 8
-title_cn: "订单流 —— 确认信号"
+title_cn: "订单流——确认信号"
 title_en: "Order Flow – Confirmations"
 start_page: 79
 end_page: 103
 image_count: 35
-summary_cn: "本章主要介绍如何利用订单流（Order Flow）作为主交易策略的辅助确认工具。确认形态不能单独作为交易策略，其核心价值在于当价格到达通过成交量分布（Volume Profile）等主策略标定的支撑位/阻力位（S/R）区域时，帮助交易者捕捉大资金（机构）开始入场反应的信号。本章围绕四大核心确认信号展开——大额限价单（Big Limit Orders）、筹码吸收（Absorption）、主动（激进）买方/卖方迹象以及累积 Delta（CD）确认，并详细讲解了首个确认形态“大额限价单”在 Bid 与 Ask 上的呈现逻辑与实战操作步骤。"
+summary_cn: "本章系统传授订单流（Order Flow）四大高胜率进场确认武器：#1 大额限价单（Big Limit Orders）、#2 筹码吸收（Absorption）、#3 主动（激进）订单与净主动成交差（Delta），以及 #4 累积 Delta 背离（Cumulative Delta Divergence）。核心思路是先用大周期成交量分布或价格行为锁定关键 S/R 区域，待价格抵达后在足迹图上等待上述确认信号之一再精准扣动扳机。"
 takeaways_cn:
-  - "确认形态不是独立交易策略，需先通过成交量分布（Volume Profile）等主策略标定支撑位/阻力位（S/R）区域，待价格进入区域后再用订单流寻找确认信号。"
-  - "支撑位和阻力位是“区域”而非“精确点位”；当行情急速逆向波动或对关键价位拿不准时，订单流确认信号可帮助决定进场或观望。"
-  - "核心的四种订单流确认信号为：大额限价单（Big Limit Orders）、筹码吸收（Absorption）、主动（激进）买方/卖方迹象以及累积 Delta（CD）确认。"
-  - "被动机构使用限价单在 S/R 区域等待成交：做空确认需在 Ask（卖盘报价/主动买入成交）一侧出现异常巨量，做多确认需在 Bid（买盘报价/主动卖出成交）一侧出现异常巨量，通常在 5 分钟 Bid x Ask 图表上观察。"
-  - "不同交易品种和不同交易时段的“异常巨量”标准各不相同，因此应先专精一个品种再逐步拓展；此外大额限价单可能需要数分钟才逐步挂出并显现。"
+  - "确认形态 #1（大额限价单）：价格触及关键支撑/阻力位时，Bid 侧突现巨额被动限价买单或 Ask 侧突现巨额被动限价卖单拦路，表明机构正在该价位强力防守。"
+  - "确认形态 #2（筹码吸收）：激进一方在关键位疯狂砸单或扫单，Bid 与 Ask 两侧同时爆出异常巨量但价格停滞不前，说明对手盘限价单全盘吃下筹码，反转一触即发。"
+  - "确认形态 #3（主动订单与 Delta）：价格在关键位出现买/卖方失衡与强正/负 Delta 翻转，确认激进机构已接管主导权（若先出现限价单/吸收再紧跟主动订单启动，则为极品组合确认）。"
+  - "确认形态 #4（累积 Delta 背离）：价格创新高但累积 Delta 走低（看跌背离），或价格创新低但累积 Delta 抬高（看涨背离），是捕捉关键 S/R 处反转的高胜率确认利器。"
 ---
 
-# 08. 订单流 —— 确认信号
+# 08. 订单流——确认信号
 ###### Order Flow – Confirmations · 原书第 79–103 页
 
 > [!SUMMARY] 本章导读
-> 本章主要介绍如何利用订单流（Order Flow）作为主交易策略的辅助确认工具。确认形态不能单独作为交易策略，其核心价值在于当价格到达通过成交量分布（Volume Profile）等主策略标定的支撑位/阻力位（S/R）区域时，帮助交易者捕捉大资金（机构）开始入场反应的信号。本章围绕四大核心确认信号展开——大额限价单（Big Limit Orders）、筹码吸收（Absorption）、主动（激进）买方/卖方迹象以及累积 Delta（CD）确认，并详细讲解了首个确认形态“大额限价单”在 Bid 与 Ask 上的呈现逻辑与实战操作步骤。
+> 本章系统传授订单流（Order Flow）四大高胜率进场确认武器：#1 大额限价单（Big Limit Orders）、#2 筹码吸收（Absorption）、#3 主动（激进）订单与净主动成交差（Delta），以及 #4 累积 Delta 背离（Cumulative Delta Divergence）。核心思路是先用大周期成交量分布或价格行为锁定关键 S/R 区域，待价格抵达后在足迹图上等待上述确认信号之一再精准扣动扳机。
 >
-> - 确认形态不是独立交易策略，需先通过成交量分布（Volume Profile）等主策略标定支撑位/阻力位（S/R）区域，待价格进入区域后再用订单流寻找确认信号。
-> - 支撑位和阻力位是“区域”而非“精确点位”；当行情急速逆向波动或对关键价位拿不准时，订单流确认信号可帮助决定进场或观望。
-> - 核心的四种订单流确认信号为：大额限价单（Big Limit Orders）、筹码吸收（Absorption）、主动（激进）买方/卖方迹象以及累积 Delta（CD）确认。
-> - 被动机构使用限价单在 S/R 区域等待成交：做空确认需在 Ask（卖盘报价/主动买入成交）一侧出现异常巨量，做多确认需在 Bid（买盘报价/主动卖出成交）一侧出现异常巨量，通常在 5 分钟 Bid x Ask 图表上观察。
-> - 不同交易品种和不同交易时段的“异常巨量”标准各不相同，因此应先专精一个品种再逐步拓展；此外大额限价单可能需要数分钟才逐步挂出并显现。
+> - 确认形态 #1（大额限价单）：价格触及关键支撑/阻力位时，Bid 侧突现巨额被动限价买单或 Ask 侧突现巨额被动限价卖单拦路，表明机构正在该价位强力防守。
+> - 确认形态 #2（筹码吸收）：激进一方在关键位疯狂砸单或扫单，Bid 与 Ask 两侧同时爆出异常巨量但价格停滞不前，说明对手盘限价单全盘吃下筹码，反转一触即发。
+> - 确认形态 #3（主动订单与 Delta）：价格在关键位出现买/卖方失衡与强正/负 Delta 翻转，确认激进机构已接管主导权（若先出现限价单/吸收再紧跟主动订单启动，则为极品组合确认）。
+> - 确认形态 #4（累积 Delta 背离）：价格创新高但累积 Delta 走低（看跌背离），或价格创新低但累积 Delta 抬高（看涨背离），是捕捉关键 S/R 处反转的高胜率确认利器。
 
 <!-- block:p:p079:id=0 -->
 确认形态并不是标准的交易形态。你不应该仅凭它们就构建自己的交易策略。它们的优势在于，当市场开始对你使用主交易形态所找到的支撑位/阻力位 (S/R) 区域做出反应时，为你提供提示。这里的主交易形态可以是基于成交量分布 (Volume Profile) 的形态，也可以是我在上一章中为你展示的某一种形态。
@@ -111,7 +109,7 @@ takeaways_cn:
   > *EN:* To get a Support zone confirmed, you need to see a Limit Buy order appear.
 
 <!-- block:p:p080:id=17 -->
-重要提示：限价卖单显示在卖盘报价/主动买入成交 (Ask) 一侧，而限价买单显示在买盘报价/主动卖出成交 (Bid) 一侧。
+重要提示：限价卖单显示在卖盘报价（Ask） 一侧，而限价买单显示在买盘报价（Bid） 一侧。
 
 > *EN:* Important: a Limit Sell shows on the Ask and a Limit Buy shows on the Bid.
 
@@ -222,7 +220,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 85 页](assets/p085_img090.png)
 
 <!-- block:h2:p086:id=43 -->
-## 确认交易策略 #2：筹码吸收（Absorption）
+## 确认形态 #2：筹码吸收（Absorption）
 <!-- en: Confirmation Setup #2: Absorption -->
 
 <!-- block:p:p086:id=44 -->
@@ -344,7 +342,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 90 页](assets/p090_img098.png)
 
 <!-- block:h2:p091:id=71 -->
-## 确认交易策略 #3：主动（激进）订单与净主动成交差（Delta）
+## 确认形态 #3：主动（激进）订单与净主动成交差（Delta）
 <!-- en: Confirmation Setup #3: Aggressive Orders and Delta -->
 
 <!-- block:p:p091:id=72 -->
@@ -414,7 +412,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 92 页](assets/p092_img100.png)
 
 <!-- block:p:p093:id=86 -->
-“主动订单 + 净主动成交差 (Delta)”交易设置的执行步骤：
+“主动订单 + 净主动成交差 (Delta)”交易形态的执行步骤：
 
 > *EN:* Steps to Aggressive Orders + Delta Setup:
 
@@ -452,7 +450,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 93 页](assets/p093_img101.png)
 
 <!-- block:p:p094:id=94 -->
-进阶技巧：确认信号 #1 或 #2 与确认信号 #3 的结合使用你能期待的最理想情景是两种确认信号同时组合出现。你最先看到的确认信号要么是确认信号 #1（限价单），要么是确认信号 #2（筹码吸收 Absorption）。紧随其后出现的确认信号，正是我刚刚向你展示的——“主动订单”确认信号。
+进阶技巧（确认信号 #1 或 #2 与确认信号 #3 的结合使用）：你能期待的最理想情景是两种确认信号同时组合出现。你最先看到的确认信号要么是确认信号 #1（限价单），要么是确认信号 #2（筹码吸收 Absorption）。紧随其后出现的确认信号，正是我刚刚向你展示的——“主动订单”确认信号。
 
 > *EN:* BONUS: Confirmation #1 or #2 Combined with Confirmation #3 The best scenario you can ask for is when there is a combination of two confirmations. The first confirmation you will see is either confirmation #1 (Limit order) or confirmation #2 (Absorption). The confirmation that comes after is the one I have just shown you—the “Aggressive orders” confirmation.
 
@@ -514,7 +512,7 @@ takeaways_cn:
 ![实盘图表 · 原书第 97 页](assets/p097_img107.png)
 
 <!-- block:h2:p098:id=109 -->
-## 确认交易设置 #4：累积 Delta 背离 (Cumulative Delta Divergence)
+## 确认交易形态 #4：累积 Delta 背离 (Cumulative Delta Divergence)
 <!-- en: Confirmation Setup #4: Cumulative Delta Divergence -->
 
 <!-- block:p:p098:id=110 -->
@@ -572,7 +570,7 @@ takeaways_cn:
 > *EN:* Let’s now talk about the strategy I like to use with the Cumulative Delta!
 
 <!-- block:p:p100:id=122 -->
-策略说明该策略是一种确认策略——我只会在强势支撑位/阻力位（S/R）区域附近使用它来确认我的入场时机。我不会将其作为独立策略使用（尽管我知道有些人用这种方式做单也相当成功）。
+策略说明：该策略是一种确认策略——我只会在强势支撑位/阻力位（S/R）区域附近使用它来确认我的入场时机。我不会将其作为独立策略使用（尽管我知道有些人用这种方式做单也相当成功）。
 
 > *EN:* Strategy Description This strategy is a confirmation strategy—I use it only around strong Support/Resistance zones to confirm my trade entries. I do not use it as a standalone strategy (even though I know people who quite successfully use it this way).
 
@@ -582,7 +580,7 @@ takeaways_cn:
 > *EN:* A significant advantage of this strategy is that it is straightforward to interpret and, therefore, very easy to use. Its simplicity and reliability is the reason why it’s so popular among my students.
 
 <!-- block:p:p100:id=124 -->
-累积 Delta 确认交易设置的操作步骤：
+累积 Delta 确认交易形态的操作步骤：
 
 > *EN:* Steps to Cumulative Delta Confirmation Setup:
 

@@ -184,7 +184,7 @@ takeaways_cn:
 > *EN:* 2. I waited almost a week until the price reached this Resistance.
 
 <!-- block:p:p028:id=34 -->
-3. 当价格到达该位置时，全天正处于一轮强势上涨趋势中。如果逆着这股强上升趋势直接在该阻力位做空，风险会非常大。因此，我借助订单流软件，精准捕捉卖方何时开始在该位置附近进场阻力位。
+3. 当价格到达该位置时，全天正处于一轮强势上涨趋势中。如果逆着这股强上升趋势直接在该阻力位做空，风险会非常大。因此，我借助订单流软件，精准捕捉卖方何时开始在该阻力位附近进场。
 
 > *EN:* 3. When it did, there was a strong uptrend the whole day. It would be risky to enter a Short trade from Resistance against this strong uptrend. For this reason, I used my Order Flow software to identify precisely when Sellers started showing up around this Resistance.
 

@@ -7,24 +7,24 @@ title_en: "Volume Profile"
 start_page: 50
 end_page: 79
 image_count: 31
-summary_cn: "本章阐述了成交量作为追踪大型金融机构（“大玩家”）市场意图核心工具的重要性，并介绍了成交量分布（Volume Profile）如何通过呈现“特定价位上的成交量”来揭示关键价格水平。同时，作者对比了 NinjaTrader 的 Tick 级数据与 MetaTrader 的 1 分钟数据在图表精度上的本质差异，并给出了获取高质量外汇（如 FXCM）及中心化期货（如 CQG）数据源的实战建议。"
+summary_cn: "本章全面讲解成交量分布（Volume Profile）的核心原理与实战体系。先对比常规成交量指标、市场轮廓（Market Profile）以及 NinjaTrader Tick 级数据与 MetaTrader 数据源的精度差异；继而深入剖析控制点（POC）与四种经典分布形态（D 型、P 型、b 型、瘦长型分布）及灵活成交量分布（Flexible Volume Profile）的用法；最后系统传授三大核心交易形态（成交量累积形态、趋势形态、强势价格拒绝形态）及反手交易（Reversal Trade）法则。"
 takeaways_cn:
-  - "约 80% 的市场成交量来自少数大型金融机构，通过成交量分布（Volume Profile）观察价位成交量的厚薄，可以有效追踪大资金的吸筹与建仓踪迹。"
-  - "常规成交量指标仅显示“时间维度的成交量”，而成交量分布展示“价位维度的成交量”，某价位累积的成交量越大，该价位在后续交易中的支撑或阻力意义就越重要。"
-  - "精确的日内交易分析必须依赖 Tick 级成交量数据；建议在免费的 NinjaTrader 平台上运行灵活成交量分布（Flexible Volume Profile）进行分析，再到经纪商平台执行下单。"
-  - "由于外汇市场去中心化，如需高性价比数据源可选用 FXCM（足以满足日内及波段交易）；若追求 100% 精确的中心化交易所数据，则可使用如 CQG 提供的外汇期货（6E、6A、6C、6J 等）数据源。"
+  - "约 80% 的市场成交量来自头部大型机构；成交量分布按“价位”而非“时间”统计成交量，配合 Tick 级数据（如 FXCM 或期货 CQG）可精准定位机构筹码成本区。"
+  - "控制点（POC）是区间内成交量最密集的关键价格水平；四种典型形态——D 型（平衡震荡）、P 型（涨势/顶部）、b 型（跌势/底部）与瘦长型（单边强趋势）——对应不同的市场状态与交易思路。"
+  - "三大核心成交量交易形态：形态 #1 成交量累积（横盘吸筹后强势突破，回踩 POC 介入）、形态 #2 趋势形态（单边趋势中顺势加仓形成的成交量簇回踩）、形态 #3 强势价格拒绝形态（拒绝波段内最密集筹码处回踩）。"
+  - "反手交易（Reversal Trade）：当原本有效的成交量支撑/阻力位被强势直接击穿时，说明对手盘机构更强，后续价格回踩该同一筹码位时旧支撑转阻力（或反之），可顺新方向反手介入。"
 ---
 
 # 03. 成交量分布
 ###### Volume Profile · 原书第 50–79 页
 
 > [!SUMMARY] 本章导读
-> 本章阐述了成交量作为追踪大型金融机构（“大玩家”）市场意图核心工具的重要性，并介绍了成交量分布（Volume Profile）如何通过呈现“特定价位上的成交量”来揭示关键价格水平。同时，作者对比了 NinjaTrader 的 Tick 级数据与 MetaTrader 的 1 分钟数据在图表精度上的本质差异，并给出了获取高质量外汇（如 FXCM）及中心化期货（如 CQG）数据源的实战建议。
+> 本章全面讲解成交量分布（Volume Profile）的核心原理与实战体系。先对比常规成交量指标、市场轮廓（Market Profile）以及 NinjaTrader Tick 级数据与 MetaTrader 数据源的精度差异；继而深入剖析控制点（POC）与四种经典分布形态（D 型、P 型、b 型、瘦长型分布）及灵活成交量分布（Flexible Volume Profile）的用法；最后系统传授三大核心交易形态（成交量累积形态、趋势形态、强势价格拒绝形态）及反手交易（Reversal Trade）法则。
 >
-> - 约 80% 的市场成交量来自少数大型金融机构，通过成交量分布（Volume Profile）观察价位成交量的厚薄，可以有效追踪大资金的吸筹与建仓踪迹。
-> - 常规成交量指标仅显示“时间维度的成交量”，而成交量分布展示“价位维度的成交量”，某价位累积的成交量越大，该价位在后续交易中的支撑或阻力意义就越重要。
-> - 精确的日内交易分析必须依赖 Tick 级成交量数据；建议在免费的 NinjaTrader 平台上运行灵活成交量分布（Flexible Volume Profile）进行分析，再到经纪商平台执行下单。
-> - 由于外汇市场去中心化，如需高性价比数据源可选用 FXCM（足以满足日内及波段交易）；若追求 100% 精确的中心化交易所数据，则可使用如 CQG 提供的外汇期货（6E、6A、6C、6J 等）数据源。
+> - 约 80% 的市场成交量来自头部大型机构；成交量分布按“价位”而非“时间”统计成交量，配合 Tick 级数据（如 FXCM 或期货 CQG）可精准定位机构筹码成本区。
+> - 控制点（POC）是区间内成交量最密集的关键价格水平；四种典型形态——D 型（平衡震荡）、P 型（涨势/顶部）、b 型（跌势/底部）与瘦长型（单边强趋势）——对应不同的市场状态与交易思路。
+> - 三大核心成交量交易形态：形态 #1 成交量累积（横盘吸筹后强势突破，回踩 POC 介入）、形态 #2 趋势形态（单边趋势中顺势加仓形成的成交量簇回踩）、形态 #3 强势价格拒绝形态（拒绝波段内最密集筹码处回踩）。
+> - 反手交易（Reversal Trade）：当原本有效的成交量支撑/阻力位被强势直接击穿时，说明对手盘机构更强，后续价格回踩该同一筹码位时旧支撑转阻力（或反之），可顺新方向反手介入。
 
 <!-- block:h2:p050:id=0 -->
 ## 成交量为什么如此重要？
@@ -223,7 +223,7 @@ POC 是机构成交量最为集中的地方，也往往是他们吸筹建立大�
 <!-- en: “D-profile“ -->
 
 <!-- block:p:p056:id=43 -->
-最常见且最广为人知的是 D 型分布。它的外形酷似英文字母“D”，通常在市场处于“平衡”状态时形成。这意味着买卖双方达成了暂时的均衡，双方都没有表现出比对方更强的激进意愿。此时价格处于轮动或横盘价格通道。D 型分布通常是机构进行成交量累积（即建立大额仓位）的信号。
+最常见且最广为人知的是 D 型分布。它的外形酷似英文字母“D”，通常在市场处于“平衡”状态时形成。这意味着买卖双方达成了暂时的均衡，双方都没有表现出比对方更强的激进意愿。此时价格处于横盘震荡或横向价格通道。D 型分布通常是机构进行成交量累积（即建立大额仓位）的信号。
 
 > *EN:* The most common and well known is the D-profile. Its shape is similar to a letter "D." It is formed when the market is "balanced.“ This means that buyers and sellers found temporary balance and neither of them is more aggressive than the other. The price is in a rotation or in a sideways price channel. The D-shaped profile is usually a sign of institutions accumulating their volumes ( = getting into large positions).
 
@@ -265,7 +265,7 @@ POC 是机构成交量最为集中的地方，也往往是他们吸筹建立大�
 <!-- en: “P-profile“ -->
 
 <!-- block:p:p057:id=52 -->
-它的形状类似于字母“P”，是在出现激进买方和弱势卖方时形成的。如果你观察价格图表，很可能会看到看涨K线（激进买方），随后在当日高点附近出现盘整轮动（弱势卖方）。
+它的形状类似于字母“P”，是在出现激进买方和弱势卖方时形成的。如果你观察价格图表，很可能会看到看涨K线（激进买方），随后在当日高点附近出现横盘震荡（弱势卖方）。
 
 > *EN:* Its shape is similar to a letter "P." It is formed when there are aggressive buyers and weak sellers. If you look at price chart you will most likely see bull candles (aggressive buyers) and then a rotation at the day's high (weak sellers).
 
@@ -315,7 +315,7 @@ P 型分布中最关键的区域包括：
 <!-- en: “b-profile“ -->
 
 <!-- block:p:p058:id=63 -->
-它的形状类似于小写字母“b”（与 P 型分布完全相反），是在出现激进卖方和弱势买方时形成的。如果你观察价格行为图表，很可能会看到看跌K线（激进卖方），随后在当日低点附近出现盘整轮动（弱势买方）。b 型分布通常出现在以下情况：
+它的形状类似于小写字母“b”（与 P 型分布完全相反），是在出现激进卖方和弱势买方时形成的。如果你观察价格行为图表，很可能会看到看跌K线（激进卖方），随后在当日低点附近出现横盘震荡（弱势买方）。b 型分布通常出现在以下情况：
 
 > *EN:* Its shape is similar to a small letter "b". (The exact opposite of P-profile.) It is formed when there are aggressive sellers and weak buyers. If you look at price action chart you will most likely see bear candles (aggressive sellers) and then a rotation at the day's low (weak buyers). b-profiles can usually be seen:
 
@@ -461,7 +461,7 @@ b 型分布中最关键的区域包括：
 <!-- en: Volume Setup #1: Volume accumulation setup -->
 
 <!-- block:p:p063:id=95 -->
-正如我在本书前面提到的，那些驱动并操控市场的大型机构，是在横向震荡的价格通道（轮动区域）中建立其庞大的交易头寸的。
+正如我在本书前面提到的，那些驱动并操控市场的大型机构，是在横向震荡的价格通道（横盘震荡区间）中建立其庞大的交易头寸的。
 
 > *EN:* As I said previously in this book, the big institutions who move and manipulate the market build up their massive trading positions in sideways price action channels (rotation areas).
 
@@ -586,7 +586,7 @@ b 型分布中最关键的区域包括：
 > *EN:* Key Points:
 
 <!-- block:p:p069:id=123 -->
-形成于强势形成于强势上涨趋势的成交量簇，表明买方正在下跌趋势的成交量簇，表明卖方正在该成交量该簇内加码其多头头寸。成交量簇内加码其空头头寸。
+形成于强势上涨趋势中的成交量簇，表明买方正在该成交量簇内加码其多头头寸；形成于强势下跌趋势中的成交量簇，表明卖方正在该成交量簇内加码其空头头寸。
 
 > *EN:* Volume cluster created within a strong Volume cluster created within a strong uptrend indicates that buyers were adding downtrend indicates that sellers were to their long positions in this volume adding to their short positions in this cluster. volume cluster
 
@@ -723,89 +723,85 @@ b 型分布中最关键的区域包括：
 ![实盘图表 · 原书第 76 页](assets/p076_img069.png)
 
 <!-- block:p:p076:id=155 -->
-我认为第 3 号成交量形态（Volume Setup #3）是最难交易的形态，因为有时很难判断某次价格拒绝究竟是真正强势且激进，还是并非如此。此外，有时价格拒绝本身相当强劲，但该拒绝区间内的成交量分布却不易判读
+我认为第 3 号成交量形态（Volume Setup #3）是最难交易的形态，因为有时很难判断某次价格拒绝究竟是真正强势且激进，还是并非如此。此外，有时价格拒绝本身相当强劲，但该拒绝区间内的成交量分布却不易判读——尤其是在拒绝区间内出现多个高成交量区域的时候。正因如此，想要熟练掌握这一形态，需要花费一定的时间和实战练习。
 
-> *EN:* I think that the Volume Setup #3 is the most difficult setup to trade because sometimes it is hard to tell when the rejection was really strong and aggressive and when not. Also, sometimes the rejection is pretty strong, but the distribution of volumes within the rejection is not easy to read
+> *EN:* I think that the Volume Setup #3 is the most difficult setup to trade because sometimes it is hard to tell when the rejection was really strong and aggressive and when not. Also, sometimes the rejection is pretty strong, but the distribution of volumes within the rejection is not easy to read mostly when there are more strong volume areas within the rejection. Because of this, it takes some time and practice to master this setup.
 
-<!-- block:li:p077:id=156 -->
-- ——尤其是在拒绝区间内出现多个高成交量区域的时候。正因如此，想要熟练掌握这一形态，需要花费一定的时间和实战练习。
-  > *EN:* mostly when there are more strong volume areas within the rejection. Because of this, it takes some time and practice to master this setup.
-
-<!-- block:h3:p077:id=157 -->
+<!-- block:h3:p077:id=156 -->
 ### 成交量分布交易形态——视频讲解
 <!-- en: Volume Profile setups – videos -->
 
-<!-- block:p:p077:id=158 -->
+<!-- block:p:p077:id=157 -->
 如果你更倾向于通过视频来学习我的交易形态讲解，可以访问我为你创建的福利页面（Bonus page）。页面中提供每种形态的快速概览，以及一场成交量分布网络研讨会的录像。
 
 > *EN:* If you prefer a video explanation of my trading setups, then go to the Bonus page I created for you. There is a quick overview of each setup and also a recording of a Volume Profile webinar.
 
-<!-- block:p:p077:id=159 -->
+<!-- block:p:p077:id=158 -->
 地址：https://www.trader-dale.com/vp-book
 
 > *EN:* Adress: https://www.trader-dale.com/vp-book
 
-<!-- block:p:p077:id=160 -->
+<!-- block:p:p077:id=159 -->
 密码：happy trading
 
 > *EN:* Password: happy trading
 
-<!-- block:h3:p077:id=161 -->
+<!-- block:h3:p077:id=160 -->
 ### 反手交易（Reversal Trade）
 <!-- en: Reversal trade -->
 
-<!-- block:p:p077:id=162 -->
+<!-- block:p:p077:id=161 -->
 有时，价格对基于成交量划定的支撑位 / 阻力位（S/R）区域完全没有反应，而是直接一穿而过并打掉止损。这种情况时有发生。亏损本就是交易的一部分。不过，面对这种情况你依然可以采取应对策略。
 
 > *EN:* Sometimes, the price doesn’t react to a volume-based support/resistance zone at all and just shoots past it into a Stop-loss. This happens from time to time. Having a losing trade is also part of trading. However, there is still one thing you can do.
 
-<!-- block:p:p077:id=163 -->
+<!-- block:p:p077:id=162 -->
 还记得我在本书前面讲过的“支撑位转化为阻力位（反之亦然）”吗？你同样可以把这个方法应用到所有的成交量交易形态上！
 
 > *EN:* Remember when I was talking about “support becomes resistance (and vice versa)“ earlier in this book? You can apply this method also to all the volume setups!
 
-<!-- block:p:p077:id=164 -->
+<!-- block:p:p077:id=163 -->
 因此，每当价格对我前面向你展示的任意一种基于成交量的形态毫无反应、直接打掉止损时，你只需耐心等待价格重新回到你原本的支撑位 / 阻力位。
 
 > *EN:* So, whenever the price doesn’t react to any of the volume-based setups, I showed you and it runs into a Stop-loss, then you just wait until the price returns to your original support/resistance level.
 
-<!-- block:p:p077:id=165 -->
+<!-- block:p:p077:id=164 -->
 当价格触及该价位时，你就建立一个反手仓位——也就是说，如果你最初做多，那么你这笔新的反手交易就是做空。见下方示例：
 
 > *EN:* When it hits the level, you enter a reversal position – this means that if you originally went long, your new reversal trade will be a short. See an example below:
 
-<!-- block:image:p078:id=166:w=1027:h=584 -->
+<!-- block:image:p078:id=165:w=1027:h=584 -->
 ![实盘图表 · 原书第 78 页](assets/p078_img070.png)
 
-<!-- block:p:p078:id=167 -->
+<!-- block:p:p078:id=166 -->
 如果你最初做空，那么你这笔新的反手交易就是做多。见下方示例：
 
 > *EN:* If you originally went short, your new reversal trade will be a long. See an example below:
 
-<!-- block:image:p078:id=168:w=1023:h=581 -->
+<!-- block:image:p078:id=167:w=1023:h=581 -->
 ![实盘图表 · 原书第 78 页](assets/p078_img071.png)
 
-<!-- block:p:p078:id=169 -->
+<!-- block:p:p078:id=168 -->
 重要提示：关于反手交易，有一点非常关键，那就是价格必须完全没有尊重你原本的支撑位 / 阻力位，而是直接强势穿透它。举例来说，如果价格在距离你的关键位仅差 1-2 个点（pips）的位置就提前做出了反应，那么我不建议执行反手交易。在这种情况下，该关键位实际上已经生效了，只是触发得略早了一点而已。
 
 > *EN:* Important notice: An important thing about reversal trades is that the price must not respect your original support/resistance level at all and it must shoot past it. If for example, the price reacts to your level, only 1-2 pips before it, then I don't recommend taking the reversal. In such a case the level worked, only a bit sooner.
 
-<!-- block:p:p079:id=170 -->
+<!-- block:p:p079:id=169 -->
 转变交易偏见（Bias）：我必须提醒你，执行反手交易绝非易事，起码在心理层面上并不轻松。原因在于，当你进场做一笔交易时，你内心相信它会奏效——你已经带上了方向性偏见。当价格走势违背最初的预判时，人们往往会抱有侥幸心理、暗自祈祷，并且依然相信自己的单子。他们无法承认自己看错了。哪怕已经触及止损离场，他们还是会觉得价格最终会掉头回来，证明自己是对的。正因为如此，反手交易最难的地方就在于能否迅速扭转自己的方向偏见。举个例子，当你建立空头仓位时，你认为价格会下跌，此时你带有看空偏见。而当你止损出局后，你应当立刻转变思路，切换为看多偏见。这说起来容易，做起来难！我的建议是，起初在执行所有反手交易时都先用小仓位试单，借此练习扭转偏见的能力。当你亲眼看到反手交易的效果有多出色时，你就会建立起信心，转变方向偏见对你来说也会变得越来越轻松。
 
 > *EN:* Changing your bias: I should warn you that talking a reversal trade is not an easy thing to do, at least not for your mind. The reason is that when you enter a trade, you trust it will work - you are biased. When the price goes against the original bias, people tend to hope, pray and they still trust their trade. They are unable to admit that they were wrong. Even when they take a Stoploss, they believe that the price will eventually turn and that they were right. Because of this, the hardest thing about reversal trades is changing your bias quickly. So, for example, when you enter a short position, you believe the price will go down, you are short biased. When you take a Stoploss, then you should immediately change your mind to be long biased. This is easier said than done! My advice is to practice changing your bias by entering all reversal trades with a small position at first. When you see how nicely reversal trades work, then you will gain confidence and changing your bias will become easier for you.
 
-<!-- block:p:p079:id=171 -->
+<!-- block:p:p079:id=170 -->
 如果你想观看一些关于反手交易的视频讲解，可以在福利页面上找到：
 
 > *EN:* If you would like to watch some videos on Reversal Trades, then you can find them on the Bonus page:
 
-<!-- block:p:p079:id=172 -->
+<!-- block:p:p079:id=171 -->
 地址：https://www.trader-dale.com/vp-book
 
 > *EN:* Adress: https://www.trader-dale.com/vp-book
 
-<!-- block:p:p079:id=173 -->
+<!-- block:p:p079:id=172 -->
 密码：happy trading
 
 > *EN:* Password: happy trading

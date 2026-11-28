@@ -1,0 +1,17 @@
+{
+  "name": "Trader Dale 交易三部曲 · 精读室",
+  "short_name": "TD 交易三部曲",
+  "description": "《成交量分布》《VWAP》《订单流》三部曲双语精读学习站",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

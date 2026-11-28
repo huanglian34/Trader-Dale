@@ -7,24 +7,24 @@ title_en: "Backtesting & getting started"
 start_page: 138
 end_page: 142
 image_count: 1
-summary_cn: "本章主要讲解在完成策略、资金管理、仓位管理与交易心理学习之后，如何科学高效地回测新交易思路并逐步落地实盘。作者提出了兼顾严谨性与效率的“五阶段”实操框架，在本节重点阐述了前三阶段：从1–2小时内快速验伪的“粗略回测”，到纳入共振信号、例外规则及多市场验证的“精细回测”，再到摒弃模拟盘、直接以10%–20%微仓真金白银上手的“微仓实盘交易”。"
+summary_cn: "本章提供了从零验证新策略到稳定实盘的完整五阶段进阶路线图：粗略回测、精细回测、微仓实盘、半额标准仓交易与全额标准仓交易。通过层层递进的资金与心理过渡，帮助交易者在投入真实大额资金前建立充分的统计学信心，并详细说明了系统化交易日志的记录要点。"
 takeaways_cn:
-  - "用极简规则做快速粗测：测试新思路时先忽略宏观消息、确认信号与共振（多重信号叠加），直接用固定盈亏比（RRR）= 1 花 1–2 小时检验核心逻辑是否成立。"
-  - "精细回测并非实盘盈利的绝对保证：即便在精细回测中胜率超过 70% 的系统也可能在实盘失效，因此需要结合多市场、多参数与真实交易规则反复打磨。"
-  - "保留所有历史回测档案：即使暂时未通过精细回测的策略也应存档，未来结合新的盘面认知可能找到升级与优化的突破口。"
-  - "用微仓实盘替代模拟盘：不要把时间浪费在毫无心理压力的模拟账户上，应选择点差与佣金合理的经纪商，用常规仓位的 10%–20%（如常规 1 手改用 0.1–0.2 手）进行真实资金验证。"
+  - "第 1–2 阶段（粗略回测 → 精细回测）：先快速验证策略直觉是否具备正向逻辑，再用严谨规则在足够大样本上统计胜率、盈亏比与最大回撤，不轻易丢弃稍作调整即可跑通的策略。"
+  - "第 3 阶段（微仓实盘交易）：尽早用极小实盘仓位（而非长期停留在模拟盘）体验真实点差、滑点与情绪波动，在顺境与连亏期全面检验策略稳定性。"
+  - "第 4–5 阶段（半额标准仓 → 全额标准仓交易）：逐步放大至常规手数的 50% 与 100%，经历并扛过全额标准仓下的首次真实连续亏损（“烈火试炼”），才算真正成熟上场。"
+  - "坚持维护详尽的交易日志（记录品种、策略形态、盈亏点数、截图与执行评分），是持续发现自身弱点与优化系统期望值的必备工具。"
 ---
 
 # 11. 回测与实盘起步
 ###### Backtesting & getting started · 原书第 138–142 页
 
 > [!SUMMARY] 本章导读
-> 本章主要讲解在完成策略、资金管理、仓位管理与交易心理学习之后，如何科学高效地回测新交易思路并逐步落地实盘。作者提出了兼顾严谨性与效率的“五阶段”实操框架，在本节重点阐述了前三阶段：从1–2小时内快速验伪的“粗略回测”，到纳入共振信号、例外规则及多市场验证的“精细回测”，再到摒弃模拟盘、直接以10%–20%微仓真金白银上手的“微仓实盘交易”。
+> 本章提供了从零验证新策略到稳定实盘的完整五阶段进阶路线图：粗略回测、精细回测、微仓实盘、半额标准仓交易与全额标准仓交易。通过层层递进的资金与心理过渡，帮助交易者在投入真实大额资金前建立充分的统计学信心，并详细说明了系统化交易日志的记录要点。
 >
-> - 用极简规则做快速粗测：测试新思路时先忽略宏观消息、确认信号与共振（多重信号叠加），直接用固定盈亏比（RRR）= 1 花 1–2 小时检验核心逻辑是否成立。
-> - 精细回测并非实盘盈利的绝对保证：即便在精细回测中胜率超过 70% 的系统也可能在实盘失效，因此需要结合多市场、多参数与真实交易规则反复打磨。
-> - 保留所有历史回测档案：即使暂时未通过精细回测的策略也应存档，未来结合新的盘面认知可能找到升级与优化的突破口。
-> - 用微仓实盘替代模拟盘：不要把时间浪费在毫无心理压力的模拟账户上，应选择点差与佣金合理的经纪商，用常规仓位的 10%–20%（如常规 1 手改用 0.1–0.2 手）进行真实资金验证。
+> - 第 1–2 阶段（粗略回测 → 精细回测）：先快速验证策略直觉是否具备正向逻辑，再用严谨规则在足够大样本上统计胜率、盈亏比与最大回撤，不轻易丢弃稍作调整即可跑通的策略。
+> - 第 3 阶段（微仓实盘交易）：尽早用极小实盘仓位（而非长期停留在模拟盘）体验真实点差、滑点与情绪波动，在顺境与连亏期全面检验策略稳定性。
+> - 第 4–5 阶段（半额标准仓 → 全额标准仓交易）：逐步放大至常规手数的 50% 与 100%，经历并扛过全额标准仓下的首次真实连续亏损（“烈火试炼”），才算真正成熟上场。
+> - 坚持维护详尽的交易日志（记录品种、策略形态、盈亏点数、截图与执行评分），是持续发现自身弱点与优化系统期望值的必备工具。
 
 <!-- block:p:p138:id=0 -->
 既然我已经讲完了交易策略、资金管理、仓位管理以及交易心理，现在是时候向你展示如何回测你中意的策略，以及如何正式起步了。
@@ -99,7 +99,7 @@ takeaways_cn:
 > *EN:* This phase is quite crucial because for the first time you trade your new strategy with real money.
 
 <!-- block:p:p140:id=15 -->
-问题在于：什么时候才能进一步迈入第 4 阶段呢？我的建议是不必着急，慢慢来，因为你你要在各种市场环境和行情状况下测试自己的策略。你需要经历顺境盈利期，也要经历连续亏损期。不要因为前 5到 10 笔交易亏损就放弃该策略，也不要因为刚起步就立刻打出一波连续 10 笔盈利而急着进入第 4 阶段。沉住气，观察策略的真实表现。如果你发现它（从长期来看）行不通，那么我建议你做一些调整，退回到第 2 阶段。
+问题在于：什么时候才能进一步迈入第 4 阶段呢？我的建议是不必着急，慢慢来，因为你要在各种市场环境和行情状况下测试自己的策略。你需要经历顺境盈利期，也要经历连续亏损期。不要因为前 5 到 10 笔交易亏损就放弃该策略，也不要因为刚起步就立刻打出一波连续 10 笔盈利而急着进入第 4 阶段。沉住气，观察策略的真实表现。如果你发现它（从长期来看）行不通，那么我建议你做一些调整，退回到第 2 阶段。
 
 > *EN:* The question is: when to move further to phase 4? My advice is to take your time because you want to test your strategy in all sorts of market conditions and situations. You want to experience good trading periods and also series of losses. Don't dump the strategy if the first 510 trades were losses and don't move to phase 4 right after you started and immediately had a winning series of 10 consecutive trades. Take your time and see how the strategy performs. If you see that it fails (in a long run), then I suggest you make some adjustments and return to phase 2.
 
@@ -109,7 +109,7 @@ takeaways_cn:
 > *EN:* If it proves profitable in a long run, then go to phase 4.
 
 <!-- block:h2:p140:id=17 -->
-## 第 4 阶段：半仓交易
+## 第 4 阶段：半额标准仓交易
 <!-- en: Phase 4: Half positions -->
 
 <!-- block:p:p140:id=18 -->
@@ -143,11 +143,11 @@ takeaways_cn:
 > *EN:* 3. You made enough money with it that you can psychologically withstand a series of losses with full trading volumes.
 
 <!-- block:h2:p141:id=24 -->
-## 第 5 阶段：全仓交易
+## 第 5 阶段：全额标准仓交易
 <!-- en: Phase 5: full positions -->
 
 <!-- block:p:p141:id=25 -->
-现在训练结束了，是时候上场实战了！第 5 阶段不再是“测试”阶段。在这里，你将使用常规的正常交易仓位规模。通常情况下，当你刚进入这一阶段时，往往一上来就会遭遇几笔亏损（当头浇下一盆冷水）。但你对此应当有所准备，一旦出现这种情况，你依然应当坚持用全仓规模继续交易。我称之为“烈火试炼”。根据我的经验，只有当你熬过这一关——也就是你第一次（在全仓规模下）遭遇真正的连续亏损——你才算真正准备就绪。扛过连续亏损是整个进阶过程中最艰难的环节之一。
+现在训练结束了，是时候上场实战了！第 5 阶段不再是“测试”阶段。在这里，你将使用常规的正常交易仓位规模。通常情况下，当你刚进入这一阶段时，往往一上来就会遭遇几笔亏损（当头浇下一盆冷水）。但你对此应当有所准备，一旦出现这种情况，你依然应当坚持用全额标准仓规模继续交易。我称之为“烈火试炼”。根据我的经验，只有当你熬过这一关——也就是你第一次（在全额标准仓规模下）遭遇真正的连续亏损——你才算真正准备就绪。扛过连续亏损是整个进阶过程中最艰难的环节之一。
 
 > *EN:* Now the training is over and it is time to fight! Phase 5 is no longer a "testing" phase. Here you use my normal trading position size. It happens quite often that when you start this phase you get few losses right in the beginning (cold shower). You should be prepared for it though and if it happens you should continue trading with full position sizes. I call it a trial by fire. My experience is that only if you make it through this – your first real series of losses (with full position sizes) you are really ready. Withstanding a series of losses is one of the hardest parts of this whole process.
 

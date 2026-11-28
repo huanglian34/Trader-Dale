@@ -102,49 +102,59 @@ takeaways_cn:
   > *EN:* Session Open
 
 <!-- block:li:p110:id=17 -->
-- 日线 / 周线高低点当你确定好交易价位后，最好也检查一下你的价位附近是否存在弱高点/弱低点（Weak High/Low），以及是否存在失败拍卖（Failed Auction，两者在本书前面均有介绍）。你必须留意这些结构，并避免将入场挂单设在它们附近。
-  > *EN:* Daily/weekly high and low When you have your trading levels created it is also good to check whether there is a weak high/low in the proximity of your level. The same goes for a failed auction (both described earlier in this book). You need to be aware of these and avoid placing your entry levels near them.
+- 日线 / 周线高低点
+  > *EN:* Daily/weekly high and low
 
-<!-- block:p:p111:id=18 -->
+<!-- block:p:p110:id=18 -->
+当你确定好交易价位后，最好也检查一下你的价位附近是否存在弱高点/弱低点（Weak High/Low），以及是否存在失败拍卖（Failed Auction，两者在本书前面均有介绍）。你必须留意这些结构，并避免将入场挂单设在它们附近。
+
+> *EN:* When you have your trading levels created it is also good to check whether there is a weak high/low in the proximity of your level. The same goes for a failed auction (both described earlier in this book). You need to be aware of these and avoid placing your entry levels near them.
+
+<!-- block:p:p111:id=19 -->
 在完成所有这些准备工作之后，你只需要严格遵守自己的交易计划，完美执行每一笔交易即可。
 
 > *EN:* After all, this is done, you only need to stick to your trading plan and execute all your trades perfectly.
 
-<!-- block:h2:p111:id=19 -->
+<!-- block:h2:p111:id=20 -->
 ## 波段交易与长线投资分析
 <!-- en: Swing trading and long-term investment analysis -->
 
-<!-- block:p:p111:id=20 -->
+<!-- block:p:p111:id=21 -->
 制定波段交易和长线投资计划的基本流程，与做日内交易分析大致相同。事实上，前者还要更简单一些。原因在于，大多数情况下你可以跳过第一步（查看宏观经济日历）以及第二步（分析整体趋势）。这是因为波段交易和长线投资的止损（SL）空间要大得多，因此宏观经济新闻引发的短线波动通常不会危及你的交易（唯一的例外是央行相关消息，这类事件仍可能威胁到你的波段仓位）。
 
 > *EN:* Planning your swing trades and your long-term investments is basically the same as doing the intraday analysis. In fact, it is a bit easier. The reason is that in most cases you can skip the first step (checking the macroeconomic calendar) and also the second step (analyzing the overall trend). The reason for that is that swing trades and long-term investments have much wider SL area and therefore the volatility caused by macroeconomic news usually won't endanger your trade (the exception is central bank-related news which can endanger your swing positions).
 
-<!-- block:p:p111:id=21 -->
+<!-- block:p:p111:id=22 -->
 同时，你也不必过于在意整体趋势，因为波段与长线投资级别的关键价位本身就足够强劲，足以扭转一波强势趋势的方向。下面是我近期在 AUD/USD（澳元/美元）日线图上做的一笔多头波段交易实例：
 
 > *EN:* You also don't need to pay attention to the overall trend because swing and long-term investment levels are strong enough to change the course of a strong trend. Below is an example of a long swing trade I took recently on the AUD/USD (Daily chart):
 
-<!-- block:image:p111:id=22:w=1025:h=607 -->
+<!-- block:image:p111:id=23:w=1025:h=607 -->
 ![实盘图表 · 原书第 111 页](assets/p111_img087.png)
 
-<!-- block:p:p112:id=23 -->
+<!-- block:p:p112:id=24 -->
 在图中，你可以清楚地看到一波非常强劲的下跌趋势。由于这是一笔波段交易，尽管属于逆势操作，我依然果断介入了多头仓位。
 
 > *EN:* In the picture, you can clearly see a really strong downtrend. Because this was a swing trade, I entered the long position despite it was a counter-trend trade.
 
-<!-- block:p:p112:id=24 -->
-在制定波段关键价位和规划长线投资时，你只需要进行价格行为分析与成交量分布（Volume Profile）分析。具体做法与日内交易完全相同分析，只是改用更高的时间周期。你也可以使用以下“确认策略”：
+<!-- block:p:p112:id=25 -->
+在制定波段关键价位和规划长线投资时，你只需要进行价格行为分析与成交量分布（Volume Profile）分析。具体做法与日内交易完全相同，只是改用更高的时间周期。你也可以使用以下“确认策略”：
 
 > *EN:* When creating swing levels and planning long-term investments you only do the Price Action analysis and Volume Profile analysis. You do it exactly the same way as in intraday trading analysis, except you use higher timeframes. You can also use the “Confirmation strategies“:
 
-<!-- block:li:p112:id=25 -->
+<!-- block:li:p112:id=26 -->
 - 支撑位转化为阻力位（反之亦然）
   > *EN:* Support becoming resistance (and vice versa)
 
-<!-- block:li:p112:id=26 -->
+<!-- block:li:p112:id=27 -->
 - 开盘单边驱动（Open-drive）
   > *EN:* Open-drive
 
-<!-- block:li:p112:id=27 -->
-- AB=CD在进行波段交易和长线投资时，你还需要将弱高点 / 弱低点以及失败拍卖纳入考量。请在更高的时间周期上寻找这些信号（波段交易看 240 分钟图或日线图，长线投资看周线图或月线图）。
-  > *EN:* AB=CD With swing trades and long-term investments you also need to take the weak high/low and failed auctions into consideration. Look for these on a higher timeframe (240-minute or Daily for swings trades, Weekly or Monthly charts for long-term investments).
+<!-- block:li:p112:id=28 -->
+- AB=CD
+  > *EN:* AB=CD
+
+<!-- block:p:p112:id=29 -->
+在进行波段交易和长线投资时，你还需要将弱高点 / 弱低点以及失败拍卖纳入考量。请在更高的时间周期上寻找这些信号（波段交易看 240 分钟图或日线图，长线投资看周线图或月线图）。
+
+> *EN:* With swing trades and long-term investments you also need to take the weak high/low and failed auctions into consideration. Look for these on a higher timeframe (240-minute or Daily for swings trades, Weekly or Monthly charts for long-term investments).

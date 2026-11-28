@@ -7,24 +7,24 @@ title_en: "Price Action"
 start_page: 12
 end_page: 49
 image_count: 40
-summary_cn: "本章系统阐述了如何通过裸 K 线价格行为（Price Action）来识别并追踪大型机构的市场足迹，而不依赖传统技术指标或孤立的蜡烛图形态。作者从价格波动的底层微观机制切入，阐明推动价格涨跌的真正动力是主动（激进）参与者发出的市价单（Market Orders），而非单纯的“买方人数多于卖方”，并揭示了少数大型金融机构主导市场的核心现实，为散户借助价格行为追踪机构动向奠定了分析基础。"
+summary_cn: "本章从市场微观结构切入，剖析主动市价单与被动限价单如何驱动价格波动，以及大型金融机构在走势图上留下的三大核心痕迹（横盘震荡吸筹、激进单边启动、强势价格拒绝）。在此基础上，作者系统拆解了六大高胜率价格行为交易策略（支撑阻力互换、开盘单边驱动、AB=CD、交易时段开盘、日线开盘价、日线/周线高低点），并详解强/弱高低点与失败拍卖（Failed Auction）的实战判读方法。"
 takeaways_cn:
-  - "解读价格行为就像阅读完整的句子，应将价格走势视为连续动态，而非孤立地寻找单一蜡烛图形态。"
-  - "推动价格涨跌的真正动力是主动（激进）参与者发出的市价单（Market Orders），而非表面上的买卖人数多寡。"
-  - "无论是外汇（约 80% 交易量集中在十家机构）还是加密货币、股票与股指市场，主导并推动行情的始终是少数大型金融机构。"
-  - "散户交易者体量微弱、无法左右价格，实现盈利的关键在于认清自身角色，通过价格行为追踪大型机构的真实动向。"
+  - "驱动价格涨跌的本质是激进买方与卖方（市价单）消耗流动性的力量对比，而真正主导方向的是掌握绝大部分资金的大型机构。"
+  - "机构活动在价格行为（Price Action）上留下三大典型痕迹：横盘震荡吸筹区、激进单边启动走势，以及对高位或低位的强势价格拒绝（Strong Rejection）。"
+  - "六大实战价格行为策略涵盖支撑/阻力互换、开盘单边驱动（Open-Drive）、AB=CD、交易时段开盘、日线开盘价以及前日/前周高低点突破回踩。"
+  - "区分强高点/强低点（强势拒绝形成）与弱高点/弱低点（多根 K 线影线反复试探、下方聚集止损盘），并警惕和利用失败拍卖（Failed Auction）带来的假突破反转机会。"
 ---
 
 # 02. 价格行为 (Price Action)
 ###### Price Action · 原书第 12–49 页
 
 > [!SUMMARY] 本章导读
-> 本章系统阐述了如何通过裸 K 线价格行为（Price Action）来识别并追踪大型机构的市场足迹，而不依赖传统技术指标或孤立的蜡烛图形态。作者从价格波动的底层微观机制切入，阐明推动价格涨跌的真正动力是主动（激进）参与者发出的市价单（Market Orders），而非单纯的“买方人数多于卖方”，并揭示了少数大型金融机构主导市场的核心现实，为散户借助价格行为追踪机构动向奠定了分析基础。
+> 本章从市场微观结构切入，剖析主动市价单与被动限价单如何驱动价格波动，以及大型金融机构在走势图上留下的三大核心痕迹（横盘震荡吸筹、激进单边启动、强势价格拒绝）。在此基础上，作者系统拆解了六大高胜率价格行为交易策略（支撑阻力互换、开盘单边驱动、AB=CD、交易时段开盘、日线开盘价、日线/周线高低点），并详解强/弱高低点与失败拍卖（Failed Auction）的实战判读方法。
 >
-> - 解读价格行为就像阅读完整的句子，应将价格走势视为连续动态，而非孤立地寻找单一蜡烛图形态。
-> - 推动价格涨跌的真正动力是主动（激进）参与者发出的市价单（Market Orders），而非表面上的买卖人数多寡。
-> - 无论是外汇（约 80% 交易量集中在十家机构）还是加密货币、股票与股指市场，主导并推动行情的始终是少数大型金融机构。
-> - 散户交易者体量微弱、无法左右价格，实现盈利的关键在于认清自身角色，通过价格行为追踪大型机构的真实动向。
+> - 驱动价格涨跌的本质是激进买方与卖方（市价单）消耗流动性的力量对比，而真正主导方向的是掌握绝大部分资金的大型机构。
+> - 机构活动在价格行为（Price Action）上留下三大典型痕迹：横盘震荡吸筹区、激进单边启动走势，以及对高位或低位的强势价格拒绝（Strong Rejection）。
+> - 六大实战价格行为策略涵盖支撑/阻力互换、开盘单边驱动（Open-Drive）、AB=CD、交易时段开盘、日线开盘价以及前日/前周高低点突破回踩。
+> - 区分强高点/强低点（强势拒绝形成）与弱高点/弱低点（多根 K 线影线反复试探、下方聚集止损盘），并警惕和利用失败拍卖（Failed Auction）带来的假突破反转机会。
 
 <!-- block:p:p012:id=0 -->
 价格行为（Price Action）是一门不借助任何指标、直接读懂裸 K 线图表的艺术。它是我在学习其他一切内容之前首先推荐掌握的技能，也是本书后续将要探讨的所有其他交易要素所赖以立足的基石。
@@ -41,7 +41,7 @@ takeaways_cn:
 <!-- en: Why does the price move? -->
 
 <!-- block:p:p012:id=3 -->
-在深入讲解具体细节与交易设置（Setup）之前，先让我问你一个至关重要的问题：究竟是什么在推动价格？换句话说：价格为什么会波动？好好想一想。
+在深入讲解具体细节与交易形态（Setup）之前，先让我问你一个至关重要的问题：究竟是什么在推动价格？换句话说：价格为什么会波动？好好想一想。
 
 > *EN:* Before we get further into the details and trading setups, let me ask you an important question. What moves the price? In other words: Why does the price move? Think about it.
 
@@ -56,7 +56,7 @@ takeaways_cn:
 > *EN:* If you are aggressive, you want to buy or sell NOW. If you want something NOW and you want to be 100 % sure you will get it, you need to use MARKET ORDER. This type of order means that whatever the price is, your order will get filled. In other words: you place a MARKET ORDER to buy or sell immediately at the best available current price.
 
 <!-- block:p:p012:id=6 -->
-设想这样一个场景：市场突发一条利好消息，预示着 EUR/USD 即将上涨。你是一家对冲基金的交易员，你想做多 1 000 手（相当于$100 000 000）。不巧的是，市场上的其他所有人也都看到了这条消息，并同样看到了其中的交易机会。价格开始迅速拉升。你想搭上这波行情，而且迫切想要建仓进场。然而行情变化太快了。为了确保自己能够赶上这波新趋势——你必须使用市价单进场交易。你必须采取主动激进的策略。下面演示接下来会发生什么：
+设想这样一个场景：市场突发一条利好消息，预示着 EUR/USD 即将上涨。你是一家对冲基金的交易员，你想做多 1,000 手（相当于$100,000,000）。不巧的是，市场上的其他所有人也都看到了这条消息，并同样看到了其中的交易机会。价格开始迅速拉升。你想搭上这波行情，而且迫切想要建仓进场。然而行情变化太快了。为了确保自己能够赶上这波新趋势——你必须使用市价单进场交易。你必须采取主动激进的策略。下面演示接下来会发生什么：
 
 > *EN:* Imagine a situation when there is a piece of news that implies that EUR/USD will go up. You are a hedge fund trader, and you want to enter a long position with 1 000 lot (that equals to $100 000 000). Unfortunately, everybody else sees this piece of news, and they also see the opportunity. The price is starting to go up rapidly. You want to be part of this, and you really want to enter your position. However, this is happening too fast. To make sure you will be able to jump into the new trend – you need to enter the trade with MARKET ORDER. You need to be aggressive. This is a demonstration of what will happen:
 
@@ -74,7 +74,7 @@ takeaways_cn:
 > *EN:* There is much more to this topic, but to understand the basic concept, it should be enough.
 
 <!-- block:p:p013:id=10 -->
-请记住：正是那些带着激进市价单的主动买方或主动卖方，推动了价格的涨跌。在本书中，我将相当频繁地谈到主动进攻性（Aggressivity）以及主动（激进）买卖双方。以后每当我提到这些词，而你一时拿不准我在说什么时，只管回想一下刚才那个例子：你作为对冲基金交易员，在快节奏行情中用市价单砸进1 000 手的画面。
+请记住：正是那些带着激进市价单的主动买方或主动卖方，推动了价格的涨跌。在本书中，我将相当频繁地谈到主动进攻性（Aggressivity）以及主动（激进）买卖双方。以后每当我提到这些词，而你一时拿不准我在说什么时，只管回想一下刚才那个例子：你作为对冲基金交易员，在快节奏行情中用市价单砸进1,000 手的画面。
 
 > *EN:* Remember: it is the aggressive buyers/sellers with their aggressive market orders who drive the price up or down. I will be talking about aggressivity or aggressive buyers/sellers quite often in this book. Every time I do, and you won't be sure what I am talking about, just remember the example of you being hedge fund trader who is entering the quick market with 1 000 lots.
 
@@ -686,294 +686,284 @@ takeaways_cn:
 > *EN:* Highs and lows of previous days or weeks are pretty significant areas. They mark places where the price failed to go upper or lower. A daily high shows us the place where buyers stopped their buying activity, and sellers took over. A daily low shows the place, where sellers who were driving the price lower didn't have enough strength or will to push the price lower anymore and where buyers took over.
 
 <!-- block:p:p035:id=145 -->
-市场参与者对每日高点和低点记忆犹新，因此这些位置往往能起到强支撑位 / 阻力位区域的作用。当价格回到前一日高点或低点所在区域时，所有人都在紧盯这里，关注这一区域是否会被突破。想要突破这样一个强支撑位 / 阻力位区域并不容易，
+市场参与者对每日高点和低点记忆犹新，因此这些位置往往能起到强支撑位 / 阻力位区域的作用。当价格回到前一日高点或低点所在区域时，所有人都在紧盯这里，关注这一区域是否会被突破。想要突破这样一个强支撑位 / 阻力位区域并不容易，通常需要极大的力量（即巨大的成交量）才能推动价格穿破它。原因在于有很多人正在“防守”这个位置——正是那些在前一日（或几天前）造就了日线高点 / 低点的交易者在防守它。他们是在捍卫自己的仓位与利益。
 
-> *EN:* Market participants remember daily highs and lows very well, and such places often work as strong support/resistance zones. When the price returns to the area where the previous day's high or low was, everybody is watching, and they are interested whether this area is going to be breached or not. It is not so easy to break through such a strong support/resistance zone.
+> *EN:* Market participants remember daily highs and lows very well, and such places often work as strong support/resistance zones. When the price returns to the area where the previous day's high or low was, everybody is watching, and they are interested whether this area is going to be breached or not. It is not so easy to break through such a strong support/resistance zone. There is usually a lot of strength (= a lot of volumes) needed to push through it. The reason is that a lot of people are "defending" such a place. It is defended by those who created the daily high/low the previous day (or a few days back). They are defending their positions and their interests.
 
-<!-- block:p:p035:id=146 -->
-通常需要极大的力量（即巨大的成交量）才能推动价格穿破它。原因在于有很多人正在“防守”这个位置——正是那些在前一日（或几天前）造就了日线高点 / 低点的交易者在防守它。他们是在捍卫自己的仓位与利益。
-
-> *EN:* There is usually a lot of strength (= a lot of volumes) needed to push through it. The reason is that a lot of people are "defending" such a place. It is defended by those who created the daily high/low the previous day (or a few days back). They are defending their positions and their interests.
-
-<!-- block:p:p036:id=147 -->
+<!-- block:p:p036:id=146 -->
 最直观的策略是在前一日低点做多、在前一日高点做空。但我个人并不这样交易。原因在于围绕这些支撑位 / 阻力位（S/R）区域存在大量假突破，这种做法的效果并不理想。不过，还有另一种交易日线（周线）高点和低点的方法，这也是我更偏好的方式，具体如下：
 
 > *EN:* The obvious strategy would be going long from the previous day's low and going short from the previous day's high. I personally don't trade like that. The reason is that there are a lot of false breakouts through these S/R zones and it just doesn't work so well. However, there is another way how to trade daily (weekly) highs and lows. It is the way I prefer. It goes like this:
 
+<!-- block:p:p036:id=147 -->
+首先，我会等待前一日（或此前任何一天）的高点或低点被突破。这向我传递了一个信息：有一股强大的力量冲破了强支撑位 / 阻力位。强大力量 = 强势买方或强势卖方。如果你还记得“策略 1：支撑位转化为阻力位（反之亦然）”，那你大概就能猜到我接下来会怎么做：被跌破的支撑位会转化为阻力位，被突破的阻力位会转化为支撑位。
+
+> *EN:* First, I wait for the high or low of the previous day (or from any day before that) to get breached. This gives me information that strong force pushed through strong support/resistance. Strong force = strong buyers or strong sellers. If you remember the Strategy 1: Support becoming a resistance (and vice versa), then you probably know what I do next. Broken support becomes resistance and broken resistance becomes support.
+
 <!-- block:p:p036:id=148 -->
-首先，我会等待前一日（或此前任何一天）的高点或低点被突破。这向我传递了一个信息：有一股强大的力量冲破了强支撑位 / 阻力位。强大力量 = 强势买方或强势卖方。如果你还记得
-
-> *EN:* First, I wait for the high or low of the previous day (or from any day before that) to get breached. This gives me information that strong force pushed through strong support/resistance. Strong force = strong buyers or strong sellers. If you remember the
-
-<!-- block:p:p036:id=149 -->
-“策略 1：支撑位转化为阻力位（反之亦然）”，那你大概就能猜到我接下来会怎么做：被跌破的支撑位会转化为阻力位，被突破的阻力位会转化为支撑位。
-
-> *EN:* Strategy 1: Support becoming a resistance (and vice versa), then you probably know what I do next. Broken support becomes resistance and broken resistance becomes support.
-
-<!-- block:p:p036:id=150 -->
 做多交易情景：我等待前一日高点（阻力位）被突破。之后，我需要看到价格在该高点上方走出一定的价格行为。做日内交易时，至少需要 1–3 根30 分钟 K 线；做波段交易时，则需要 1–3 根日线 K 线。满足条件后，我才视其为有效的支撑位，并等待价格回踩该支撑位。当价格回到这里时，我入场建立多头仓位。本质上，我是在寻找从前一日高点处顺势做多的机会。下面举两个例子，均来自 30 分钟 EUR/USD 图表：
 
 > *EN:* Long trade scenario: I wait for previous day's high (resistance) to get breached. After that, I need to see some price action above the high. When I trade intraday trades, it is at least 1-3 30-minute candles. For swing trading, it is 1-3 daily candles. After that, I consider it proper support and I wait for the price to come back to this support. When it returns I enter a long position. I am basically looking for a way to go long from the previous day's high. Here are two examples, both on the 30-minute EUR/USD chart:
 
-<!-- block:image:p036:id=151:w=1032:h=655 -->
+<!-- block:image:p036:id=149:w=1032:h=655 -->
 ![实盘图表 · 原书第 36 页](assets/p036_img026.png)
 
-<!-- block:image:p037:id=152:w=1035:h=656 -->
+<!-- block:image:p037:id=150:w=1035:h=656 -->
 ![实盘图表 · 原书第 37 页](assets/p037_img027.png)
 
-<!-- block:p:p037:id=153 -->
+<!-- block:p:p037:id=151 -->
 做空交易情景：在这种情况下，我等待前一日低点（支撑位）被跌破。之后，我需要看到价格在该低点下方走出一定的价格行为。随后，我将其视为有效的阻力位，并等待价格反抽回该阻力位。当价格回到这里时，我入场建立空头仓位。我只是在等待一个从前一日低点处入场做空的机会。
 
 > *EN:* Short trade scenario: In this case, I wait for previous day's low (support) to get breached. After that, I need to see some price action below the low. After that, I consider it a proper resistance and I wait for the price to come back to this resistance. When it gets back, I enter a short position. I am simply waiting for an opportunity to enter a short trade from previous day's low.
 
-<!-- block:p:p037:id=154 -->
+<!-- block:p:p037:id=152 -->
 下面给出一个 30 分钟 EUR/USD 图表上的实例，以便更直观地说明：
 
 > *EN:* Here is an example on 30-minute EUR/USD chart to make it more clear:
 
-<!-- block:image:p038:id=155:w=1090:h=680 -->
+<!-- block:image:p038:id=153:w=1090:h=680 -->
 ![实盘图表 · 原书第 38 页](assets/p038_img028.png)
 
-<!-- block:p:p038:id=156 -->
+<!-- block:p:p038:id=154 -->
 价格突破的是昨天的高点 / 低点，还是几天前形成的高点 / 低点，其实并不重要。所有这些位置都是强支撑位 / 阻力位（S/R）区域。但关键在于，该高点 / 低点此前未被测试过，且没有形成更高的高点或更低的低点。如果它已经被测试过并创出了新的高点 / 低点，我就不再将其视为有效的支撑位 / 阻力位（S/R）区域。
 
 > *EN:* It doesn't really matter if the price breaches yesterday's high/low or if it breaches a high/low that is a few days old. All those are strong S/R zones. However, it is important that the high/low isn‘t tested, and a higher high or lower low isn't created. If it is tested and new high/low is created, I don't consider it a valid S/R zone anymore.
 
-<!-- block:p:p038:id=157 -->
+<!-- block:p:p038:id=155 -->
 同样的交易形态也适用于周线高点和低点。这些位置都是非常强劲的支撑位 / 阻力位区域，我交易它们的方式与交易日线高点 / 低点完全相同。
 
 > *EN:* The same setup applies for weekly highs and lows. Those are really strong support/resistance zones, and I trade them the same way as daily highs/lows.
 
-<!-- block:h3:p038:id=158 -->
+<!-- block:h3:p038:id=156 -->
 ### 强高点/强低点与弱高点/弱低点
 <!-- en: Strong or weak highs/lows -->
 
-<!-- block:p:p038:id=159 -->
+<!-- block:p:p038:id=157 -->
 区分强高点与弱高点，或者区分强低点与弱低点，本身并不是一套独立的交易策略。然而，能够分辨出它们之间的差异却至关重要。
 
 > *EN:* Distinguishing a strong high from a weak high or distinguishing a strong low from a weak low isn't a standalone trading strategy. However, being able to tell the difference is quite crucial.
 
-<!-- block:p:p038:id=160 -->
+<!-- block:p:p038:id=158 -->
 事实上，在每一笔基于我核心成交量策略的交易中，我都会评估我的交易位是否靠近强高点/强低点或弱高点/弱低点。具体原理如下：
 
 > *EN:* In fact, in every trade that is based on my main volume-based strategies, I consider whether my levels are close to strong or weak highs or lows. Here is what it is all about:
 
-<!-- block:p:p038:id=161 -->
-强高点/强低点高点和低点的形成与市场的激进行为密切相关。最简单也最为人熟知的、能够体现反向激进行为的 K 线形态就是 Pin Bar（长影线反转 K 线）：
+<!-- block:p:p038:id=159 -->
+强高点/强低点：高点和低点的形成与市场的激进行为密切相关。最简单也最为人熟知的、能够体现反向激进行为的 K 线形态就是 Pin Bar（长影线反转 K 线）：
 
 > *EN:* Strong high/low Forming of highs and lows are closely connected to aggression. The most simple and widely known candle that shows reactive aggression is a pin bar candle:
 
-<!-- block:image:p039:id=162:w=681:h=378 -->
+<!-- block:image:p039:id=160:w=681:h=378 -->
 ![实盘图表 · 原书第 39 页](assets/p039_img029.png)
 
-<!-- block:p:p039:id=163 -->
+<!-- block:p:p039:id=161 -->
 市场上还有更多与 Pin Bar 类似的 K 线形态，但你其实并不需要记住它们的名称或定义。它们共同的特征都是长影线以及价格方向的快速逆转。长影线意味着该位置出现了强劲且激进的反向交易活动。这正是你区分强高点/强低点与弱高点/弱低点的依据。如果在某个波段低点处，你看到价格对更低价位出现强劲且迅速的强势价格拒绝（Rejection），紧接着是一波激进的上涨行情，那么你看到的就是一个强低点。请看下面这个强低点的示例：
 
 > *EN:* There are more candle formations similar to pin bar, but you don't really need to know their names or definitions. The common thing for all of them is long tails and fast change of direction. The long tail means that there was a strong and aggressive reaction activity. This is exactly how you tell strong high/low from weak high/low. If there is a swing low where you can see a strong and quick rejection of lower prices followed by aggressive up-move you are looking at strong low. Have a look at an example of a strong low:
 
-<!-- block:image:p039:id=164:w=377:h=335 -->
+<!-- block:image:p039:id=162:w=377:h=335 -->
 ![实盘图表 · 原书第 39 页](assets/p039_img030.png)
 
-<!-- block:p:p040:id=165 -->
+<!-- block:p:p040:id=163 -->
 这并不一定非得是 Pin Bar 或类似的 K 线形态，只需要在图表上存在一个方向出现明显且迅速逆转的区域即可。下面你可以看到另一个体现激进行为的示例（5 分钟图上的强高点）：
 
 > *EN:* It doesn't have to be pin bar or similar candle formation. There just needs to be an area with an apparent and fast change of direction. You can see another example of aggressiveness here (strong high on 5-minute chart):
 
-<!-- block:image:p040:id=166:w=684:h=683 -->
+<!-- block:image:p040:id=164:w=684:h=683 -->
 ![实盘图表 · 原书第 40 页](assets/p040_img031.png)
 
-<!-- block:p:p040:id=167 -->
+<!-- block:p:p040:id=165 -->
 请记住，你在高点或低点处寻找的是激进的交易行为，而不是某一种特定的 K 线形态。真正重要的是方向上激进的转变，而不是 K 线本身的形态。原因在于不同时间周期上的 K 线形态各不相同，但由激进参与者铸就的强高点/强低点，通常在多个时间周期上都能清晰辨识。
 
 > *EN:* Remember that you are looking for aggression at highs/lows and not for any particular candle formations. Aggressive change of direction is what matters, not candle formation. The reason is that candle formations are different on every timeframe, but strong highs/lows formed by aggressive players are usually visible from more than one timeframe.
 
-<!-- block:p:p040:id=168 -->
-弱高点/弱低点弱高点或弱低点恰恰与强高点/强低点相反。这类波段高低点形成得缓慢而犹豫，期间并没有出现任何明显的激进交易活动。弱波段点通常表现为多根 K 线密集交织在一起，反复“试探”某一区域，但其中并没有哪一根 K 线能大幅突破其他所有 K 线的试探范围（如果有的话，那就是强波段点的信号）。如果没有这样的 K 线，仅仅是多根 K 线在反复试探同一区域，那么这就是一个弱高点/弱低点。
+<!-- block:p:p040:id=166 -->
+弱高点/弱低点：弱高点或弱低点恰恰与强高点/强低点相反。这类波段高低点形成得缓慢而犹豫，期间并没有出现任何明显的激进交易活动。弱波段点通常表现为多根 K 线留下的多条影线反复“试探”某一区域，但其中并没有哪一根 K 线能大幅突破其他所有 K 线的试探范围（如果有的话，那就是强波段点的信号）。如果没有这样的 K 线，仅仅是多根 K 线在反复试探同一区域，那么这就是一个弱高点/弱低点。
 
 > *EN:* Weak highs/lows Weak highs or lows are the exact opposite of the strong ones. Such swing points were formed slowly, reluctantly and there wasn’t any apparent aggressive activity. Weak swing points can be identified by many knots of many candles that are “testing“ into some area, but there isn’t a candle that would test way beyond all the other candles (if there was, it would be a sign of a strong swing point). If there is no such a candle, just many candles testing the same area, then it is a weak high/low.
 
-<!-- block:p:p041:id=169 -->
+<!-- block:p:p041:id=167 -->
 在下面的示例中，你可以看到价格一路上行，随后转向得非常缓慢且犹豫。该区域的波段转折点处没有任何明显的激进行为。市场上纯粹没有激进的卖方去果断打压并拒绝更高的价格。这就是一个弱高点。
 
 > *EN:* In the example below, you can see the price going upwards and then turning very slowly and reluctantly. There is no aggression apparent at the swing point of this area. There simply weren‘t aggressive sellers to reject higher prices aggressively. This is a weak high.
 
-<!-- block:image:p041:id=170:w=533:h=375 -->
+<!-- block:image:p041:id=168:w=533:h=375 -->
 ![实盘图表 · 原书第 41 页](assets/p041_img032.png)
 
-<!-- block:p:p041:id=171 -->
+<!-- block:p:p041:id=169 -->
 如何将其应用到实际交易中：
 
 > *EN:* How to implement this into trading:
 
-<!-- block:p:p041:id=172 -->
+<!-- block:p:p041:id=170 -->
 现在，你已经明白了强高点/强低点与弱高点/弱低点之间的区别。强高点/强低点是强有力的支撑位 / 阻力位（S/R）区域，因为它们在图表上标记出了激进买家或卖家曾经积极进场的位置。
 
 > *EN:* Now, you know the difference between strong and weak highs and lows. Strong highs/lows are strong support/resist zones because they mark places in the chart where aggressive buyers/sellers were present.
 
-<!-- block:p:p041:id=173 -->
+<!-- block:p:p041:id=171 -->
 而弱高点/弱低点则是没有激进市场参与者介入的位置。
 
 > *EN:* Weak highs/lows are places with no aggressive market participants present.
 
-<!-- block:p:p041:id=174 -->
+<!-- block:p:p041:id=172 -->
 我并不建议你见到的每一个强高点/强低点都去交易。我建议你在交易中时刻留意它们的存在，并根据波段高点/低点形成时的力度与激进程度相应地调整你的交易策略。
 
 > *EN:* I don't suggest that you trade every strong high/low you see. I suggest that you are aware of them in your trading and that you adapt your strategy accordingly to the strength and aggressiveness of how the swing highs/lows were formed.
 
-<!-- block:p:p041:id=175 -->
+<!-- block:p:p041:id=173 -->
 举个例子——假设你当前持有多头仓位，此时你看到价格正在逼近一个此前曾出现过激进卖方的区域（即强高点）。意识到这个强高点的存在后，你就可以在价格触及该区域之前提前平仓离场。这就是如何利用对强高点的认知来保护既得利润，并在仓位撞上“危险区”（即由强高点构成的阻力位区域）之前先行退出交易。下面是一个示例：
 
 > *EN:* For example – imagine you are in a long position and that you see that the price is approaching an area in which aggressive sellers were (strong high). Being aware of this strong high, you quit your position before it reaches this area. This is how you use knowledge of strong high to protect your profit and exit the trade before the position runs into a “danger zone“ ( = resistance zone created by strong high). Here is an example:
 
-<!-- block:image:p042:id=176:w=984:h=616 -->
+<!-- block:image:p042:id=174:w=984:h=616 -->
 ![实盘图表 · 原书第 42 页](assets/p042_img033.png)
 
-<!-- block:p:p042:id=177 -->
+<!-- block:p:p042:id=175 -->
 除了强高点之外，图中还有一个弱高点。一个常见的错误做法就是在这个弱高点位置直接做空，或者过早平掉你的多头仓位。价格通常会再次测试这些薄弱区域，并且最终往往会形成强高点/强低点。弱高点/弱低点是价格极有可能直接击穿的位置。如果价格正朝着弱高点/弱低点区域运行，你完全没有理由平仓离场。如果该区域确实薄弱，价格大概率会在试探之后直接强势突破并越过该位置。
 
 > *EN:* Apart from the strong high, there is also a weak high in the picture. A common mistake would be going short from this weak high or quitting your long position early. The price usually retests weak areas, and it tends to make strong highs/lows eventually. Weak highs/lows are places the price is likely to shoot through. There is no reason to quit your trade if it is heading into a weak high/low area. If the area is really weak, the price is most likely to test it and shoot past it.
 
-<!-- block:p:p042:id=178 -->
+<!-- block:p:p042:id=176 -->
 让我来举例说明新手交易员通常会犯的常见错误：
 
 > *EN:* Let me illustrate the common mistakes novice traders usually make:
 
-<!-- block:image:p043:id=179:w=670:h=478 -->
+<!-- block:image:p043:id=177:w=670:h=478 -->
 ![实盘图表 · 原书第 43 页](assets/p043_img034.png)
 
-<!-- block:p:p043:id=180 -->
+<!-- block:p:p043:id=178 -->
 通常，我在划定交易位时会寻找强/弱波段高低点。我非常倾向于将交易位设置在出现过明显强势价格拒绝（强高点/强低点）的区域。这种强势价格拒绝标志着激进市场参与者的存在，他们会“协助”保护我的仓位，并推动价格朝我预期的方向运行。下面是一个示例：
 
 > *EN:* Usually, I look for strong/weak swing points when I am creating my trading levels. I really like to place my levels in areas where there was a strong rejection (strong high/low) apparent. The strong rejection marks aggressive market participants that will "help" protect my position and drive the price in the direction I want. Here is an example:
 
-<!-- block:image:p043:id=181:w=1009:h=620 -->
+<!-- block:image:p043:id=179:w=1009:h=620 -->
 ![实盘图表 · 原书第 43 页](assets/p043_img035.png)
 
-<!-- block:p:p044:id=182 -->
+<!-- block:p:p044:id=180 -->
 另一方面，如果我在做多点位下方看到一个弱低点，或者在做空点位上方看到一个弱高点，那么我就不会入场交易。原因在于，做多点位下方的弱低点会吸引价格向下测试并跌破该弱低点。做空点位上方的弱高点也是同样的道理，它会吸引价格向上测试并突破该弱高点。
 
 > *EN:* On the other hand, if I see a weak low below my long level or a weak high above my short level, then I don’t take the trade. The reason being is that a weak low below a long level would attract the price to test below this weak low. The same scenario is a weak high above a short level. This attracts the price to test above the weak high.
 
-<!-- block:p:p044:id=183 -->
+<!-- block:p:p044:id=181 -->
 下面这个做空点位就不太理想，因为它的上方存在一个弱高点。
 
 > *EN:* Here is an example of a short level that is not so good because there is a weak high above it.
 
-<!-- block:p:p044:id=184 -->
+<!-- block:p:p044:id=182 -->
 你可以看到，这个弱高点是如何吸引价格，并使价格在随后一举突破它的。
 
 > *EN:* You can see how the weak high attracts the price which shoots past it later.
 
-<!-- block:image:p044:id=185:w=942:h=616 -->
+<!-- block:image:p044:id=183:w=942:h=616 -->
 ![实盘图表 · 原书第 44 页](assets/p044_img036.png)
 
-<!-- block:p:p044:id=186 -->
+<!-- block:p:p044:id=184 -->
 市场之所以倾向于测试这些较弱的波段高低点，是因为在该波段点位处并没有出现真正的强势价格拒绝（Strong Rejection），因此市场参与者想要尝试并测试一下，是否还有人愿意在弱高点上方（或弱低点下方）进行交易。市场为什么要这么做？原因在于，成交的交易和成交量越多，对于需要进场建仓的大型机构以及依靠撮合买单和卖单来赚取更多利润的做市商而言就越有利。
 
 > *EN:* The reason market tends to test those weak swing points is that there really wasn’t any strong rejection at the swing point, so the market participants want to try and test if there isn’t somebody willing to trade above the weak highs (or below weak lows). Why the market does that? The reason is that the more trades and volumes executed, the better for big institutions who need to enter their positions and for market makers to make more money for pairing the buying with the selling orders.
 
-<!-- block:h3:p044:id=187 -->
+<!-- block:h3:p044:id=185 -->
 ### 失败拍卖 (Failed Auction)
 <!-- en: Failed auction -->
 
-<!-- block:p:p044:id=188 -->
+<!-- block:p:p044:id=186 -->
 价格波动和交易过程与拍卖流程有着诸多相似之处。价格走势本质上就是一场永无止境的拍卖。而失败拍卖（Failed Auction）则是一场未完成的拍卖。它是一种市场瑕疵，迟早会被市场消化修复。
 
 > *EN:* Price movement and trading have a lot in common with an auction process. Price movement basically is an auction that has no end. A failed auction is an incomplete auction. It is an imperfection that will sooner or later be disposed of.
 
-<!-- block:p:p045:id=189 -->
+<!-- block:p:p045:id=187 -->
 想象一下你正在参加一场普通的拍卖会，比如拍卖一幅画。假设起拍价是 1000 美元，有 10 位买家愿意按这个价格购买。到了 1500 美元时，还有 5 位买家愿意出价。随后价格越拍越高，直到现场只剩下最后一个人——也就是出价最高的那个人。这就是一场完整且成功的拍卖示例。
 
 > *EN:* Imagine being at an ordinary auction for example of a painting. Let's say that the initial price is $1000. There are 10 buyers willing to buy for this price. For $1500 there are 5 buyers willing to pay. Then the price goes higher and higher until there is only one person left – the person who offered the most. This is an example of a complete and successful auction.
 
-<!-- block:p:p045:id=190 -->
+<!-- block:p:p045:id=188 -->
 而失败拍卖的情况则是：假设有两个人同时愿意出价（比如）2000 美元，而就在此时，拍卖却结束了。这就构成了失败拍卖，因为一场成功的拍卖只会有一位最终赢家拍得拍品（例如这幅画）。
 
 > *EN:* A failed auction would be if there were two people willing to pay, say $2000, and at this point, the auction would end. This would be a failed auction because successful auction has only one winner who gets the prize (for example the painting).
 
-<!-- block:p:p045:id=191 -->
+<!-- block:p:p045:id=189 -->
 交易也是如此。虽然我在这里把实际过程简化了一些，但其背后的原理是完全一致的。在交易中，波段高点（或低点）的顶部（或底部）总是需要出现“最后那一个人”——也就是在价格反转并向相反方向运行（开启另一方向的新一轮拍卖）之前，完成最后一笔成交的人。请看下图：
 
 > *EN:* It is the same with trading. I will make it a bit simpler than it is, but still, the principle is the same. In trading there always needs to be the “one last guy“ at the top (or bottom) of the swing high/low. The last one to make the deal before the price turns and heads the other way (and new auction in the other direction begins). See a picture below:
 
-<!-- block:image:p045:id=192:w=920:h=577 -->
+<!-- block:image:p045:id=190:w=920:h=577 -->
 ![实盘图表 · 原书第 45 页](assets/p045_img037.png)
 
-<!-- block:p:p045:id=193 -->
+<!-- block:p:p045:id=191 -->
 上图展示的就是一次成功的拍卖。
 
 > *EN:* In the picture above there is a successful auction.
 
-<!-- block:p:p045:id=194 -->
+<!-- block:p:p045:id=192 -->
 然而，如果拍卖失败了，就意味着在波段高点（或低点）的顶部（或底部）有不止一人成交。尽管上一轮拍卖尚未真正结束（未能成功完成），新的反方向拍卖流程却已经从这个位置开始了。这听起来有点奇怪，因为当时并没有出现那位达成最后一笔成交的“最后一人”（即拍卖的“赢家”＝拍得“画作”的人）。也就是说，在波段极值点顶部有几个人原本准备继续竞价争夺拍品，却没有得到机会。在这种情况下，拍卖就失败了，因为它没有产生唯一的赢家。
 
 > *EN:* If the auction fails, however, then there are more people trading at the top (or bottom) of the swing high/low. From this place, a new auction process starts in the other direction even though the previous auction hasn't ended (it wasn't successful). This is a bit weird because there wasn't the "one last guy" to make the last deal (the "winner" of the auction = the one who gets the "painting"). So, there are few guys at the top of the swing point who are probably ready to fight for the prize, but they don't get the opportunity. In this case, the auction has failed because it doesn't have one winner.
 
-<!-- block:p:p046:id=195 -->
+<!-- block:p:p046:id=193 -->
 失败拍卖是一种市场瑕疵。市场最终会将其修复，给那些留在波段极值点顶部的人一个继续竞价的机会，看看价格究竟能推高到什么位置，直到最终只剩下一位“赢家”。换句话说——失败拍卖就是一种市场瑕疵，市场迟早会去解决它。失败拍卖就像一块磁铁。只要价格来到这种失败拍卖附近，就极有可能去测试该位置并创出新的高点/低点，从而将这一瑕疵彻底消除。
 
 > *EN:* The failed auction is an imperfection. The market will eventually sort it out and give those guys standing at the top of the swing point a chance to fight and see how far the price can go until there is only one "winner." In other words – the failed auction is an imperfection that the market will sooner or later sort out. Failed auctions work like a magnet. If the price comes near such an auction, then it is most likely to test it and create new high/low to take care of the imperfection.
 
-<!-- block:p:p046:id=196 -->
+<!-- block:p:p046:id=194 -->
 下面是一个失败拍卖的示例：
 
 > *EN:* Here is an example of a failed auction:
 
-<!-- block:image:p046:id=197:w=806:h=544 -->
+<!-- block:image:p046:id=195:w=806:h=544 -->
 ![实盘图表 · 原书第 46 页](assets/p046_img038.png)
 
-<!-- block:p:p046:id=198 -->
+<!-- block:p:p046:id=196 -->
 我们可以利用对失败拍卖和成功拍卖的认知来为自己的交易赋能！
 
 > *EN:* We can use knowledge of failed and successful auctions to our advantage!
 
-<!-- block:p:p046:id=199 -->
+<!-- block:p:p046:id=197 -->
 在下图中，我标出了几处失败拍卖。注意观察价格对这些位置的反应，以及价格是如何一举冲破这些失败拍卖的。价格击穿失败拍卖，就解决了这一市场瑕疵。当价格直接冲破一处失败拍卖时，就将其转化成了一次成功的拍卖。
 
 > *EN:* In the picture below I marked several failed auctions. Notice how the price reacts to them and how it shoots past those failed auctions. Price shooting through failed auctions solves the market imperfection. A price shooting past a failed auctions changes it into a successful auction.
 
-<!-- block:p:p047:id=200 -->
+<!-- block:p:p047:id=198 -->
 图中的箭头标示了价格穿破失败拍卖、并将其转化为成功拍卖的位置。
 
 > *EN:* The arrows show where the price went through the failed auctions to change them into successful auctions.
 
-<!-- block:image:p047:id=201:w=848:h=582 -->
+<!-- block:image:p047:id=199:w=848:h=582 -->
 ![实盘图表 · 原书第 47 页](assets/p047_img039.png)
 
-<!-- block:p:p047:id=202 -->
+<!-- block:p:p047:id=200 -->
 下面这张图是我昨天做的一笔交易实例：
 
 > *EN:* Another picture is an example of a trade I took yesterday:
 
-<!-- block:p:p047:id=203 -->
+<!-- block:p:p047:id=201 -->
 当时我持有一笔多单，我的止盈目标（Profit Target）通常设为 10 个点（pips）（这也是我日内交易惯用的止盈目标）。不过，在离我止盈目标很近的地方，恰好有一处非常明显的失败拍卖。我知道价格很可能会向上测试并突破该失败拍卖区域，以消除这一瑕疵，并测试在该失败拍卖水平上方是否还有更多买家愿意接盘买入。基于这一判断，我把止盈目标上移至该失败拍卖上方 1 个点（pip）处，最终没有只赚 +10个点，而是拿下了 +13 个点的利润。这笔交易如下图所示：
 
 > *EN:* I was in a long position, and my Profit Target would normally be 10 pips (that’s the usual PT for my intraday trades). However, there was a significantly failed auction close to my Profit Target. I knew that the price is likely to test above the failed auction to get rid of this imperfection and to test if more buyers are willing to buy above this failed auction level. With this knowledge, I moved my Profit Target one pip above the failed auction, and instead of +10 pip profit, I took +13 pip profit. Here is the trade:
 
-<!-- block:image:p048:id=204:w=997:h=620 -->
+<!-- block:image:p048:id=202:w=997:h=620 -->
 ![实盘图表 · 原书第 48 页](assets/p048_img040.png)
 
-<!-- block:p:p048:id=205 -->
-如果你是一位波段交易员，区区几个点对你来说可能显得微不足道。尽管如此，你依然可以将失败拍卖理论应用到波段交易中，从而赚取远不止额外 +3 个点的利润。它甚至可能在波段交易中，比如就可以设为 +30 点（pips）。我向你展示的这些方法有个很大的优点，就是它们适用于所有时间周期以及各种类型的交易。
+<!-- block:p:p048:id=203 -->
+如果你是一位波段交易员，区区几个点对你来说可能显得微不足道。尽管如此，你依然可以将失败拍卖理论应用到波段交易中，从而赚取远不止额外 +3 个点的利润。在波段交易中，额外获利甚至可能达到 +30 点（pips）。我向你展示的这些方法有个很大的优点，就是它们适用于所有时间周期以及各种类型的交易。
 
 > *EN:* If you are a swing trader, then few pips may not look so significant for you. Still, you can use the failed auction theory also for swing trading and gain much more than +3 extra pips. It could be for example +30 pips in swing trading. A nice thing about all the things I show you is that they can be applied to all timeframes and all sorts of trades.
 
-<!-- block:p:p048:id=206 -->
+<!-- block:p:p048:id=204 -->
 还有一种方法可以利用失败拍卖为你创造优势。正如我所说——失败拍卖是一种市场不完美形态。正因如此，当价格靠近它时，失败拍卖就会像磁铁一样发挥作用。价格会被推向它并穿透它，去“测试”失败拍卖上方/下方的区域，以消除这种不完美。因此，每当我考虑开仓交易时，总是会留意附近是否存在失败拍卖。
 
 > *EN:* There is one more way to use the failed auction to your advantage. As I said – the failed auction is a market imperfection. For this reason, when the price comes near it, the failed auction starts to work like a magnet. The price is driven to it and through it to “test“ above/below the failed auction to remove the imperfection. So, whenever I consider taking a trade, I always watch if there is a failed auction nearby.
 
-<!-- block:p:p048:id=207 -->
+<!-- block:p:p048:id=205 -->
 如果我想做多，我就不希望在我的做多入场位下方看到失败拍卖，因为市场会将价格推向该失败拍卖——去测试其下方。这会导致交易亏损。
 
 > *EN:* If I want to go long, then I don’t want to see a failed auction below my long level because the market would push the price towards the failed auction – to test below it. This would result in a losing trade.
 
-<!-- block:p:p048:id=208 -->
+<!-- block:p:p048:id=206 -->
 如果我想做空，我就不希望在我的做空入场位上方看到失败拍卖，因为市场会将价格推向该失败拍卖——去测试其上方。这会导致交易亏损。
 
 > *EN:* If I want to go short, then I don’t want to see a failed auction above my short level because the market would push the price towards the failed auction – to test above it. This would result in a losing trade.
 
-<!-- block:p:p049:id=209 -->
+<!-- block:p:p049:id=207 -->
 失败拍卖是我每天都会运用的概念，我认为它极其有用。它能帮助我扩大盈利目标，同时还能避免糟糕的交易。我寻找失败拍卖主要是在日内交易的 30 分钟图上，以及波段交易的日线图上。
 
 > *EN:* The failed auction is a concept I use every day, and I find it extremely helpful. It helps me stretch my profit targets and also to prevent bad trades. I look for failed auctions mostly on 30-minute charts when trading intraday and on daily charts when I am trading swing trades.

@@ -32,7 +32,7 @@ takeaways_cn:
 > *EN:* In this book, I have done my best to explain how to trade effectively using VWAP and AVWAP, and I believe I have provided all the essential information that this format allows.
 
 <!-- block:p:p116:id=1 -->
-如果你喜欢本书并希望将自己的 VWAP 交易水平提升到新的高度，我建议你下一步的最佳选择就是我为你专门打造的“VWAP 实战礼包”（VWAP Pack）。该礼包包含：
+如果你喜欢本书并希望将自己的 VWAP 交易水平提升到新的高度，我建议你下一步的最佳选择就是我为你专门打造的“VWAP 套装”（VWAP Pack）。该礼包包含：
 
 > *EN:* If you enjoyed it and would like to bring your VWAP trading to the next level, I recommend your next best step be the special VWAP Pack I have made for you. The pack includes:
 
@@ -57,7 +57,7 @@ takeaways_cn:
 > *EN:* BONUS: As a special bonus, our specially trained tech support will complete the setup for you! They will configure the platform, connect it to data, install all the indicators, and give you a guided tour!
 
 <!-- block:p:p116:id=6 -->
-点击此处获取 VWAP 实战礼包：https://www.trader-dale.com/volume-profile-forex-trading-course
+点击此处获取 VWAP 套装：https://www.trader-dale.com/volume-profile-forex-trading-course
 
 > *EN:* Get the VWAP Pack here: https://www.trader-dale.com/volume-profile-forex-trading-course
 
@@ -179,51 +179,56 @@ Dale 每天都会发布新的关键点位，让你在学习这套策略的同时
 > *EN:* Dale puts out new levels daily so you can trade almost immediately while learning this strategy.
 
 <!-- block:p:p120:id=31 -->
-只要你坚持使用他的交易系统足够长的时间，就能精准交易几乎任何市场。这里提供许多工具和指标，并配有通俗易懂的教学视频。即使你已有自己的交易策略，这套课程也极具价值，因为你可以将其用于寻找共振或背离信号（我就是这么做的）。我发过的邮件从来没有一封石沉大海，沟通体验极佳。谢谢你，Dale。Frank Liu（美国）
+只要你坚持使用他的交易系统足够长的时间，就能精准交易几乎任何市场。这里提供许多工具和指标，并配有通俗易懂的教学视频。即使你已有自己的交易策略，这套课程也极具价值，因为你可以将其用于寻找共振或背离信号（我就是这么做的）。我发过的邮件从来没有一封石沉大海，沟通体验极佳。谢谢你，Dale。
 
-> *EN:* If you stay with his system long enough you can accurately trade most any market. Many tools and indicators available with easy-to-understand videos. This course is very valuable even if you have your own strategy, as you can use it for confluence or divergence. (I do) I have never had an unanswered email. Communication is awesome. Thanks Dale Frank Liu (US)
+> *EN:* If you stay with his system long enough you can accurately trade most any market. Many tools and indicators available with easy-to-understand videos. This course is very valuable even if you have your own strategy, as you can use it for confluence or divergence. (I do) I have never had an unanswered email. Communication is awesome. Thanks Dale
 
 <!-- block:p:p120:id=32 -->
+Frank Liu（美国）
+
+> *EN:* Frank Liu (US)
+
+<!-- block:p:p120:id=33 -->
 Trader Dale 的课程内容条理清晰、逻辑严密，我认为适合各个经验层级的交易员。此外，在需要帮助时，其在线支持团队也总能提供非常丰富的资源与解决方案。我个人认为 Dale 花费了大量时间和精力来编排这些课程，依我看，它们绝对称得上是五星级的精品。
 
 > *EN:* The contents of Trader Dale's courses are very clear-cut and logical. I feel they are suitable for all levels of experiences in trading. On top, the online Support is very resourceful when needed. I personally think Dale took quite a lot of time/efforts putting them together They are really gold-stars, IMO.
 
-<!-- block:p:p120:id=33 -->
+<!-- block:p:p120:id=34 -->
 Naomi（澳大利亚）
 
 > *EN:* Naomi (AU)
 
-<!-- block:p:p120:id=34 -->
+<!-- block:p:p120:id=35 -->
 得益于 Trader Dale 丰富的教学资源（包括课程、每日交易视频和电子书），他帮助我成为了一名更自信、更优秀的交易员。他的教学从未止步——只要某个市场出现重大行情或事件，他就会在当天录制视频分享给会员。具体来说，Dale 教会了我如何理解价格行为 (Price Action)以及价格波动背后的底层逻辑。三年来，Dale 一直很快回复我的邮件。
 
 > *EN:* Trader Dale has helped me become a more confident and better trader, as a result of his extensive educational offerings (courses, daily trading videos, and e-books). He does not stop teaching - if something significant occurs in a particular market, he'll make a video the same day to share with his members. Specifically, Dale taught me how to understand Price Action and the rationales for price movement. Dale has responded quickly to my emails for 3 years.
 
-<!-- block:p:p120:id=35 -->
+<!-- block:p:p120:id=36 -->
 我购买了他的大部分课程和软件，并将其用于交易 ES（除了累积Delta，我发现该指标在 ES 上不够准确）。Dale 真心关怀散户交易员，因为他深谙交易中的种种陷阱。
 
 > *EN:* I've purchased most of his courses and software, which I use to trade the ES (except cumulative delta, which I found to be inaccurate on ES). Dale truly cares about retail traders, because he knows the pitfalls of trading.
 
-<!-- block:h2:p121:id=36 -->
+<!-- block:h2:p121:id=37 -->
 ## 谢谢！
 <!-- en: Thank you! -->
 
-<!-- block:p:p121:id=37 -->
+<!-- block:p:p121:id=38 -->
 在这里，我想感谢你阅读我的这本书。希望你喜欢本书，并希望你觉得它切实有用。无论你的财务目标与梦想有多宏大，我都希望本书能助你一臂之力，让你如愿以偿！
 
 > *EN:* At this place, I would like to thank you for reading my book. I hope you liked it, and that you found it useful. I hope it helps you in achieving your financial goals and dreams no matter how big they are!
 
-<!-- block:p:p121:id=38 -->
+<!-- block:p:p121:id=39 -->
 祝交易顺利！
 
 > *EN:* Happy trading!
 
-<!-- block:image:p121:id=39:w=401:h=190 -->
+<!-- block:image:p121:id=40:w=401:h=190 -->
 ![实盘图表 · 原书第 121 页](assets/p121_img096.png)
 
-<!-- block:p:p121:id=40 -->
+<!-- block:p:p121:id=41 -->
 ——Dale
 
 > *EN:* -Dale
 
-<!-- block:image:p122:id=41:w=1472:h=2073 -->
+<!-- block:image:p122:id=42:w=1472:h=2073 -->
 ![实盘图表 · 原书第 122 页](assets/p122_img097.png)

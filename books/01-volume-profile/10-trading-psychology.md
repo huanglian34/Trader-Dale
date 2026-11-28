@@ -7,26 +7,24 @@ title_en: "Trading psychology"
 start_page: 130
 end_page: 137
 image_count: 2
-summary_cn: "本章探讨交易心理学在实战中的核心作用，指出再优秀的交易系统若缺乏严格执行与规则纪律也无法盈利，并强调必须通过真实资金账户（哪怕是小额 0.01 手交易）来锤炼真实的情绪反应。作者进一步提出“四种交易类型”的分类框架，剖析了为何凭直觉或破坏规则获利的“坏的盈利交易”最危险，以及面对完全合规却亏损的“好的亏损交易”时，交易员应保持统计概率思维，专注当下分析与执行而非短期盈亏。"
+summary_cn: "本章直击决定交易成败的关键内核——交易心理学。作者首先按“是否遵守规则”与“盈亏结果”划分出四种交易类型，深刻剖析违背规则引发的“厄运与绝望的死循环”，进而给出严格守纪的实用方法、如何理性面对连续盈利与常规/过度回撤的应对机制，以及借助截图复盘日志帮助自己重回正轨的实战技巧。"
 takeaways_cn:
-  - "务必用真实资金账户（哪怕是每次 0.01 手的小资金）开启交易心理磨砺，因为模拟盘无法触发贪婪、恐惧等真实情绪。"
-  - "交易中不存在 100% 胜率，长期保持约 60% 的胜率已是真正的职业水准，必须学会区分“交易结果的好坏”与“交易执行的好坏”。"
-  - "“坏的盈利交易”（凭感觉下单、违背规则却侥幸赚钱）极具危害性，它会强化错误习惯并诱导重仓，最终往往导致爆仓（margin call）。"
-  - "面对严格按计划执行却依然亏损的“好的亏损交易”（乃至连续亏损回撤），要认识到这属于正常的统计概率分布，切忌轻易否定或篡改有效策略。"
-  - "实战中应像打网球一样“盯紧来球，而不是记分牌”——将全部注意力放在深度分析与 100% 规则执行上，而非紧盯短期账面盈亏。"
+  - "区分“好的盈利/亏损”（严格按规则执行）与“坏的盈利/亏损”（违背规则）；交易者应聚焦执行过程本身（盯紧球而非记分牌），而非单笔交易的短期输赢。"
+  - "警惕“厄运与绝望的死循环”：一旦因情绪化违背规则导致亏损，极易引发报复性交易与重仓加码，最终酿成爆仓灾难。"
+  - "保持理性对待盈利（切忌连胜后过度自信、随意放大仓位）；遭遇常规回撤时保持冷静继续执行，只有当回撤超出历史最大回撤 30%–50%（过度回撤）时才需暂停检查策略。"
+  - "每笔交易后花 1 分钟截图并写简短复盘日志（不仅记录错单，更要记录做对的好单），陷入低谷时翻看状态最佳时期的截图有助于快速恢复信心与正轨。"
 ---
 
 # 10. 交易心理学
 ###### Trading psychology · 原书第 130–137 页
 
 > [!SUMMARY] 本章导读
-> 本章探讨交易心理学在实战中的核心作用，指出再优秀的交易系统若缺乏严格执行与规则纪律也无法盈利，并强调必须通过真实资金账户（哪怕是小额 0.01 手交易）来锤炼真实的情绪反应。作者进一步提出“四种交易类型”的分类框架，剖析了为何凭直觉或破坏规则获利的“坏的盈利交易”最危险，以及面对完全合规却亏损的“好的亏损交易”时，交易员应保持统计概率思维，专注当下分析与执行而非短期盈亏。
+> 本章直击决定交易成败的关键内核——交易心理学。作者首先按“是否遵守规则”与“盈亏结果”划分出四种交易类型，深刻剖析违背规则引发的“厄运与绝望的死循环”，进而给出严格守纪的实用方法、如何理性面对连续盈利与常规/过度回撤的应对机制，以及借助截图复盘日志帮助自己重回正轨的实战技巧。
 >
-> - 务必用真实资金账户（哪怕是每次 0.01 手的小资金）开启交易心理磨砺，因为模拟盘无法触发贪婪、恐惧等真实情绪。
-> - 交易中不存在 100% 胜率，长期保持约 60% 的胜率已是真正的职业水准，必须学会区分“交易结果的好坏”与“交易执行的好坏”。
-> - “坏的盈利交易”（凭感觉下单、违背规则却侥幸赚钱）极具危害性，它会强化错误习惯并诱导重仓，最终往往导致爆仓（margin call）。
-> - 面对严格按计划执行却依然亏损的“好的亏损交易”（乃至连续亏损回撤），要认识到这属于正常的统计概率分布，切忌轻易否定或篡改有效策略。
-> - 实战中应像打网球一样“盯紧来球，而不是记分牌”——将全部注意力放在深度分析与 100% 规则执行上，而非紧盯短期账面盈亏。
+> - 区分“好的盈利/亏损”（严格按规则执行）与“坏的盈利/亏损”（违背规则）；交易者应聚焦执行过程本身（盯紧球而非记分牌），而非单笔交易的短期输赢。
+> - 警惕“厄运与绝望的死循环”：一旦因情绪化违背规则导致亏损，极易引发报复性交易与重仓加码，最终酿成爆仓灾难。
+> - 保持理性对待盈利（切忌连胜后过度自信、随意放大仓位）；遭遇常规回撤时保持冷静继续执行，只有当回撤超出历史最大回撤 30%–50%（过度回撤）时才需暂停检查策略。
+> - 每笔交易后花 1 分钟截图并写简短复盘日志（不仅记录错单，更要记录做对的好单），陷入低谷时翻看状态最佳时期的截图有助于快速恢复信心与正轨。
 
 <!-- block:p:p130:id=0 -->
 交易心理学在交易中占据着举足轻重的地位。即使你拥有一套非常优秀的交易系统，但当你无法按计划执行并严守交易规则时，哪怕是能稳定盈利的系统也无法为你发挥作用。
@@ -100,7 +98,7 @@ takeaways_cn:
 > *EN:* You did your best and still, you lost. So, the logical conclusion is that the strategy doesn't work, right? No, the strategy probably works just fine but it only works for example in 60 % of cases (which is a good win rate). You only hit the remaining 40 % in which the strategy fails. It is even possible that you do everything right again and still, there is another losing trade and then another. This is still statistically possible. The most important thing is to stick to your rules, don't change anything, focus on analysis and flawless execution. Not on the short-term result.
 
 <!-- block:p:p132:id=15 -->
-我听过一句非常贴切且受用的名言，我也一直努力践行它。这句话是这么说的：“当你想要赢得一场网球比赛时，你需要盯紧的是球，而不是记分牌。”前段时间，当我开设了一个相当大的交易账户时，一开局就遭遇了资金回撤。我经历了一笔接一笔的连续亏损。老实说我当时并不好受，但丰富的交易经验让我明白，这种情况在统计学上是完全有可能发生的，所以我并没有慌乱失措。我继续一丝不苟地做好分析，并100% 严格执行我的交易计划，丝毫不去理会最初几笔交易全部亏损的事实。最终，局势迎来了情况依然很理想，我的账户也实现了稳定增长。
+我听过一句非常贴切且受用的名言，我也一直努力践行它。这句话是这么说的：“当你想要赢得一场网球比赛时，你需要盯紧的是球，而不是记分牌。”前段时间，当我开设了一个相当大的交易账户时，一开局就遭遇了资金回撤。我经历了一笔接一笔的连续亏损。老实说我当时并不好受，但丰富的交易经验让我明白，这种情况在统计学上是完全有可能发生的，所以我并没有慌乱失措。我继续一丝不苟地做好分析，并100% 严格执行我的交易计划，丝毫不去理会最初几笔交易全部亏损的事实。最终，结果依然很理想，我的账户也实现了稳定增长。
 
 > *EN:* I heard a really fitting and helpful quote, that I try to stick to. It goes like this: “When you want to win a tennis match, you need to watch the ball. Not the scoreboard.“ Some time ago, when I opened a pretty big trading account, I started with a drawdown. I took a loser after loser. I wasn't exactly happy about it but I was experienced enough to know that this is statistically possible and I didn't freak out. I continued doing my analysis thoroughly and I followed my trading plan 100 %, no matter that first trades were all losers. In the end, it turned out just fine and my account grew consistently.
 
@@ -258,7 +256,7 @@ takeaways_cn:
 > *EN:* Sometimes what was working before seems not to work anymore. Instead of jumping to another strategy, I suggest that you try to find what you were doing differently back then when your trading was just fine and your strategy was working.
 
 <!-- block:p:p136:id=49 -->
-你能做的最有效的一件事，就是在每笔交易结束后都截一张图，并附上简短的复盘批注。截这样一张图字面上只需 1 分钟，却足以挽救你的交易生涯！有些人只给亏损的坏单截图，但除了盯着负面问题，你更需要看清自己当初做对了什么、哪些做法是有效的。因此，当你陷入困境时，翻出你的交易截图一张张仔细回看，看看在一切顺利时你究竟在做什么样的交易。现在你只需要像当初一切正常时那样去交易就行了。这会帮你重新回到正轨。这就好比你的 Windows 系统崩溃时，它会加载上一次能正常运行的配置备份。你也应该这么做。
+你能做的最有效的一件事，就是在每笔交易结束后都截一张图，并附上简短的复盘批注。截这样一张图实际上只需 1 分钟，却足以挽救你的交易生涯！有些人只给亏损的坏单截图，但除了盯着负面问题，你更需要看清自己当初做对了什么、哪些做法是有效的。因此，当你陷入困境时，翻出你的交易截图一张张仔细回看，看看在一切顺利时你究竟在做什么样的交易。现在你只需要像当初一切正常时那样去交易就行了。这会帮你重新回到正轨。这就好比你的 Windows 系统崩溃时，它会加载上一次能正常运行的配置备份。你也应该这么做。
 
 > *EN:* The best thing you can do is to take a screenshot after every trade you take and add a brief commentary to it. Taking such a screenshot literally takes 1 minute and it can save your trading career! Some people do only screenshots of their bad trades but instead of focusing only on the negative, you also need to see what you were doing right and what was working. So, when you are struggling, go back to your screenshots and go through them. See what trades you were taking when everything worked just fine. Now you only need to trade the same way as you did before when everything was fine. This will help you get back on the track. It is like when your Windows crashes. It loads a backup of the last configuration that worked. You should do the same.
 

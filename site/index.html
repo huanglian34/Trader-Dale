@@ -4,8 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" id="metaThemeColor" content="#faf9f6" />
+  <meta name="description" content="Trader Dale 交易三部曲（成交量分布、VWAP、订单流）双语精读室：支持四色护眼主题、中英对照、分屏看图、400% 无损缩放与学习笔记。" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TD 交易三部曲" />
   <title>Trader Dale 交易三部曲 · 精读室</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -44,9 +48,13 @@
           <button data-mode="en" title="纯英文原版">EN</button>
         </div>
 
-        <button id="btnOpenSearch" class="ghost-btn" title="跨三册全文检索 (Ctrl+K)" aria-label="全文检索">
+        <button id="btnOpenSearch" class="ghost-btn" title="跨三册全文检索 (Ctrl+K 或 /)" aria-label="全文检索">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
           <kbd class="hide-md">⌘K</kbd>
+        </button>
+
+        <button id="btnThemeToggle" class="icon-btn" title="一键切换日间 / 暗夜模式" aria-label="切换暗夜模式">
+          <svg id="themeToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
 
         <button id="btnAppearance" class="ghost-btn" title="字体、纸色与版式设置" aria-label="阅读外观设置">
@@ -87,6 +95,7 @@
           <div class="split-chart-head">
             <span id="splitChartTitle">对照图表</span>
             <div class="split-chart-tools">
+              <button id="splitAutoFollow" class="tiny-btn active" title="滚屏阅读时自动切换至当前图表">跟随</button>
               <button id="splitZoomOut" class="tiny-btn" title="缩小">−</button>
               <span id="splitZoomPct" class="zoom-readout">100%</span>
               <button id="splitZoomIn" class="tiny-btn" title="放大">＋</button>
@@ -278,6 +287,12 @@
 
     <div class="pop-footer">
       <button id="btnExportNotes" class="link-btn">导出全部笔记与高亮 (.md)</button>
+      <div class="pop-footer-row">
+        <button id="btnBackupJson" class="link-btn subtle">备份学习进度 (.json)</button>
+        <button id="btnRestoreJson" class="link-btn subtle">导入备份恢复</button>
+        <input id="restoreJsonInput" type="file" accept="application/json,.json" class="hidden" />
+      </div>
+      <button id="btnShowShortcuts" class="link-btn subtle desktop-only-row">键盘快捷键速查 (?)</button>
     </div>
   </div>
 
@@ -293,6 +308,7 @@
       <button class="pab-btn" data-pab-color="" id="pabClear">清除</button>
     </div>
     <div class="pab-right">
+      <button class="pab-btn" id="pabCopy">复制</button>
       <button class="pab-btn" id="pabPeekEn">EN 原文</button>
       <button class="pab-btn" id="pabClose" aria-label="关闭">✕</button>
     </div>
@@ -340,6 +356,28 @@
       </div>
       <div id="searchResults" class="search-results">
         <div class="empty-hint">输入 2 个以上字符，实时检索 3 本书 478 页双语内容</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Cheat Sheet Modal (?) -->
+  <div id="shortcutsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="键盘快捷键速查">
+    <div class="shortcuts-dialog">
+      <div class="sc-head">
+        <strong>键盘快捷键速查</strong>
+        <button id="btnCloseShortcuts" class="tiny-btn">关闭</button>
+      </div>
+      <div class="sc-grid">
+        <div class="sc-row"><span>全局全文检索</span><span><kbd>Ctrl+K</kbd> / <kbd>/</kbd></span></div>
+        <div class="sc-row"><span>上一章 / 下一章</span><span><kbd>[</kbd> / <kbd>]</kbd></span></div>
+        <div class="sc-row"><span>切换中英对照模式</span><span><kbd>L</kbd></span></div>
+        <div class="sc-row"><span>进入 / 退出专注模式</span><span><kbd>F</kbd></span></div>
+        <div class="sc-row"><span>展开 / 收起左侧目录</span><span><kbd>B</kbd></span></div>
+        <div class="sc-row"><span>打开本章提纲</span><span><kbd>O</kbd></span></div>
+        <div class="sc-row"><span>打开本章图表墙</span><span><kbd>G</kbd></span></div>
+        <div class="sc-row"><span>全屏看图：切图 / 缩放</span><span><kbd>←</kbd><kbd>→</kbd> · <kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></span></div>
+        <div class="sc-row"><span>搜索弹窗：选择 / 跳转</span><span><kbd>↑</kbd><kbd>↓</kbd> · <kbd>Enter</kbd></span></div>
+        <div class="sc-row"><span>打开本速查 / 关闭弹层</span><span><kbd>?</kbd> · <kbd>Esc</kbd></span></div>
       </div>
     </div>
   </div>

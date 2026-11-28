@@ -67,7 +67,7 @@ takeaways_cn:
 > *EN:* You always should have some rough idea of how wide your SL should be. With each of these approaches I suggest using your SL somewhere (roughly) within the 10–20% of average daily volatility of the instrument you trade. You can measure the average volatility by ATR indicator (a free indicator is available in every trading platform).
 
 <!-- block:p:p115:id=8 -->
-举例来说，如果 EUR/USD 的日均波动率为 100 点，那么你的止损空间就应该大致控制在 10 到 20 点之间。我这里指的不只是第一种方法（固定止损），同样也适用于另外两种方法。通过第二种或第三种方法定位出的止损位置，也应当大致落在这个 10–20 点的区间内。如果这两种止损定位方法给出的止损位置超出了该范围（要么过窄，要么过宽），那么最好要么放弃这笔交易，要么改用处于 10–20% 区间内的固定止损。
+举例来说，如果 EUR/USD 的日均波幅为 100 点，那么你的止损空间就应该大致控制在 10 到 20 点之间。我这里指的不只是第一种方法（固定止损），同样也适用于另外两种方法。通过第二种或第三种方法定位出的止损位置，也应当大致落在这个 10–20 点的区间内。如果这两种止损定位方法给出的止损位置超出了该范围（要么过窄，要么过宽），那么最好要么放弃这笔交易，要么改用处于 10–20% 区间内的固定止损。
 
 > *EN:* For example, if the average daily volatility of EUR/USD is 100 pips, then you want your SL somewhere (roughly) between 10 and 20 pips. I am not talking just about the first approach here (Fixed SL) but also about the other two. The place which the second or third approach points you to should also be somewhere roughly within the 10–20 pip range. If your SL method points you to a SL that would be outside of this range (either too tight or too wide), then it is best to either skip the trade or use a fixed SL somewhere within the 10–20% range.
 

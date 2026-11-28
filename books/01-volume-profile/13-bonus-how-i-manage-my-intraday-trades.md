@@ -7,24 +7,24 @@ title_en: "BONUS: How I manage my intraday trades"
 start_page: 149
 end_page: 160
 image_count: 8
-summary_cn: "本章详细拆解了作者在日内交易中的具体执行与持仓管理规则，包括市价单与限价单的入场时机选择、10 点止盈与 12 点止损的设定逻辑（接近 1:1 盈亏比以兼顾高胜率），以及通过移动止损来保护盈利的“中性交易管理”方法。"
+summary_cn: "本章是作者独家分享的日内交易完整实操手册，逐项公开了自己在日常实盘中的全部执行细节：包括限价挂单入场规则、止损与止盈目标设定、移动止损时机、如何处理已被测试过的价位、日内持仓时长与展期/收盘处理、开盘跳空缺口应对、老旧关键价位的有效期判断，以及“不错过任何有效信号”的统计学执行原则。"
 takeaways_cn:
-  - "入场订单类型约各占 50%：面对非新闻驱动的快速脉冲（Spike）或关键价位附近盘整形成弱高点/弱低点时，优先使用市价单在 1 分钟图上捕捉更优入场价。"
-  - "日内交易四大主要货币对（EUR/USD、AUD/USD、USD/CAD、USDJPY）采用 10 点止盈与 12 点止损，以减少持仓暴露在突发消息中的风险，并长期维持约 70% 的胜率。"
-  - "保持接近 1:1 的盈亏比（RRR）能在规避灾难性大额亏损与维持较高胜率之间取得平衡；严格一致地执行自身的交易管理规则比具体止盈止损点位更重要。"
-  - "当浮盈达到约 7–8 点时，将止损移动至价格反应点以保护仓位，即简单且可稳定复现的“中性交易管理”风格，同时结合当前市场行为灵活微调。"
+  - "采用提前挂限价单（Limit Order）的方式在既定成交量关键位精准入场，并按固定原则或结构屏障配合合理盈亏比设置止盈与止损。"
+  - "严格执行“首次测试原则”：已经被价格触及并产生过反应的价位通常随即失效；若遇到周末或时段开盘跳空缺口越过关键位，需谨慎评估是否放弃原挂单。"
+  - "日内交易尽量避免无谓持仓过夜（规避流动性骤降的展期点差暴扩）；对于长期未触及的旧交易价位，只要结构未被破坏仍具参考价值。"
+  - "从概率统计角度出发，必须坚持执行系统给出的所有有效交易机会，避免凭主观臆测随意挑单而错过真正拉高收益曲线的大赢家。"
 ---
 
 # 13. 附赠章节：我如何管理日内交易
 ###### BONUS: How I manage my intraday trades · 原书第 149–160 页
 
 > [!SUMMARY] 本章导读
-> 本章详细拆解了作者在日内交易中的具体执行与持仓管理规则，包括市价单与限价单的入场时机选择、10 点止盈与 12 点止损的设定逻辑（接近 1:1 盈亏比以兼顾高胜率），以及通过移动止损来保护盈利的“中性交易管理”方法。
+> 本章是作者独家分享的日内交易完整实操手册，逐项公开了自己在日常实盘中的全部执行细节：包括限价挂单入场规则、止损与止盈目标设定、移动止损时机、如何处理已被测试过的价位、日内持仓时长与展期/收盘处理、开盘跳空缺口应对、老旧关键价位的有效期判断，以及“不错过任何有效信号”的统计学执行原则。
 >
-> - 入场订单类型约各占 50%：面对非新闻驱动的快速脉冲（Spike）或关键价位附近盘整形成弱高点/弱低点时，优先使用市价单在 1 分钟图上捕捉更优入场价。
-> - 日内交易四大主要货币对（EUR/USD、AUD/USD、USD/CAD、USDJPY）采用 10 点止盈与 12 点止损，以减少持仓暴露在突发消息中的风险，并长期维持约 70% 的胜率。
-> - 保持接近 1:1 的盈亏比（RRR）能在规避灾难性大额亏损与维持较高胜率之间取得平衡；严格一致地执行自身的交易管理规则比具体止盈止损点位更重要。
-> - 当浮盈达到约 7–8 点时，将止损移动至价格反应点以保护仓位，即简单且可稳定复现的“中性交易管理”风格，同时结合当前市场行为灵活微调。
+> - 采用提前挂限价单（Limit Order）的方式在既定成交量关键位精准入场，并按固定原则或结构屏障配合合理盈亏比设置止盈与止损。
+> - 严格执行“首次测试原则”：已经被价格触及并产生过反应的价位通常随即失效；若遇到周末或时段开盘跳空缺口越过关键位，需谨慎评估是否放弃原挂单。
+> - 日内交易尽量避免无谓持仓过夜（规避流动性骤降的展期点差暴扩）；对于长期未触及的旧交易价位，只要结构未被破坏仍具参考价值。
+> - 从概率统计角度出发，必须坚持执行系统给出的所有有效交易机会，避免凭主观臆测随意挑单而错过真正拉高收益曲线的大赢家。
 
 <!-- block:p:p149:id=0 -->
 接下来，我将详细拆解我是如何具体交易并执行关键价位的，以便你能开始将这些规则应用到你的实际交易中。其中部分规则需要一定的练习，但下文中的细节将为你指明正确的方向。
@@ -69,7 +69,7 @@ takeaways_cn:
 <!-- en: Where to place your Stop-loss & Profit Target -->
 
 <!-- block:p:p151:id=10 -->
-我的止盈目标（Profit Target）是 10 点，止损（Stop-loss）是 12 点。我在日内交易的所有四个主要货币对（EUR/USD、AUD/USD、USD/CAD、USDJPY）上都采用这一设置。这样设置的原因如下：
+我的止盈目标（Profit Target）是 10 点，止损（Stop-loss）是 12 点。我在日内交易的所有四个主要货币对（EUR/USD、AUD/USD、USD/CAD、USD/JPY）上都采用这一设置。这样设置的原因如下：
 
 > *EN:* My Profit Target is 10 pips, and my Stop-loss is 12 pips. I use this setting for all four major pairs that I trade intraday (EUR/USD, AUD/USD, USD/CAD, USDJPY). The reasons for this settings are:
 
@@ -139,7 +139,7 @@ takeaways_cn:
 > *EN:* If there is a really sharp and precise reaction – for example, 5 pips reaction exactly at my level within the first 1-2 minutes, I usually secure my position sooner (when +7 pips in open profit).
 
 <!-- block:p:p154:id=25 -->
-原因在于，这种凌厉的反应向我表明，这正是我一直在等待的市场反应，我期望在那里看到的主动买方/卖方确实在场，并且此刻已经清晰现身。如果价格随后又回到这波强势价格拒绝（Strong Rejection）的起反点，那就说明反向动能过于强劲，我的这笔持仓大概率无法以盈利收场。这就是我用这种方式保护仓位的原因。总体而言——如果强反应起反点被跌破/突破，就说明反向力量太强，最好果断离场。请看下面这张在 1.2715 做空位出现强势反应的示意图：
+原因在于，这种凌厉的反应向我表明，这正是我一直在等待的市场反应，我期望在那里看到的主动买方/卖方确实在场，并且此刻已经清晰现身。如果价格随后又回到这波强势价格拒绝（Strong Rejection）的反应点，那就说明反向动能过于强劲，我的这笔持仓大概率无法以盈利收场。这就是我用这种方式保护仓位的原因。总体而言——如果强反应反应点被跌破/突破，就说明反向力量太强，最好果断离场。请看下面这张在 1.2715 做空位出现强势反应的示意图：
 
 > *EN:* The reason is that this sharp reaction shows me that this is the reaction I was waiting for and the aggressive buyers/sellers that I wanted to see there really are there and now they have made themselves apparent. If the price should go back to the reaction point of this strong rejection it would mean that the counter move is too strong and that my position most likely won’t end up in a profit. That’s why I secure my position this way. Generally speaking – if strong reaction point gets breached – the counter move is too strong and you better quit your trade. Check out this illustration of strong reaction at 1.2715 short level:
 

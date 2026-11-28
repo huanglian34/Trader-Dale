@@ -7,26 +7,24 @@ title_en: "Order Flow – Trading Workspace"
 start_page: 43
 end_page: 44
 image_count: 1
-summary_cn: "本章详细介绍了作者本人用于实战的订单流（Order Flow）四联动图表工作区布局。通过将 30 分钟宏观足迹图（含大单过滤器与日级别成交量分布）、5 分钟进出场精细 Bid×Ask 足迹图以及 1 分钟价格与累积 Delta 图表有机结合，交易者可以兼顾市场全局结构与微观订单成交细节。"
+summary_cn: "本章详细介绍了作者实战使用的订单流（Order Flow）四联图表联动工作区布局：左上角 30 分钟总成交量足迹图用于把握大局，右上角 5 分钟 Bid×Ask 精细足迹图用于捕捉进出场时机，左下角 30 分钟大单过滤器图表用于滤除噪音锁定机构大单，右下角 1 分钟价格与累积 Delta 分栏图用于监测短线量价动能。"
 takeaways_cn:
-  - "四图表联动布局：订单流屏幕上的四个图表相互联动，始终同步显示同一交易品种，实现多维度协同分析。"
-  - "左上角 30 分钟全局足迹图：采用“总成交量”（Bid + Ask）模式呈现宏观背景，配合足迹图下方净主动成交差 (Delta)、左侧日级别成交量分布以及底部汇总栏，快速把握大局。"
-  - "右上角 5 分钟精细进出场图：在单元格中分别展示主动卖出成交 (Bid) 与主动买入成交 (Ask)，专用于精准捕捉实时成交订单并执行进出场。"
-  - "左下角 30 分钟大单过滤图：叠加使用大单过滤器 (Trades Filter) 与日级别成交量分布，有效过滤市场噪音，锁定机构与主力的大额订单。"
-  - "右下角 1 分钟价格与累积 Delta (CD) 图：以上下分栏对比 1 分钟价格走势与 1 分钟累积 Delta，辅助实时研判短期量价关系与动能变化。"
+  - "四图表联动布局：屏幕上四个图表同步关联同一交易品种，兼顾大周期结构视野与微观盘口实时成交细节。"
+  - "左上角（30 分钟总成交量足迹图）：单元格显示 Bid + Ask 总成交量，搭配单根 Delta、左侧日级别成交量分布及底部汇总栏，快速掌控全局背景。"
+  - "右上角（5 分钟 Bid×Ask 精细足迹图）：分别展示左侧 Bid 与右侧 Ask 实时成交明细，是观察吸收、失衡并执行精准进出场的主力窗口。"
+  - "左下角（30 分钟大单过滤图）叠加 Trades Filter 与日级别成交量分布过滤散户噪音；右下角（1 分钟价格 + 1 分钟累积 Delta 图）辅助实时研判短期动能与背离。"
 ---
 
 # 06. 订单流——交易工作区
 ###### Order Flow – Trading Workspace · 原书第 43–44 页
 
 > [!SUMMARY] 本章导读
-> 本章详细介绍了作者本人用于实战的订单流（Order Flow）四联动图表工作区布局。通过将 30 分钟宏观足迹图（含大单过滤器与日级别成交量分布）、5 分钟进出场精细 Bid×Ask 足迹图以及 1 分钟价格与累积 Delta 图表有机结合，交易者可以兼顾市场全局结构与微观订单成交细节。
+> 本章详细介绍了作者实战使用的订单流（Order Flow）四联图表联动工作区布局：左上角 30 分钟总成交量足迹图用于把握大局，右上角 5 分钟 Bid×Ask 精细足迹图用于捕捉进出场时机，左下角 30 分钟大单过滤器图表用于滤除噪音锁定机构大单，右下角 1 分钟价格与累积 Delta 分栏图用于监测短线量价动能。
 >
-> - 四图表联动布局：订单流屏幕上的四个图表相互联动，始终同步显示同一交易品种，实现多维度协同分析。
-> - 左上角 30 分钟全局足迹图：采用“总成交量”（Bid + Ask）模式呈现宏观背景，配合足迹图下方净主动成交差 (Delta)、左侧日级别成交量分布以及底部汇总栏，快速把握大局。
-> - 右上角 5 分钟精细进出场图：在单元格中分别展示主动卖出成交 (Bid) 与主动买入成交 (Ask)，专用于精准捕捉实时成交订单并执行进出场。
-> - 左下角 30 分钟大单过滤图：叠加使用大单过滤器 (Trades Filter) 与日级别成交量分布，有效过滤市场噪音，锁定机构与主力的大额订单。
-> - 右下角 1 分钟价格与累积 Delta (CD) 图：以上下分栏对比 1 分钟价格走势与 1 分钟累积 Delta，辅助实时研判短期量价关系与动能变化。
+> - 四图表联动布局：屏幕上四个图表同步关联同一交易品种，兼顾大周期结构视野与微观盘口实时成交细节。
+> - 左上角（30 分钟总成交量足迹图）：单元格显示 Bid + Ask 总成交量，搭配单根 Delta、左侧日级别成交量分布及底部汇总栏，快速掌控全局背景。
+> - 右上角（5 分钟 Bid×Ask 精细足迹图）：分别展示左侧 Bid 与右侧 Ask 实时成交明细，是观察吸收、失衡并执行精准进出场的主力窗口。
+> - 左下角（30 分钟大单过滤图）叠加 Trades Filter 与日级别成交量分布过滤散户噪音；右下角（1 分钟价格 + 1 分钟累积 Delta 图）辅助实时研判短期动能与背离。
 
 <!-- block:p:p043:id=0 -->
 既然你现在已经了解订单流所展示的内容，并且熟悉了它的主要功能，接下来让我向你展示我的交易工作区布局。你可以将自己的工作区设置得与我完全一致。如果你给我发一封电子邮件 (contact@trader-dale.com)，我也可以直接把我的工作区配置文件发给你，这样你就无需自己动手设置了。
@@ -67,7 +65,7 @@ takeaways_cn:
 > *EN:* Bottom left chart: 30 Minute Order Flow chart with Trades Filter and Daily Volume Profile on the left. I use this chart to filter out the noise and to look for the big trading orders.
 
 <!-- block:p:p044:id=8 -->
-右下角图表：上方显示 1 分钟价格走势图，下方显示 1 分钟累积 Delta (CD)图表。
+右下角图表：上方显示 1 分钟价格走势图，下方显示 1 分钟累积 Delta (CD) 图表。
 
 > *EN:* Bottom right chart: Shows 1 Minute price chart at the top and 1 Minute Cumulative Delta chart at the bottom.
 
@@ -77,6 +75,6 @@ takeaways_cn:
 > *EN:* This workspace allows me to see all the important things that are going on in the market.
 
 <!-- block:p:p044:id=10 -->
-我既可以通过 30 分钟成交量图表与大单过滤器 (Trades Filter) 把握整体大局，又能通过5 分钟主动卖出 (Bid) × 主动买入 (Ask) 图表以及累积 Delta (CD) 图表清晰捕捉更细微的盘口细节。
+我既可以通过 30 分钟成交量图表与大单过滤器 (Trades Filter) 把握整体大局，又能通过 5 分钟主动卖出 (Bid) × 主动买入 (Ask) 图表以及累积 Delta (CD) 图表清晰捕捉更细微的盘口细节。
 
 > *EN:* I can see the big picture with the 30 Minute Volume chart and Trades Filter as well as the more granular details on the 5 Minute Bid x Ask chart and on the Cumulative Delta chart.
