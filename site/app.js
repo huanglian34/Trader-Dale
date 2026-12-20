@@ -1987,8 +1987,8 @@
     setView(state.view);
   }
 
-  // Register lightweight PWA Service Worker on HTTP/HTTPS origins (skipped on file://)
-  if (location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
+  // Register lightweight PWA Service Worker on HTTP/HTTPS origins (skipped on file:// and single-file builds)
+  if (!DATA.single_file && location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });

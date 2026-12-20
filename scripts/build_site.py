@@ -15,6 +15,9 @@ V4 Studio Edition — Craft / Apple Books / WeRead Desktop inspired reading UX:
   - Paragraph Highlighting (3 colors) & Bookmarks Drawer + exact scroll-position memory
   - Scroll-Spy Chapter Outline + Zen Focus Mode (F) + Cross-book Search (Ctrl+K)
 """
+import argparse
+import base64
+import copy
 import json
 import re
 import shutil
@@ -31,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BOOKS_DIR = ROOT / "books"
 GLOSSARY_DIR = ROOT / "glossary"
 SITE_DIR = ROOT / "site"
+DIST_DIR = ROOT / "dist"
 
 BOOK_META = [
     {
@@ -4038,8 +4042,8 @@ APP_JS = r"""(function () {
     setView(state.view);
   }
 
-  // Register lightweight PWA Service Worker on HTTP/HTTPS origins (skipped on file://)
-  if (location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
+  // Register lightweight PWA Service Worker on HTTP/HTTPS origins (skipped on file:// and single-file builds)
+  if (!DATA.single_file && location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
@@ -4195,7 +4199,120 @@ def sync_site_assets() -> tuple[dict[tuple[str, str], str], int, int, int]:
     return asset_map, converted, orig_bytes, out_bytes
 
 
+MIME_BY_EXT = {
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".gif": "image/gif",
+    ".svg": "image/svg+xml",
+}
+
+
+def encode_image_data_uri(img_path: Path, webp_quality: int | None = None) -> tuple[str, int]:
+    """Encode an image file as a base64 Data URI, optionally re-compressing to lossy WebP if smaller."""
+    raw = img_path.read_bytes()
+    ext = img_path.suffix.lower()
+    mime = MIME_BY_EXT.get(ext, "application/octet-stream")
+
+    if webp_quality is not None and Image is not None and ext in (".webp", ".png", ".jpg", ".jpeg"):
+        buf = BytesIO()
+        with Image.open(img_path) as im:
+            im.save(buf, format="WEBP", lossless=False, quality=webp_quality, method=4)
+        compressed = buf.getvalue()
+        if len(compressed) < len(raw):
+            raw = compressed
+            mime = "image/webp"
+
+    encoded = base64.b64encode(raw).decode("ascii")
+    return f"data:{mime};base64,{encoded}", len(raw)
+
+
+def _replace_once(html: str, target: str, replacement: str, label: str) -> str:
+    count = html.count(target)
+    if count != 1:
+        raise RuntimeError(f"Expected exactly 1 occurrence of {label} in INDEX_HTML, found {count}")
+    return html.replace(target, replacement, 1)
+
+
+def build_single_html(payload: dict, out_path: Path, webp_quality: int | None = None) -> tuple[Path, int, int, int]:
+    """Bundle HTML, CSS, JS, JSON data, favicon, and all images into a single self-contained HTML file."""
+    single_payload = copy.deepcopy(payload)
+    single_payload["single_file"] = True
+
+    uri_cache: dict[str, str] = {}
+    raw_img_total = 0
+
+    def inline_asset(rel_src: str) -> str:
+        nonlocal raw_img_total
+        if rel_src in uri_cache:
+            return uri_cache[rel_src]
+        img_path = SITE_DIR / rel_src
+        if not img_path.is_file():
+            raise FileNotFoundError(f"Asset missing for single-file bundle: {img_path}")
+        uri, raw_len = encode_image_data_uri(img_path, webp_quality=webp_quality)
+        uri_cache[rel_src] = uri
+        raw_img_total += raw_len
+        return uri
+
+    for book in single_payload["books"]:
+        book["cover_img"] = inline_asset(book["cover_img"])
+        for ch in book["chapters"]:
+            for blk in ch["blocks"]:
+                if blk["type"] == "image":
+                    blk["src"] = inline_asset(blk["src"])
+
+    safe_json = json.dumps(single_payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    favicon_uri = f"data:image/svg+xml;base64,{base64.b64encode(FAVICON_SVG.encode('utf-8')).decode('ascii')}"
+
+    html = INDEX_HTML
+    html = _replace_once(
+        html,
+        '<link rel="icon" type="image/svg+xml" href="favicon.svg" />',
+        f'<link rel="icon" type="image/svg+xml" href="{favicon_uri}" />',
+        "favicon link",
+    )
+    html = _replace_once(
+        html,
+        '  <link rel="manifest" href="manifest.json" />\n',
+        "",
+        "manifest link",
+    )
+    html = _replace_once(
+        html,
+        '<link rel="stylesheet" href="styles.css" />',
+        f"<style>\n{STYLES_CSS}\n</style>",
+        "stylesheet link",
+    )
+    html = _replace_once(
+        html,
+        '<script src="data/tbook_data.js"></script>',
+        f"<script>\nwindow.TBOOK_DATA = {safe_json};\n</script>",
+        "data script tag",
+    )
+    html = _replace_once(
+        html,
+        '<script src="app.js"></script>',
+        f"<script>\n{APP_JS}\n</script>",
+        "app script tag",
+    )
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html, encoding="utf-8")
+    return out_path, len(uri_cache), raw_img_total, out_path.stat().st_size
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Build Trader Dale bilingual reading site and optional single-file HTML bundle.")
+    parser.add_argument("--single-file", action="store_true", help="Also generate a standalone single-file HTML bundle.")
+    parser.add_argument("--single-only", action="store_true", help="Only generate the standalone single-file HTML bundle without rewriting site/.")
+    parser.add_argument("--single-out", type=Path, default=DIST_DIR / "trader-dale-trilogy.html", help="Output path for the single-file HTML bundle.")
+    parser.add_argument("--webp-quality", type=int, default=None, help="Optional lossy WebP quality (1-100) for single-file output.")
+    args = parser.parse_args()
+
+    if args.webp_quality is not None and not (1 <= args.webp_quality <= 100):
+        parser.error("--webp-quality must be between 1 and 100")
+
     SITE_DIR.mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "data").mkdir(parents=True, exist_ok=True)
     asset_map, written, orig_bytes, out_bytes = sync_site_assets()
@@ -4210,24 +4327,34 @@ def main():
         "glossary": glossary,
         "setups": setups,
     }
-    js_data = "window.TBOOK_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n"
-    (SITE_DIR / "data" / "tbook_data.js").write_text(js_data, encoding="utf-8")
-    (SITE_DIR / "index.html").write_text(INDEX_HTML, encoding="utf-8")
-    (SITE_DIR / "styles.css").write_text(STYLES_CSS, encoding="utf-8")
-    (SITE_DIR / "app.js").write_text(APP_JS, encoding="utf-8")
-    (SITE_DIR / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
-    (SITE_DIR / "manifest.json").write_text(MANIFEST_JSON, encoding="utf-8")
-    (SITE_DIR / "sw.js").write_text(SW_JS, encoding="utf-8")
-    (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
-    total_ch = sum(len(b["chapters"]) for b in books)
-    total_blk = sum(len(c["blocks"]) for b in books for c in b["chapters"])
-    total_img = sum(b["total_images"] for b in books)
-    saved_mb = (orig_bytes - out_bytes) / (1024 * 1024)
-    pct = (out_bytes / max(orig_bytes, 1)) * 100
-    print(f"Built self-contained V4 Studio site -> {SITE_DIR / 'index.html'}")
-    print(f"  Books: {len(books)} | Chapters: {total_ch} | Blocks: {total_blk} | Charts: {total_img}")
-    print(f"  Lossless WebP assets: {orig_bytes/1024/1024:.2f} MB -> {out_bytes/1024/1024:.2f} MB ({pct:.1f}%, saved {saved_mb:.2f} MB, written: {written})")
+    if not args.single_only:
+        js_data = "window.TBOOK_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n"
+        (SITE_DIR / "data" / "tbook_data.js").write_text(js_data, encoding="utf-8")
+        (SITE_DIR / "index.html").write_text(INDEX_HTML, encoding="utf-8")
+        (SITE_DIR / "styles.css").write_text(STYLES_CSS, encoding="utf-8")
+        (SITE_DIR / "app.js").write_text(APP_JS, encoding="utf-8")
+        (SITE_DIR / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
+        (SITE_DIR / "manifest.json").write_text(MANIFEST_JSON, encoding="utf-8")
+        (SITE_DIR / "sw.js").write_text(SW_JS, encoding="utf-8")
+        (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
+
+        total_ch = sum(len(b["chapters"]) for b in books)
+        total_blk = sum(len(c["blocks"]) for b in books for c in b["chapters"])
+        total_img = sum(b["total_images"] for b in books)
+        saved_mb = (orig_bytes - out_bytes) / (1024 * 1024)
+        pct = (out_bytes / max(orig_bytes, 1)) * 100
+        print(f"Built self-contained V4 Studio site -> {SITE_DIR / 'index.html'}")
+        print(f"  Books: {len(books)} | Chapters: {total_ch} | Blocks: {total_blk} | Charts: {total_img}")
+        print(f"  Lossless WebP assets: {orig_bytes/1024/1024:.2f} MB -> {out_bytes/1024/1024:.2f} MB ({pct:.1f}%, saved {saved_mb:.2f} MB, written: {written})")
+
+    if args.single_file or args.single_only:
+        single_path, img_count, raw_img_bytes, html_bytes = build_single_html(
+            payload, args.single_out, webp_quality=args.webp_quality
+        )
+        mode_note = f"lossy WebP q={args.webp_quality}" if args.webp_quality is not None else "original lossless assets"
+        print(f"Built single-file HTML bundle -> {single_path}")
+        print(f"  Embedded images: {img_count} ({raw_img_bytes/1024/1024:.2f} MB raw, {mode_note}) | Final HTML: {html_bytes/1024/1024:.2f} MB")
 
 
 if __name__ == "__main__":
